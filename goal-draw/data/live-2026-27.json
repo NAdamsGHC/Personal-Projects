@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-11-27T21:54:04Z",
+ "fetched": "2026-11-28T19:01:49Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -1451,21 +1451,37 @@
    "date": "2026-11-28",
    "time": "15:00",
    "team1": "Leeds United",
-   "team2": "Coventry City"
+   "team2": "Coventry City",
+   "score": {
+    "ft": [
+     3,
+     0
+    ]
+   }
   },
   {
    "round": "Matchday 12",
    "date": "2026-11-28",
    "time": "15:00",
    "team1": "Manchester United",
-   "team2": "Brentford"
+   "team2": "Brentford",
+   "score": {
+    "ft": [
+     0,
+     4
+    ]
+   }
   },
   {
    "round": "Matchday 12",
    "date": "2026-11-28",
    "time": "17:30",
    "team1": "Ipswich Town",
-   "team2": "Aston Villa"
+   "team2": "Aston Villa",
+   "live": [
+    2,
+    2
+   ]
   },
   {
    "round": "Matchday 12",
