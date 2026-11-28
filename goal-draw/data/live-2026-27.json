@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-11-28T19:22:31Z",
+ "fetched": "2026-11-28T19:23:03Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -1478,12 +1478,10 @@
    "time": "17:30",
    "team1": "Ipswich Town",
    "team2": "Aston Villa",
-   "score": {
-    "ft": [
-     2,
-     2
-    ]
-   }
+   "live": [
+    2,
+    2
+   ]
   },
   {
    "round": "Matchday 12",
