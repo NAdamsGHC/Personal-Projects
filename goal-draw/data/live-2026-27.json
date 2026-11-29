@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-11-28T19:23:34Z",
+ "fetched": "2026-11-29T14:48:17Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -1490,35 +1490,57 @@
    "date": "2026-11-29",
    "time": "12:00",
    "team1": "Everton",
-   "team2": "Liverpool"
+   "team2": "Liverpool",
+   "score": {
+    "ft": [
+     1,
+     1
+    ]
+   }
   },
   {
    "round": "Matchday 12",
    "date": "2026-11-29",
    "time": "14:05",
    "team1": "Brighton & Hove Albion",
-   "team2": "Newcastle United"
+   "team2": "Newcastle United",
+   "live": [
+    0,
+    1
+   ]
   },
   {
    "round": "Matchday 12",
    "date": "2026-11-29",
    "time": "14:05",
    "team1": "Crystal Palace",
-   "team2": "Hull City"
+   "team2": "Hull City",
+   "live": [
+    0,
+    0
+   ]
   },
   {
    "round": "Matchday 12",
    "date": "2026-11-29",
    "time": "14:05",
    "team1": "Fulham",
-   "team2": "AFC Bournemouth"
+   "team2": "AFC Bournemouth",
+   "live": [
+    1,
+    1
+   ]
   },
   {
    "round": "Matchday 12",
    "date": "2026-11-29",
    "time": "14:05",
    "team1": "Sunderland",
-   "team2": "Tottenham Hotspur"
+   "team2": "Tottenham Hotspur",
+   "live": [
+    0,
+    1
+   ]
   },
   {
    "round": "Matchday 12",
