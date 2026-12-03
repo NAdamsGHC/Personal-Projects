@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-03T20:25:39Z",
+ "fetched": "2026-12-03T21:25:53Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -1687,7 +1687,7 @@
    "team1": "Tottenham Hotspur",
    "team2": "Fulham",
    "live": [
-    0,
+    1,
     1
    ]
   },
