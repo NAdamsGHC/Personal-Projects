@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-05T14:56:40Z",
+ "fetched": "2026-12-05T19:26:03Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -1711,35 +1711,65 @@
    "date": "2026-12-05",
    "time": "15:00",
    "team1": "AFC Bournemouth",
-   "team2": "Hull City"
+   "team2": "Hull City",
+   "score": {
+    "ft": [
+     0,
+     2
+    ]
+   }
   },
   {
    "round": "Matchday 14",
    "date": "2026-12-05",
    "time": "15:00",
    "team1": "Aston Villa",
-   "team2": "Crystal Palace"
+   "team2": "Crystal Palace",
+   "score": {
+    "ft": [
+     3,
+     3
+    ]
+   }
   },
   {
    "round": "Matchday 14",
    "date": "2026-12-05",
    "time": "15:00",
    "team1": "Leeds United",
-   "team2": "Ipswich Town"
+   "team2": "Ipswich Town",
+   "score": {
+    "ft": [
+     2,
+     1
+    ]
+   }
   },
   {
    "round": "Matchday 14",
    "date": "2026-12-05",
-   "time": "15:00",
+   "time": "16:35",
    "team1": "Manchester United",
-   "team2": "Coventry City"
+   "team2": "Coventry City",
+   "score": {
+    "ft": [
+     3,
+     1
+    ]
+   }
   },
   {
    "round": "Matchday 14",
    "date": "2026-12-05",
    "time": "17:30",
    "team1": "Nottingham Forest",
-   "team2": "Brighton & Hove Albion"
+   "team2": "Brighton & Hove Albion",
+   "score": {
+    "ft": [
+     0,
+     0
+    ]
+   }
   },
   {
    "round": "Matchday 14",
