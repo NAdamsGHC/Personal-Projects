@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-05T19:26:03Z",
+ "fetched": "2026-12-05T20:05:50Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -1776,7 +1776,11 @@
    "date": "2026-12-05",
    "time": "20:00",
    "team1": "Brentford",
-   "team2": "Manchester City"
+   "team2": "Manchester City",
+   "live": [
+    0,
+    0
+   ]
   },
   {
    "round": "Matchday 14",
