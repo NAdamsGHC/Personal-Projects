@@ -90,11 +90,26 @@
    "b": {
     "name": "Tommy Morris"
    },
+   "score": [
+    3,
+    1
+   ],
+   "avg": [
+    96.96,
+    91.54
+   ],
    "date": "2026-12-11",
    "time": "19:00",
    "session": "Evening",
    "no": 1,
-   "status": "upcoming",
+   "sets": [
+    "{{dart score|3|2}}",
+    "{{dart score|3|0}}",
+    "{{dart score|1|3}}",
+    "{{dart score|3|0}}",
+    "{{n/a}}"
+   ],
+   "status": "done",
    "id": "R1-3"
   },
   {
@@ -1162,6 +1177,10 @@
   {
    "round": 2,
    "slot": 2,
+   "a": {
+    "name": "Joe Cullen",
+    "seed": "32"
+   },
    "status": "upcoming",
    "id": "R2-2"
   },

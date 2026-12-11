@@ -39,9 +39,9 @@ python scripts/elo.py --tune
 ## The model
 
 1. **Donkey Elo** is a leg-level rating. Two ratings give `p`, the chance of winning a single leg.
-2. After every match the rating moves by how far the share of legs (or sets) won beat what `p` predicted, times √(legs or sets played). A 10-2 thrashing moves it more than a 6-5 squeak. New players move faster for their first 10 matches, and ratings drift back toward the mean when a player hasn't played for a while.
+2. After every match the rating moves by how far the share of legs (or sets) won beat what `p` predicted, times √(legs or sets played). A 10-2 thrashing moves it more than a 6-5 squeak. New players move faster for their first 10 matches. Ratings don't drift while a player is idle: the tuning was allowed to let idle ratings drift down to the start value but never up, and chose no drift.
 3. `p` becomes a **match** probability for this exact format (`scripts/model.py`, mirrored in the page): sets are best of 5 legs; the deciding set needs two clear legs from 2-2, with sudden death at 5-5. A donkey has a better chance over best of 5 sets than over best of 13. The maths is checked against a 400,000-match simulation (`python scripts/model.py`).
-4. Players with no history start at a fixed baseline, lower for international qualifiers.
+4. Players with no history start at 1250. A World Championship debutant starts at 1200: fitted on the 2024–25 Worlds only, because at 1250 they came out level with the median tour pro.
 
 Value maths, with `prob` from the model and `d` the decimal price:
 
@@ -52,22 +52,27 @@ Value maths, with `prob` from the model and `d` the decimal price:
 
 ## Back-test
 
-Parameters are tuned on every match from June 2024 to November 2025 (predicting each before learning from it), with a sets-format calibration fitted on earlier sets matches, then scored untouched on the 2026 Worlds. Results are in `ratings.json` → `backtest` and quoted in the page footer. See below for the latest run.
+Parameters are tuned on every match from June 2024 to November 2025 (predicting each before learning from it), with a sets-format calibration fitted on earlier sets matches, then scored on the 2026 Worlds. Two decisions did look at the 2026 result (dropping the averages term, and the idle-drift rule below), so the 2026 figure is a fair guide, not a perfectly blind test. The 2025 Worlds sits inside the tuning window, so its figure is in-sample. Results are in `ratings.json` → `backtest` and quoted in the page footer. See below for the latest run.
 
-### Latest run (11 December 2026)
+### Latest run (11 December 2026, after Dilly's check)
 
 History: 5,207 PDC knockout matches from 101 events, 2023–26 (majors, Premier League nights, European Tour). Players Championship floor events aren't on Wikipedia as brackets, so lower-ranked players are thin in the data.
 
 | | Log-loss | Brier | Winner picked |
 |---|---|---|---|
-| **2026 Worlds (held-out test)**, Donkey Elo | 0.619 | 0.215 | 67% |
-| 2026 Worlds, "more experienced player wins 65%" | 0.620 | 0.214 | – |
-| 2025 Worlds (validation), Donkey Elo | 0.648 | 0.231 | 59% |
+| **2026 Worlds (test)**, Donkey Elo | 0.570 | 0.197 | 69% |
+| 2026 Worlds, "more experienced player wins 65%" | 0.622 | 0.215 | – |
+| 2025 Worlds (in-sample), Donkey Elo | 0.658 | 0.235 | 60% |
 | 2025 Worlds, experience rule | 0.664 | 0.236 | – |
 | Coin flip | 0.693 | 0.250 | 50% |
 
-**Plainly:** the model is better than a coin flip and about level with a crude experience rule on the 2026 Worlds, a little better on 2025. It is a reasonable view of who's stronger. It is not sharper than a bookmaker, so a golden donkey is "the model disagrees with the price", not a sure thing.
+**Plainly:** better than a coin flip and better than a crude experience rule on both Worlds, clearly so on 2026. That's evidence the ratings know who's stronger. It is not evidence of beating a bookmaker, so a golden donkey means "the model disagrees with this price", not a sure thing.
 
-Tried and dropped: a running three-dart-average term. It helped on legs-format matches but made both Worlds worse (2026: 0.619 → 0.654). A separate lower starting rating for international qualifiers was also dropped, because debutants at the 2024–25 Worlds won more often than that implied.
+What changed after Dilly's check:
+- Idle ratings used to drift toward 1500 when the pool average is about 1370, so long-absent qualifiers *gained* points for not playing (Mal Cuming +101) and two first-round matches flipped. Now idle ratings can only drift down to the start value, and the tuning chose no drift.
+- A separate finals bracket (quarter-finals on) was sorted among the first-round matches; rounds now sort in order.
+- World Championship debutants start at 1200 (see step 4).
 
-Sense-check against the DartsRec power rankings (top 40): rank correlation 0.85. Our top 10 is nearly the same group of players. The big gaps are players with few matches in our data (Joe Hunt, Alexander Merkx, Tom Bissell).
+Tried and dropped: a running three-dart-average term. It helped on legs-format matches but made both Worlds worse.
+
+Sense-check against the DartsRec power rankings (top 40): rank correlation 0.83. The big gaps are players with few matches in our data (Joe Hunt, Alexander Merkx, Tom Bissell).

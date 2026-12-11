@@ -81,6 +81,19 @@ def euro_tour_events(y):
     return out
 
 
+def round_order(header, rd):
+    """Ordinal for a round, so a separate finals bracket (whose rounds are
+    numbered 1-3 again) sorts after the last section round, not among R1."""
+    h = strip_markup(header).lower()
+    if "quarter" in h:
+        return 90
+    if "semi" in h:
+        return 91
+    if re.search(r"\bfinal\b", h):
+        return 92
+    return rd
+
+
 def results_from_page(title, text):
     start = event_date(text, title)
     out, seen = [], set()
@@ -109,7 +122,7 @@ def results_from_page(title, text):
                 continue
             seen.add(key)
             out.append({
-                "ev": title, "date": start.isoformat(), "rd": m["rd"], "rdOf": max_rd,
+                "ev": title, "date": start.isoformat(), "rd": round_order(b["rounds"].get(m["rd"], ""), m["rd"]), "rdOf": max_rd,
                 "a": a["name"], "b": c["name"], "s": [sa, sb],
                 "bo": f["bestOf"], "u": f["unit"],
                 **({"avg": [a.get("avg"), c.get("avg")]} if a.get("avg") or c.get("avg") else {}),

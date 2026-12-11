@@ -410,7 +410,7 @@ function fracNear(dec) { let b = LADDER[0]; for (const l of LADDER) if (Math.abs
 function fracCeil(dec) { for (const l of LADDER) if (l.dec >= dec - 1e-9) return l; return null; }
 function showPrice(dec) { return SET.fmt === "dec" ? dec.toFixed(2) : fracNear(dec); }
 function showLine(dec) {
-  if (SET.fmt === "dec") return dec.toFixed(2) + "+";
+  if (SET.fmt === "dec") return (Math.ceil(dec * 100 - 1e-9) / 100).toFixed(2) + "+";   // round up: never show a price that isn't value
   const l = fracCeil(dec);
   return l ? l.s + " or bigger" : "500/1+";
 }
@@ -603,6 +603,7 @@ function oddsFor(m) {
 function analyse(m) {
   const o = STATE.info[m.id];
   if (!o || o.pa == null) return null;
+  if (!RAT) return null;   // never price or stake off placeholder ratings
   const typed = oddsFor(m);
   const side = (s) => {
     const prob = s === "a" ? o.pa : 1 - o.pa;
@@ -679,7 +680,7 @@ function matchCard(m) {
     return `<div class="pbox ${isD ? "isdonk" : ""} ${isD && S.value ? "gold" : ""}">
       <div class="vl">Value at ${showLine(S.line)}</div>
       <div class="fr">Fair ${showPrice(S.fair)}${SET.fmt === "frac" ? " (" + S.fair.toFixed(2) + ")" : " (" + fracNear(S.fair) + ")"}</div>
-      <div class="in"><input type="text" inputmode="decimal" autocomplete="off" placeholder="Their price" data-id="${m.id}" data-side="${s}" value="${esc(S.typed || "")}" class="${S.bad ? "bad" : ""}" aria-label="Bookmaker price for ${esc(m[s].name)}">${ed}</div>
+      <div class="in"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 5/2"  data-id="${m.id}" data-side="${s}" value="${esc(S.typed || "")}" class="${S.bad ? "bad" : ""}" aria-label="Bookmaker price for ${esc(m[s].name)}">${ed}</div>
     </div>`;
   };
   const prices = m.status === "done" ? "" : `<div class="prices">${pbox("a")}${pbox("b")}</div>`;
@@ -755,7 +756,9 @@ function fixRow(m) {
     const p = m[s];
     if (!p) return `<div class="tl"><span class="nm" style="color:#9aa9a1;font-style:italic;font-weight:500">To be decided</span></div>`;
     const w = a && a.o.winner, cls = w ? (w === s ? "w" : "l") : "";
-    const isD = a && a.modelDonkey === s;
+    // Finished: the model's pre-match donkey (what the tracker scores).
+    // Upcoming: the player the app would have you back (market's donkey once both prices are in).
+    const isD = a && (m.status === "done" ? a.modelDonkey : a.donkey) === s;
     const right = started ? `<span class="sc">${m.score[s === "a" ? 0 : 1]}</span>`
       : a ? `<span class="p">${pct(s === "a" ? a.o.pa : 1 - a.o.pa)}</span>` : "";
     return `<div class="tl ${cls}">${seedChip(p)}<span class="nm">${esc(p.name)}</span>${isD ? donkeySVG(a.golden && !w ? "gold" : "plain") : ""}${right}</div>`;
@@ -1057,7 +1060,8 @@ function paintFooter() {
     <div class="small">
       Prices are whatever you type in. They stay in this browser and are never sent anywhere.
       Win chances come from a leg-by-leg rating converted to this round's sets format (best of 5 legs per set, two clear in a deciding set).
-      ${bt ? `Back-tested on the 2026 Worlds it scored a log-loss of ${bt.logloss.toFixed(3)} (a coin flip is 0.693) and picked the winner ${pct(bt.hit)} of the time.` : ""}
+      ${bt ? `Back-tested on the 2026 Worlds it scored a log-loss of ${bt.logloss.toFixed(3)} (a coin flip is 0.693; lower is better) and picked the winner ${pct(bt.hit)} of the time.
+      A crude "more experienced player wins" rule scored ${bt.baseline.logloss.toFixed(3)}${Math.abs(bt.baseline.logloss - bt.logloss) < 0.01 ? ", about the same" : bt.baseline.logloss > bt.logloss ? ", so the model is a bit better than that" : ", so the model is no better than that"}: there's no proven edge here, so treat stakes as a guide, not a system.` : ""}
       A model is an opinion, not a certainty. Bookmakers price darts well, so most donkeys won't be golden, which is the point.
       18+ · Gamble responsibly · <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a>
     </div>`;
@@ -1134,6 +1138,8 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
   if (!wc) { document.getElementById("view").innerHTML = `<section class="card"><div class="err">Couldn't load the draw. Try a refresh.</div></section>`; return; }
   WC = wc; RAT = rat;
   paint(); paintFooter(); schedule();
+  if (!RAT) document.getElementById("view").insertAdjacentHTML("afterbegin",
+    `<section class="card"><div class="err">Couldn't load the ratings, so win chances, prices and stakes are switched off. Try a refresh.</div></section>`);
 })();
 </script>
 </body>

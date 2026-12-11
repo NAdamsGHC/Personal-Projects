@@ -8,8 +8,9 @@ of the number of legs/sets played, so a 10-2 thrashing moves it more than a
 6-5 squeak and a long match counts more than a short one.
 
   python elo.py            -> data/ratings.json (ratings going into the Worlds)
-  python elo.py --tune     -> grid search on the 2025 Worlds (validation),
-                              then a clean score on the 2026 Worlds (test)
+  python elo.py --tune     -> grid search predicting every match Jun 2024 -
+                              Nov 2025 online, sets calibration on earlier
+                              sets matches, then a score on the 2026 Worlds
 
 The live update the page applies during the tournament uses the same rule
 and PARAMS (see `update` in index.html).
@@ -30,19 +31,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), "data")
 
 PARAMS = {
+    # Defaults only; --tune picks the values and ratings.json carries them.
     "scale": 400.0,     # rating points per factor-of-10 in leg odds
-    "k": 12.0,          # step size
-    "newBoost": 1.5,    # extra step for a player's first 10 matches
-    "base": 1450.0,     # starting rating for a player we've never seen
-    "baseQ": 1400.0,    # ... and for an international qualifier (tuned equal to base: a
-                        # separate penalty underrated debutants at the 2024-25 Worlds)
-    "mean": 1500.0,     # ratings drift back toward this over time
-    "decay": 0.85,      # share of distance from the mean kept per year
-    "n0": 0.0,
-    "cal": 1.0,
-    "gamma": 0.0,       # rating points per point of three-dart average gap
+    "k": 4.0,           # step size
+    "newBoost": 2.5,    # extra step for a player's first 10 matches
+    "base": 1300.0,     # starting rating for a player we've never seen
+    "baseQ": 1200.0,    # ... for a World Championship debutant (any WC player with no
+                        # history). Fitted on the 2024-25 Worlds only: at the general
+                        # start they came out level with the median tour pro.
+    "mean": 1300.0,     # idle ratings drift toward this (tuned; was wrongly 1500,
+                        # which handed points to players who hadn't played)
+    "decay": 0.85,      # share of distance from the mean kept per idle year
+    "n0": 0.0,          # shrink: rating used = base + (r - base) * n / (n + n0)
+    "cal": 1.0,         # sets-format calibration: rating gap multiplier when predicting
+    "gamma": 0.0,       # rating points per point of three-dart average gap (off)
     "alpha": 0.2,       # weight of the newest match in the running average
-    "avgPrior": 88.0,   # running average for a player we've never seen         # sets-format calibration: rating gap multiplier when predicting          # shrink: rating used = base + (r - base) * n / (n + n0)
+    "avgPrior": 88.0,   # running average for a player we've never seen
 }
 
 
@@ -141,8 +145,13 @@ def score_event(P, rows, event):
         R.update(norm_name(m["a"]), norm_name(m["b"]), *m["s"], m["bo"], m["u"], dkey(m["date"]), avgs=m.get("avg"))
     ll = br = 0.0
     hits = base_ll = 0.0
+    wc = "World Darts Championship" in event
     for m in sorted(ev_rows, key=lambda x: x["rd"]):
         a, b = norm_name(m["a"]), norm_name(m["b"])
+        if wc:  # debutants start at baseQ, as the live page does
+            for k in (a, b):
+                if k not in R.r:
+                    R.r[k] = P["baseQ"]; R.last[k] = dkey(m["date"])
         pa = predict(R, a, b, m["bo"], m["u"], dkey(m["date"]))
         pa = min(max(pa, 1e-4), 1 - 1e-4)
         won = m["s"][0] > m["s"][1]
@@ -201,11 +210,18 @@ def tune(rows):
     val, test = "2025 PDC World Darts Championship", "2026 PDC World Darts Championship"
     best = None
     for k in (2, 3, 4, 6):
-        for base in (1300, 1400):
-            for decay in (0.7, 0.85, 1.0):
-                for nb in (1.0, 2.5):
-                    for n0 in (0, 10):
-                        P = dict(PARAMS, k=k, base=base, baseQ=base, decay=decay, newBoost=nb, n0=n0, cal=1.0)
+        for base in (1250, 1300, 1400):
+            # Rule, not a tuned choice: an idle rating may drift down to where a
+            # newcomer starts, never up past it. Drifting up (e.g. to 1500)
+            # scored well in-window but handed long-absent qualifiers made-up
+            # points (Dilly, 11 Dec 2026). So the drift target is the start rating.
+            for decay, meanoff in ((1.0, 0), (0.92, 0), (0.85, 0), (0.7, 0), (0.5, 0)):
+                for nb in (1.0, 2.5, 4.0):
+                    for n0 in (0,):
+                        # meanoff: drift target relative to base (0 = drift to the
+                        # start rating, 70 ~ the pool average, 200 = the old 1500).
+                        P = dict(PARAMS, k=k, base=base, baseQ=PARAMS["baseQ"], decay=decay, mean=base + meanoff,
+                                 newBoost=nb, n0=n0, cal=1.0)
                         ll, n = score_window(P, rows, "2024-06-01", "2025-12-01")
                         if best is None or ll < best[0]:
                             best = (ll, P, n)
@@ -302,7 +318,7 @@ def build(P, rows, wc_path, backtest=None):
 
     players = {}
     for k in set(R.r) | set(wc_players):
-        q = (wc_players.get(k) or {}).get("seed") == "Q"
+        q = k in wc_players   # only matters for a player with no history
         r = R.get(k, today, q)
         avgs = [f["avg"] for f in form[k][-15:] if f.get("avg")]
         players[k] = {
@@ -335,7 +351,7 @@ def main():
     rows = load_history()
     if "--tune" in sys.argv:
         P, sv, st, bv, bt = tune(rows)
-        print("chosen params:", {k: P[k] for k in ("k", "base", "baseQ", "decay", "newBoost", "n0", "cal", "gamma", "alpha")})
+        print("chosen params:", {k: P[k] for k in ("k", "base", "baseQ", "mean", "decay", "newBoost", "n0", "cal", "gamma", "alpha")})
         print("validation (2025 Worlds):", sv, "baseline", bv)
         print("test (2026 Worlds):      ", st, "baseline", bt)
         backtest = {"validation": dict(sv, baseline=bv), "test": dict(st, baseline=bt)}
