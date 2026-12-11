@@ -146,6 +146,9 @@
   .pbox .in { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
   .pbox input { width: 100%; min-width: 0; font: inherit; font-size: 15px; font-weight: 700; padding: 6px 8px;
     border: 1px solid #cfe0d6; border-radius: 9px; background: #fff; color: var(--ink); }
+  .pbox .frac { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; }
+  .pbox .frac input { text-align: center; padding: 6px 4px; }
+  .pbox .frac .sl { font-weight: 800; font-size: 17px; color: var(--muted); }
   .pbox input:focus { outline: 2px solid var(--green); outline-offset: 0; border-color: transparent; }
   .pbox input.bad { border-color: var(--red); }
   .pbox .ed { font-size: 12px; font-weight: 700; white-space: nowrap; }
@@ -156,6 +159,17 @@
   .verdict .donk { width: 30px; height: 30px; }
   .verdict.gold { background: linear-gradient(90deg, #ffe07a, #ffc72c); color: #3a2a00; font-weight: 600; }
   .verdict.gold b { font-weight: 800; }
+  .verdict.gold > span:nth-of-type(1) { flex: 1; }
+  .verdict small { display: block; font-weight: 500; font-size: 11px; opacity: .8; }
+  .stakebox { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; line-height: 1.1;
+    background: #fff; border-radius: 10px; padding: 6px 12px; box-shadow: 0 1px 4px rgba(120,80,0,.25); color: #3a2a00; }
+  .stakebox .bet { font-size: 9.5px; font-weight: 800; letter-spacing: .8px; color: #9a6a00; }
+  .stakebox .sp { font-size: 22px; font-weight: 800; }
+  .stakebox .of { font-size: 9.5px; font-weight: 600; color: #7a5600; }
+  .stakebox .gbp { font-size: 13px; font-weight: 800; margin-top: 3px; color: var(--emerald); }
+  .pstake { margin-top: 6px; font-size: 12px; color: #7a5600; }
+  .pstake b { font-weight: 800; color: #3a2a00; }
+  .pbox input::placeholder { color: #b5c4bc; font-weight: 500; }
   .verdict.meh { color: var(--muted); }
   .verdict.done { background: #eef3f0; }
   .spread { margin-top: 7px; font-size: 11.5px; color: var(--muted); display: grid; grid-template-columns: repeat(4, auto); gap: 4px 14px; }
@@ -680,7 +694,8 @@ function matchCard(m) {
     return `<div class="pbox ${isD ? "isdonk" : ""} ${isD && S.value ? "gold" : ""}">
       <div class="vl">Value at ${showLine(S.line)}</div>
       <div class="fr">Fair ${showPrice(S.fair)}${SET.fmt === "frac" ? " (" + S.fair.toFixed(2) + ")" : " (" + fracNear(S.fair) + ")"}</div>
-      <div class="in"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 5/2"  data-id="${m.id}" data-side="${s}" value="${esc(S.typed || "")}" class="${S.bad ? "bad" : ""}" aria-label="Bookmaker price for ${esc(m[s].name)}">${ed}</div>
+      <div class="in">${priceInputs(m, s, S)}${ed}</div>
+      ${isD && S.value ? `<div class="pstake">Bet <b>${pct(SET.kelly * S.kelly, 1)}</b> of bank${SET.bank > 0 ? ` · <b>${money(S.stake)}</b>` : ""}</div>` : ""}
     </div>`;
   };
   const prices = m.status === "done" ? "" : `<div class="prices">${pbox("a")}${pbox("b")}</div>`;
@@ -692,10 +707,11 @@ function matchCard(m) {
     const dw = a.o.winner === a.modelDonkey;
     v = `<div class="verdict done">${donkeySVG(dw ? "gold" : "plain")}<span>${dw ? `<b>The donkey came in.</b> ${esc(m[a.modelDonkey].name)} won at a model chance of ${pct(a.modelDonkey === "a" ? a.o.pa : 1 - a.o.pa)}.` : `Favourite won. ${esc(m[a.o.winner].name)} was ${pct(a.o.winner === "a" ? a.o.pa : 1 - a.o.pa)} with the model.`}</span></div>`;
   } else if (a.golden) {
-    v = `<div class="verdict gold">${donkeySVG("gold")}<span><b>Golden donkey.</b> ${esc(dn)} at ${showPrice(D.dec)} is ${pct(D.edge, 1)} over fair.
-      ${SET.bank > 0 ? `${kellyName()} stake <b>${money(D.stake)}</b> (${pct(SET.kelly * D.kelly, 1)} of bank).` : ""}</span></div>`;
+    v = `<div class="verdict gold">${donkeySVG("gold")}<span><b>Golden donkey.</b> Back ${esc(dn)} at ${showPrice(D.dec)}: ${pct(D.edge, 1)} over fair.
+      <small>${kellyName()} of the full Kelly ${pct(D.kelly, 1)}.</small></span>
+      <span class="stakebox"><span class="bet">BET</span><span class="sp">${pct(SET.kelly * D.kelly, 1)}</span><span class="of">of bank</span>${SET.bank > 0 ? `<span class="gbp">${money(D.stake)}</span>` : ""}</span></div>`;
   } else if (D.dec) {
-    v = `<div class="verdict meh">${donkeySVG("plain")}<span>${esc(dn)} at ${showPrice(D.dec)} is ${D.edge >= 0 ? pct(D.edge, 1) + " over fair, under your " + pct(SET.edge) + " bar" : pct(-D.edge, 1) + " short of fair"}. Golden at ${showLine(D.line)}.${D.kelly > 0 ? ` ${kellyName()} would still say ${money(D.stake)}.` : " No bet."}</span></div>`;
+    v = `<div class="verdict meh">${donkeySVG("plain")}<span>${esc(dn)} at ${showPrice(D.dec)} is ${D.edge >= 0 ? pct(D.edge, 1) + " over fair, under your " + pct(SET.edge) + " bar" : pct(-D.edge, 1) + " short of fair"}. Golden at ${showLine(D.line)}.${D.kelly > 0 ? ` If you went anyway, ${kellyName()} is ${pct(SET.kelly * D.kelly, 1)} of bank (${money(D.stake)}).` : " <b>No bet.</b>"}</span></div>`;
   } else {
     v = `<div class="verdict meh">${donkeySVG("plain")}<span>${esc(dn)} is the donkey at ${pct(D.prob)}. Type the price you see: golden at <b>${showLine(D.line)}</b>.</span></div>`;
   }
@@ -716,6 +732,24 @@ function matchCard(m) {
     </div>`;
   }
   return `<div class="mc ${a.golden && m.status !== "done" ? "golden" : ""}" data-id="${m.id}">${head}<div class="mrow">${pl("a")}${mid}${pl("b")}</div>${bar}${prices}${v}${sp}</div>`;
+}
+/* Price entry. Fractional mode: two number boxes, [5] / [2], the second
+   starting at 1. Decimal mode: one box (which also takes 5/2, evs, +250). */
+function splitFrac(typed) {
+  const t = String(typed || "").trim();
+  if (!t) return ["", "1"];
+  const m = t.match(/^(\d*(?:\.\d+)?)\s*\/\s*(\d*(?:\.\d+)?)$/);
+  if (m) return [m[1], m[2]];
+  const d = parsePrice(t);                       // typed in decimal mode earlier
+  return d ? [String(+(d - 1).toFixed(2)), "1"] : [t, "1"];
+}
+function priceInputs(m, s, S) {
+  const who = esc(m[s].name), base = `data-id="${m.id}" data-side="${s}" autocomplete="off" inputmode="decimal"`;
+  if (SET.fmt !== "frac")
+    return `<input type="text" ${base} placeholder="e.g. 3.50" value="${esc(S.typed || "")}" class="${S.bad ? "bad" : ""}" aria-label="Bookmaker price for ${who}">`;
+  const [n, d] = splitFrac(S.typed);
+  return `<span class="frac"><input type="text" ${base} data-part="n" placeholder="5" value="${esc(n)}" class="${S.bad ? "bad" : ""}" aria-label="Price for ${who}, first number">` +
+    `<span class="sl">/</span><input type="text" ${base} data-part="d" value="${esc(d)}" class="${S.bad ? "bad" : ""}" aria-label="Price for ${who}, second number"></span>`;
 }
 const kellyName = () => ({ 0.25: "¼ Kelly", 0.5: "½ Kelly", 1: "Full Kelly" }[SET.kelly] || "Kelly");
 
@@ -766,7 +800,7 @@ function fixRow(m) {
   let right = "";
   if (m.status === "live") right = `<span class="live"><span class="lvdot"></span> live</span>`;
   else if (m.status === "done" && a) right = a.o.winner === a.modelDonkey ? `<span class="dc">DONKEY WON</span>` : `<span>fav won</span>`;
-  else if (a && a.golden) right = `<span class="dc">GOLDEN</span>`;
+  else if (a && a.golden) { const D = a.donkey === "a" ? a.A : a.B; right = `<span class="dc">BET ${pct(SET.kelly * D.kelly, 1)}</span>${SET.bank > 0 ? `<br><span>${money(D.stake)}</span>` : ""}`; }
   else right = `<span class="vs">v</span>`;
   return `<div class="fixrow ${a && a.golden && m.status === "upcoming" ? "golden" : ""}" data-match="${m.id}">
     <div class="fxtime">${m.time || ""}<br><span class="stage">${rd.key}</span></div>
@@ -1094,19 +1128,32 @@ document.addEventListener("input", e => {
   if (!inp.dataset || !inp.dataset.side) return;
   const m = WC.matches.find(x => x.id === inp.dataset.id);
   const o = oddsFor(m);
-  o[inp.dataset.side] = inp.value;
+  if (inp.dataset.part) {
+    // Two boxes: rebuild "n/d" from both. Empty first box = no price.
+    const box = inp.closest(".frac");
+    const n = box.querySelector('[data-part="n"]').value.trim(), d = box.querySelector('[data-part="d"]').value.trim();
+    o[inp.dataset.side] = n ? `${n}/${d || "1"}` : "";
+  } else {
+    o[inp.dataset.side] = inp.value;
+  }
   ODDS[m.id] = { key: o.key, a: o.a, b: o.b };
   saveOdds();
-  const pos = inp.selectionStart, side = inp.dataset.side;
+  const pos = inp.selectionStart, side = inp.dataset.side, part = inp.dataset.part;
   for (const card of document.querySelectorAll(`.mc[data-id="${m.id}"]`)) {
     const wasThis = card.contains(inp);
     card.outerHTML = matchCard(m);
     if (wasThis) {
-      const n = [...document.querySelectorAll(`.mc[data-id="${m.id}"] input[data-side="${side}"]`)].find(x => x.closest(".sheet") === inp.closest(".sheet") || !inp.closest(".sheet"));
-      if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) {} }
+      const n = [...document.querySelectorAll(`.mc[data-id="${m.id}"] input[data-side="${side}"]${part ? `[data-part="${part}"]` : ""}`)].find(x => x.closest(".sheet") === inp.closest(".sheet") || !inp.closest(".sheet"));
+      if (n) { RESTORING = true; n.focus(); RESTORING = false; try { n.setSelectionRange(pos, pos); } catch (err) {} }
     }
   }
   paintChrome();
+});
+// Tapping the second box selects its "1", so typing replaces it.
+let RESTORING = false;   // true while we put focus back after a redraw
+document.addEventListener("focusin", e => {
+  const t = e.target;
+  if (!RESTORING && t.dataset && t.dataset.part === "d") setTimeout(() => { try { t.select(); } catch (err) {} }, 0);
 });
 function refreshCards() {
   for (const card of document.querySelectorAll(".mc[data-id]")) {
