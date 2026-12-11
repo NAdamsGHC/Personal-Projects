@@ -160,7 +160,7 @@ def parse_schedule(text):
         if len(rest) < 3:
             continue
         p1, sc, p2 = rest[0], _cell(rest[1]), rest[2]
-        sets = [strip_markup(_cell(c)) for c in rest[3:]]
+        sets = [_set(c) for c in rest[3:]]
         sm2 = re.search(r"(\d+)\s*[–\-−]\s*(\d+)", strip_markup(sc))
         rows.append({
             "date": day, "session": sess, "time": tm, "no": int(no), "round": rnd,
@@ -177,6 +177,16 @@ ATTR_RE = re.compile(r'^\s*(?:[a-z-]+\s*=\s*"[^"]*"\s*)+\|(?!\|)')
 def _cell(c):
     """Drop a leading 'style="..." |' cell attribute."""
     return ATTR_RE.sub("", c)
+
+
+def _set(cell):
+    """'{{dart score|3|2}}' -> '3-2'; '{{n/a}}' or blank -> ''."""
+    c = _cell(cell)
+    m = re.search(r"\{\{\s*dart score\s*\|\s*(\d+)\s*\|\s*(\d+)", c, flags=re.I)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}"
+    t = strip_markup(re.sub(r"\{\{.*?\}\}", "", c))
+    return t if re.fullmatch(r"\d+\s*[–\-]\s*\d+", t) else ""
 
 
 def _name(cell):
