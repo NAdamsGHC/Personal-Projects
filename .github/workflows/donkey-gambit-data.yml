@@ -1,0 +1,70 @@
+name: Donkey Gambit draw and results
+
+# Pulls the World Championship draw, schedule and set scores from Wikipedia
+# and commits donkey-gambit/data/wc-2027.json, which the page reads from
+# raw.githubusercontent.com.
+#
+# Same shape as the goal draw workflow: a run starts just before each
+# session and then polls itself for hours, rather than trusting a
+# five-minute cron. Wikipedia is polled every 2 minutes, which is gentle,
+# and a commit only happens when a name or score actually changes.
+#
+# Sessions are 12:30 and 19:00 GMT (later evenings start 19:30/20:00).
+# Runs daily all year; outside the tournament nothing changes and nothing
+# is committed. Remove after 3 January 2027 if you like.
+
+on:
+  schedule:
+    - cron: "15 12 * * *"   # afternoon session
+    - cron: "45 18 * * *"   # evening session
+    - cron: "0 7 * * *"     # morning catch-up (overnight edits)
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to watch for (minutes)"
+        required: false
+        default: "60"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: donkey-gambit-data
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Watch for draw and score changes
+        env:
+          WATCH_MINUTES: ${{ github.event.inputs.minutes || (github.event.schedule == '0 7 * * *' && '1' || '320') }}
+          POLL_SECONDS: "120"
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          FILE=donkey-gambit/data/wc-2027.json
+          END=$(( $(date +%s) + WATCH_MINUTES * 60 ))
+
+          while :; do
+            python donkey-gambit/scripts/fetch_draw.py || echo "fetch failed, will retry"
+
+            if [ -n "$(git status --porcelain $FILE)" ]; then
+              git add $FILE
+              git commit -m "Update donkey gambit results [skip ci]"
+              git push || { git pull --rebase --autostash && git push; }
+              echo "pushed at $(date -u +%H:%M:%S)"
+            fi
+
+            [ "$(date +%s)" -ge "$END" ] && break
+            sleep "$POLL_SECONDS"
+          done
+          echo "watch window finished"

@@ -1,0 +1,1978 @@
+{
+ "tournament": "PDC World Darts Championship 2026/27",
+ "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
+ "rounds": [
+  {
+   "n": 1,
+   "key": "R1",
+   "name": "First round",
+   "bestOf": 5
+  },
+  {
+   "n": 2,
+   "key": "R2",
+   "name": "Second round",
+   "bestOf": 5
+  },
+  {
+   "n": 3,
+   "key": "R3",
+   "name": "Third round",
+   "bestOf": 7
+  },
+  {
+   "n": 4,
+   "key": "R4",
+   "name": "Fourth round",
+   "bestOf": 7
+  },
+  {
+   "n": 5,
+   "key": "QF",
+   "name": "Quarter-finals",
+   "bestOf": 9
+  },
+  {
+   "n": 6,
+   "key": "SF",
+   "name": "Semi-finals",
+   "bestOf": 11
+  },
+  {
+   "n": 7,
+   "key": "F",
+   "name": "Final",
+   "bestOf": 13
+  }
+ ],
+ "matches": [
+  {
+   "round": 1,
+   "slot": 1,
+   "a": {
+    "name": "Luke Littler",
+    "seed": "1"
+   },
+   "b": {
+    "name": "Christian Kist"
+   },
+   "date": "2026-12-11",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 3,
+   "status": "upcoming",
+   "id": "R1-1"
+  },
+  {
+   "round": 1,
+   "slot": 2,
+   "a": {
+    "name": "Maik Kuivenhoven"
+   },
+   "b": {
+    "name": "Adam Sevada",
+    "seed": "Q"
+   },
+   "date": "2026-12-12",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 9,
+   "status": "upcoming",
+   "id": "R1-2"
+  },
+  {
+   "round": 1,
+   "slot": 3,
+   "a": {
+    "name": "Joe Cullen",
+    "seed": "32"
+   },
+   "b": {
+    "name": "Tommy Morris"
+   },
+   "date": "2026-12-11",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 1,
+   "status": "upcoming",
+   "id": "R1-3"
+  },
+  {
+   "round": 1,
+   "slot": 4,
+   "a": {
+    "name": "Scott Williams"
+   },
+   "b": {
+    "name": "Jeffrey de Zwaan",
+    "seed": "Q"
+   },
+   "date": "2026-12-12",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 5,
+   "status": "upcoming",
+   "id": "R1-4"
+  },
+  {
+   "round": 1,
+   "slot": 5,
+   "a": {
+    "name": "Chris Dobey",
+    "seed": "16"
+   },
+   "b": {
+    "name": "Cor Dekker",
+    "seed": "Q"
+   },
+   "date": "2026-12-13",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 16,
+   "status": "upcoming",
+   "id": "R1-5"
+  },
+  {
+   "round": 1,
+   "slot": 6,
+   "a": {
+    "name": "Ian White"
+   },
+   "b": {
+    "name": "Kam Weng Cheng",
+    "seed": "Q"
+   },
+   "date": "2026-12-13",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 13,
+   "status": "upcoming",
+   "id": "R1-6"
+  },
+  {
+   "round": 1,
+   "slot": 7,
+   "a": {
+    "name": "Kevin Doets",
+    "seed": "17"
+   },
+   "b": {
+    "name": "Dawid Herberg",
+    "seed": "Q",
+    "flag": "POL"
+   },
+   "date": "2026-12-16",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 35,
+   "status": "upcoming",
+   "id": "R1-7"
+  },
+  {
+   "round": 1,
+   "slot": 8,
+   "a": {
+    "name": "Connor Scutt"
+   },
+   "b": {
+    "name": "Carl Wilson",
+    "seed": "Q"
+   },
+   "date": "2026-12-13",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 14,
+   "status": "upcoming",
+   "id": "R1-8"
+  },
+  {
+   "round": 1,
+   "slot": 9,
+   "a": {
+    "name": "James Wade",
+    "seed": "8"
+   },
+   "b": {
+    "name": "Beau Greaves"
+   },
+   "date": "2026-12-12",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 11,
+   "status": "upcoming",
+   "id": "R1-9"
+  },
+  {
+   "round": 1,
+   "slot": 10,
+   "a": {
+    "name": "Gabriel Clemens"
+   },
+   "b": {
+    "name": "Mal Cuming",
+    "seed": "Q"
+   },
+   "date": "2026-12-12",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 12,
+   "status": "upcoming",
+   "id": "R1-10"
+  },
+  {
+   "round": 1,
+   "slot": 11,
+   "a": {
+    "name": "Cameron Menzies",
+    "seed": "25"
+   },
+   "b": {
+    "name": "Jack Drayton",
+    "seed": "Q"
+   },
+   "date": "2026-12-12",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 6,
+   "status": "upcoming",
+   "id": "R1-11"
+  },
+  {
+   "round": 1,
+   "slot": 12,
+   "a": {
+    "name": "Jeffrey de Graaf"
+   },
+   "b": {
+    "name": "David Fidler",
+    "seed": "Q"
+   },
+   "date": "2026-12-11",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 4,
+   "status": "upcoming",
+   "id": "R1-12"
+  },
+  {
+   "round": 1,
+   "slot": 13,
+   "a": {
+    "name": "Nathan Aspinall",
+    "seed": "9"
+   },
+   "b": {
+    "name": "Jimmy van Schie"
+   },
+   "date": "2026-12-19",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 63,
+   "status": "upcoming",
+   "id": "R1-13"
+  },
+  {
+   "round": 1,
+   "slot": 14,
+   "a": {
+    "name": "Callan Rydz"
+   },
+   "b": {
+    "name": "Kaya Baysal",
+    "seed": "Q"
+   },
+   "date": "2026-12-12",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 7,
+   "status": "upcoming",
+   "id": "R1-14"
+  },
+  {
+   "round": 1,
+   "slot": 15,
+   "a": {
+    "name": "Rob Cross",
+    "seed": "24"
+   },
+   "b": {
+    "name": "Derek Coulson",
+    "seed": "Q"
+   },
+   "date": "2026-12-14",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 22,
+   "status": "upcoming",
+   "id": "R1-15"
+  },
+  {
+   "round": 1,
+   "slot": 16,
+   "a": {
+    "name": "Ricardo Pietreczko"
+   },
+   "b": {
+    "name": "Daniel Klose",
+    "seed": "Q"
+   },
+   "date": "2026-12-19",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 62,
+   "status": "upcoming",
+   "id": "R1-16"
+  },
+  {
+   "round": 1,
+   "slot": 17,
+   "a": {
+    "name": "Luke Humphries",
+    "seed": "4"
+   },
+   "b": {
+    "name": "Owen Bates"
+   },
+   "date": "2026-12-16",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 39,
+   "status": "upcoming",
+   "id": "R1-17"
+  },
+  {
+   "round": 1,
+   "slot": 18,
+   "a": {
+    "name": "Bradley Brooks"
+   },
+   "b": {
+    "name": "Paul Krohne",
+    "seed": "Q"
+   },
+   "date": "2026-12-17",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 45,
+   "status": "upcoming",
+   "id": "R1-18"
+  },
+  {
+   "round": 1,
+   "slot": 19,
+   "a": {
+    "name": "William O’Connor",
+    "seed": "29"
+   },
+   "b": {
+    "name": "Lihao Wen",
+    "seed": "Q"
+   },
+   "date": "2026-12-18",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 56,
+   "status": "upcoming",
+   "id": "R1-19"
+  },
+  {
+   "round": 1,
+   "slot": 20,
+   "a": {
+    "name": "Ritchie Edhouse"
+   },
+   "b": {
+    "name": "Darius Labanauskas"
+   },
+   "date": "2026-12-17",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 42,
+   "status": "upcoming",
+   "id": "R1-20"
+  },
+  {
+   "round": 1,
+   "slot": 21,
+   "a": {
+    "name": "Josh Rock",
+    "seed": "13"
+   },
+   "b": {
+    "name": "Adam Gawlas"
+   },
+   "date": "2026-12-16",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 36,
+   "status": "upcoming",
+   "id": "R1-21"
+  },
+  {
+   "round": 1,
+   "slot": 22,
+   "a": {
+    "name": "James Hurrell"
+   },
+   "b": {
+    "name": "Charlie Manby"
+   },
+   "date": "2026-12-15",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 30,
+   "status": "upcoming",
+   "id": "R1-22"
+  },
+  {
+   "round": 1,
+   "slot": 23,
+   "a": {
+    "name": "Jermaine Wattimena",
+    "seed": "20"
+   },
+   "b": {
+    "name": "Jesus Salate",
+    "seed": "Q"
+   },
+   "date": "2026-12-17",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 46,
+   "status": "upcoming",
+   "id": "R1-23"
+  },
+  {
+   "round": 1,
+   "slot": 24,
+   "a": {
+    "name": "Ricky Evans",
+    "seed": "Q"
+   },
+   "b": {
+    "name": "Darryl Pilgrim"
+   },
+   "date": "2026-12-17",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 48,
+   "status": "upcoming",
+   "id": "R1-24"
+  },
+  {
+   "round": 1,
+   "slot": 25,
+   "a": {
+    "name": "Jonny Clayton",
+    "seed": "5"
+   },
+   "b": {
+    "name": "Joe Hunt"
+   },
+   "date": "2026-12-15",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 31,
+   "status": "upcoming",
+   "id": "R1-25"
+  },
+  {
+   "round": 1,
+   "slot": 26,
+   "a": {
+    "name": "Cristo Reyes"
+   },
+   "b": {
+    "name": "Archie Self",
+    "seed": "Q"
+   },
+   "date": "2026-12-15",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 29,
+   "status": "upcoming",
+   "id": "R1-26"
+  },
+  {
+   "round": 1,
+   "slot": 27,
+   "a": {
+    "name": "Andrew Gilding",
+    "seed": "28"
+   },
+   "b": {
+    "name": "Lok Yin Lee",
+    "seed": "Q"
+   },
+   "date": "2026-12-13",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 15,
+   "status": "upcoming",
+   "id": "R1-27"
+  },
+  {
+   "round": 1,
+   "slot": 28,
+   "a": {
+    "name": "Kim Huybrechts"
+   },
+   "b": {
+    "name": "Haruki Muramatsu",
+    "seed": "Q"
+   },
+   "date": "2026-12-14",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 21,
+   "status": "upcoming",
+   "id": "R1-28"
+  },
+  {
+   "round": 1,
+   "slot": 29,
+   "a": {
+    "name": "Martin Schindler",
+    "seed": "12"
+   },
+   "b": {
+    "name": "Mario Vandenbogaerde"
+   },
+   "date": "2026-12-18",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 52,
+   "status": "upcoming",
+   "id": "R1-29"
+  },
+  {
+   "round": 1,
+   "slot": 30,
+   "a": {
+    "name": "Karel Sedlacek"
+   },
+   "b": {
+    "name": "David Munyua",
+    "seed": "Q"
+   },
+   "date": "2026-12-16",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 37,
+   "status": "upcoming",
+   "id": "R1-30"
+  },
+  {
+   "round": 1,
+   "slot": 31,
+   "a": {
+    "name": "Krzysztof Ratajski",
+    "seed": "21"
+   },
+   "b": {
+    "name": "Jim Long"
+   },
+   "date": "2026-12-19",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 59,
+   "status": "upcoming",
+   "id": "R1-31"
+  },
+  {
+   "round": 1,
+   "slot": 32,
+   "a": {
+    "name": "Sebastian Bialecki"
+   },
+   "b": {
+    "name": "Christian Perez",
+    "seed": "Q"
+   },
+   "date": "2026-12-16",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 33,
+   "status": "upcoming",
+   "id": "R1-32"
+  },
+  {
+   "round": 1,
+   "slot": 33,
+   "a": {
+    "name": "Gian van Veen",
+    "seed": "2"
+   },
+   "b": {
+    "name": "Fred Krueger",
+    "seed": "Q"
+   },
+   "date": "2026-12-13",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 19,
+   "status": "upcoming",
+   "id": "R1-33"
+  },
+  {
+   "round": 1,
+   "slot": 34,
+   "a": {
+    "name": "Peter Wright"
+   },
+   "b": {
+    "name": "Henry Coates"
+   },
+   "date": "2026-12-18",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 51,
+   "status": "upcoming",
+   "id": "R1-34"
+  },
+  {
+   "round": 1,
+   "slot": 35,
+   "a": {
+    "name": "Daryl Gurney",
+    "seed": "31"
+   },
+   "b": {
+    "name": "Andras Borbely",
+    "seed": "Q"
+   },
+   "date": "2026-12-15",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 26,
+   "status": "upcoming",
+   "id": "R1-35"
+  },
+  {
+   "round": 1,
+   "slot": 36,
+   "a": {
+    "name": "Mensur Suljovic"
+   },
+   "b": {
+    "name": "Stef Kosters",
+    "seed": "Q"
+   },
+   "date": "2026-12-17",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 41,
+   "status": "upcoming",
+   "id": "R1-36"
+  },
+  {
+   "round": 1,
+   "slot": 37,
+   "a": {
+    "name": "Danny Noppert",
+    "seed": "15"
+   },
+   "b": {
+    "name": "Brayden Hall",
+    "seed": "Q"
+   },
+   "date": "2026-12-19",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 60,
+   "status": "upcoming",
+   "id": "R1-37"
+  },
+  {
+   "round": 1,
+   "slot": 38,
+   "a": {
+    "name": "Justin Hood"
+   },
+   "b": {
+    "name": "Daniel Larsson",
+    "seed": "Q"
+   },
+   "date": "2026-12-15",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 25,
+   "status": "upcoming",
+   "id": "R1-38"
+  },
+  {
+   "round": 1,
+   "slot": 39,
+   "a": {
+    "name": "Gary Anderson",
+    "seed": "18"
+   },
+   "b": {
+    "name": "Jurjen van der Velde"
+   },
+   "date": "2026-12-13",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 20,
+   "status": "upcoming",
+   "id": "R1-39"
+  },
+  {
+   "round": 1,
+   "slot": 40,
+   "a": {
+    "name": "Michael Smith"
+   },
+   "b": {
+    "name": "Brody Klinge",
+    "seed": "Q"
+   },
+   "date": "2026-12-14",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 24,
+   "status": "upcoming",
+   "id": "R1-40"
+  },
+  {
+   "round": 1,
+   "slot": 41,
+   "a": {
+    "name": "Ross Smith",
+    "seed": "7"
+   },
+   "b": {
+    "name": "Rusty-Jake Rodriguez",
+    "seed": "Q"
+   },
+   "date": "2026-12-14",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 23,
+   "status": "upcoming",
+   "id": "R1-41"
+  },
+  {
+   "round": 1,
+   "slot": 42,
+   "a": {
+    "name": "Rob Owen"
+   },
+   "b": {
+    "name": "David Cameron",
+    "seed": "Q"
+   },
+   "date": "2026-12-16",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 34,
+   "status": "upcoming",
+   "id": "R1-42"
+  },
+  {
+   "round": 1,
+   "slot": 43,
+   "a": {
+    "name": "Niels Zonneveld",
+    "seed": "26"
+   },
+   "b": {
+    "name": "Gary Mawson",
+    "seed": "Q"
+   },
+   "date": "2026-12-12",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 10,
+   "status": "upcoming",
+   "id": "R1-43"
+  },
+  {
+   "round": 1,
+   "slot": 44,
+   "a": {
+    "name": "Madars Razma"
+   },
+   "b": {
+    "name": "Paolo Nebrida",
+    "seed": "Q"
+   },
+   "date": "2026-12-13",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 17,
+   "status": "upcoming",
+   "id": "R1-44"
+  },
+  {
+   "round": 1,
+   "slot": 45,
+   "a": {
+    "name": "Stephen Bunting",
+    "seed": "10"
+   },
+   "b": {
+    "name": "Motomu Sakai",
+    "seed": "Q"
+   },
+   "date": "2026-12-17",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 44,
+   "status": "upcoming",
+   "id": "R1-45"
+  },
+  {
+   "round": 1,
+   "slot": 46,
+   "a": {
+    "name": "Lukas Wenig"
+   },
+   "b": {
+    "name": "Vicky Pruim",
+    "seed": "Q"
+   },
+   "date": "2026-12-13",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 18,
+   "status": "upcoming",
+   "id": "R1-46"
+  },
+  {
+   "round": 1,
+   "slot": 47,
+   "a": {
+    "name": "Dirk van Duijvenbode",
+    "seed": "23"
+   },
+   "b": {
+    "name": "Rudie van Staden",
+    "seed": "Q"
+   },
+   "date": "2026-12-17",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 43,
+   "status": "upcoming",
+   "id": "R1-47"
+  },
+  {
+   "round": 1,
+   "slot": 48,
+   "a": {
+    "name": "Raymond van Barneveld"
+   },
+   "b": {
+    "name": "Gemma Hayter",
+    "seed": "Q"
+   },
+   "date": "2026-12-16",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 38,
+   "status": "upcoming",
+   "id": "R1-48"
+  },
+  {
+   "round": 1,
+   "slot": 49,
+   "a": {
+    "name": "Gerwyn Price",
+    "seed": "3"
+   },
+   "b": {
+    "name": "Raymond Smith",
+    "seed": "Q"
+   },
+   "date": "2026-12-17",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 47,
+   "status": "upcoming",
+   "id": "R1-49"
+  },
+  {
+   "round": 1,
+   "slot": 50,
+   "a": {
+    "name": "Alan Soutar"
+   },
+   "b": {
+    "name": "Alexander Merkx"
+   },
+   "date": "2026-12-15",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 27,
+   "status": "upcoming",
+   "id": "R1-50"
+  },
+  {
+   "round": 1,
+   "slot": 51,
+   "a": {
+    "name": "Niko Springer",
+    "seed": "30"
+   },
+   "b": {
+    "name": "Tom Bissell"
+   },
+   "date": "2026-12-16",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 40,
+   "status": "upcoming",
+   "id": "R1-51"
+  },
+  {
+   "round": 1,
+   "slot": 52,
+   "a": {
+    "name": "Brendan Dolan",
+    "flag": "IRL"
+   },
+   "b": {
+    "name": "Ryuta Arihara",
+    "seed": "Q"
+   },
+   "date": "2026-12-18",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 49,
+   "status": "upcoming",
+   "id": "R1-52"
+  },
+  {
+   "round": 1,
+   "slot": 53,
+   "a": {
+    "name": "Ryan Searle",
+    "seed": "14"
+   },
+   "b": {
+    "name": "Tom Sykes"
+   },
+   "date": "2026-12-15",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 28,
+   "status": "upcoming",
+   "id": "R1-53"
+  },
+  {
+   "round": 1,
+   "slot": 54,
+   "a": {
+    "name": "Mickey Mansell",
+    "flag": "IRL"
+   },
+   "b": {
+    "name": "Cam Crabtree",
+    "seed": "Q"
+   },
+   "date": "2026-12-18",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 53,
+   "status": "upcoming",
+   "id": "R1-54"
+  },
+  {
+   "round": 1,
+   "slot": 55,
+   "a": {
+    "name": "Luke Woodhouse",
+    "seed": "19"
+   },
+   "b": {
+    "name": "Ben Robb",
+    "seed": "Q"
+   },
+   "date": "2026-12-19",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 64,
+   "status": "upcoming",
+   "id": "R1-55"
+  },
+  {
+   "round": 1,
+   "slot": 56,
+   "a": {
+    "name": "Richard Veenstra"
+   },
+   "b": {
+    "name": "Man Lok Leung",
+    "seed": "Q"
+   },
+   "date": "2026-12-19",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 57,
+   "status": "upcoming",
+   "id": "R1-56"
+  },
+  {
+   "round": 1,
+   "slot": 57,
+   "a": {
+    "name": "Michael van Gerwen",
+    "seed": "6"
+   },
+   "b": {
+    "name": "Jose Marques",
+    "seed": "Q"
+   },
+   "date": "2026-12-18",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 55,
+   "status": "upcoming",
+   "id": "R1-57"
+  },
+  {
+   "round": 1,
+   "slot": 58,
+   "a": {
+    "name": "Keane Barry"
+   },
+   "b": {
+    "name": "Fallon Sherrock",
+    "seed": "Q"
+   },
+   "date": "2026-12-18",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 54,
+   "status": "upcoming",
+   "id": "R1-58"
+  },
+  {
+   "round": 1,
+   "slot": 59,
+   "a": {
+    "name": "Ryan Joyce",
+    "seed": "27"
+   },
+   "b": {
+    "name": "Leon Weber",
+    "seed": "Q"
+   },
+   "date": "2026-12-18",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 50,
+   "status": "upcoming",
+   "id": "R1-59"
+  },
+  {
+   "round": 1,
+   "slot": 60,
+   "a": {
+    "name": "Mike De Decker"
+   },
+   "b": {
+    "name": "Nitin Kumar",
+    "seed": "Q"
+   },
+   "date": "2026-12-19",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 61,
+   "status": "upcoming",
+   "id": "R1-60"
+  },
+  {
+   "round": 1,
+   "slot": 61,
+   "a": {
+    "name": "Wessel Nijman",
+    "seed": "11"
+   },
+   "b": {
+    "name": "Jamai van den Herik",
+    "seed": "Q"
+   },
+   "date": "2026-12-12",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 8,
+   "status": "upcoming",
+   "id": "R1-61"
+  },
+  {
+   "round": 1,
+   "slot": 62,
+   "a": {
+    "name": "Max Hopp"
+   },
+   "b": {
+    "name": "Greg Ritchie",
+    "seed": "Q"
+   },
+   "date": "2026-12-11",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 2,
+   "status": "upcoming",
+   "id": "R1-62"
+  },
+  {
+   "round": 1,
+   "slot": 63,
+   "a": {
+    "name": "Damon Heta",
+    "seed": "22"
+   },
+   "b": {
+    "name": "Anton Ostlund",
+    "seed": "Q"
+   },
+   "date": "2026-12-15",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 32,
+   "status": "upcoming",
+   "id": "R1-63"
+  },
+  {
+   "round": 1,
+   "slot": 64,
+   "a": {
+    "name": "Dave Chisnall"
+   },
+   "b": {
+    "name": "Lisa Ashton",
+    "seed": "Q"
+   },
+   "date": "2026-12-19",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 58,
+   "status": "upcoming",
+   "id": "R1-64"
+  },
+  {
+   "round": 2,
+   "slot": 1,
+   "status": "upcoming",
+   "id": "R2-1"
+  },
+  {
+   "round": 2,
+   "slot": 2,
+   "status": "upcoming",
+   "id": "R2-2"
+  },
+  {
+   "round": 2,
+   "slot": 3,
+   "status": "upcoming",
+   "id": "R2-3"
+  },
+  {
+   "round": 2,
+   "slot": 4,
+   "status": "upcoming",
+   "id": "R2-4"
+  },
+  {
+   "round": 2,
+   "slot": 5,
+   "status": "upcoming",
+   "id": "R2-5"
+  },
+  {
+   "round": 2,
+   "slot": 6,
+   "status": "upcoming",
+   "id": "R2-6"
+  },
+  {
+   "round": 2,
+   "slot": 7,
+   "status": "upcoming",
+   "id": "R2-7"
+  },
+  {
+   "round": 2,
+   "slot": 8,
+   "status": "upcoming",
+   "id": "R2-8"
+  },
+  {
+   "round": 2,
+   "slot": 9,
+   "status": "upcoming",
+   "id": "R2-9"
+  },
+  {
+   "round": 2,
+   "slot": 10,
+   "status": "upcoming",
+   "id": "R2-10"
+  },
+  {
+   "round": 2,
+   "slot": 11,
+   "status": "upcoming",
+   "id": "R2-11"
+  },
+  {
+   "round": 2,
+   "slot": 12,
+   "status": "upcoming",
+   "id": "R2-12"
+  },
+  {
+   "round": 2,
+   "slot": 13,
+   "status": "upcoming",
+   "id": "R2-13"
+  },
+  {
+   "round": 2,
+   "slot": 14,
+   "status": "upcoming",
+   "id": "R2-14"
+  },
+  {
+   "round": 2,
+   "slot": 15,
+   "status": "upcoming",
+   "id": "R2-15"
+  },
+  {
+   "round": 2,
+   "slot": 16,
+   "status": "upcoming",
+   "id": "R2-16"
+  },
+  {
+   "round": 2,
+   "slot": 17,
+   "status": "upcoming",
+   "id": "R2-17"
+  },
+  {
+   "round": 2,
+   "slot": 18,
+   "status": "upcoming",
+   "id": "R2-18"
+  },
+  {
+   "round": 2,
+   "slot": 19,
+   "status": "upcoming",
+   "id": "R2-19"
+  },
+  {
+   "round": 2,
+   "slot": 20,
+   "status": "upcoming",
+   "id": "R2-20"
+  },
+  {
+   "round": 2,
+   "slot": 21,
+   "status": "upcoming",
+   "id": "R2-21"
+  },
+  {
+   "round": 2,
+   "slot": 22,
+   "status": "upcoming",
+   "id": "R2-22"
+  },
+  {
+   "round": 2,
+   "slot": 23,
+   "status": "upcoming",
+   "id": "R2-23"
+  },
+  {
+   "round": 2,
+   "slot": 24,
+   "status": "upcoming",
+   "id": "R2-24"
+  },
+  {
+   "round": 2,
+   "slot": 25,
+   "status": "upcoming",
+   "id": "R2-25"
+  },
+  {
+   "round": 2,
+   "slot": 26,
+   "status": "upcoming",
+   "id": "R2-26"
+  },
+  {
+   "round": 2,
+   "slot": 27,
+   "status": "upcoming",
+   "id": "R2-27"
+  },
+  {
+   "round": 2,
+   "slot": 28,
+   "status": "upcoming",
+   "id": "R2-28"
+  },
+  {
+   "round": 2,
+   "slot": 29,
+   "status": "upcoming",
+   "id": "R2-29"
+  },
+  {
+   "round": 2,
+   "slot": 30,
+   "status": "upcoming",
+   "id": "R2-30"
+  },
+  {
+   "round": 2,
+   "slot": 31,
+   "status": "upcoming",
+   "id": "R2-31"
+  },
+  {
+   "round": 2,
+   "slot": 32,
+   "status": "upcoming",
+   "id": "R2-32"
+  },
+  {
+   "round": 3,
+   "slot": 1,
+   "status": "upcoming",
+   "id": "R3-1"
+  },
+  {
+   "round": 3,
+   "slot": 2,
+   "status": "upcoming",
+   "id": "R3-2"
+  },
+  {
+   "round": 3,
+   "slot": 3,
+   "status": "upcoming",
+   "id": "R3-3"
+  },
+  {
+   "round": 3,
+   "slot": 4,
+   "status": "upcoming",
+   "id": "R3-4"
+  },
+  {
+   "round": 3,
+   "slot": 5,
+   "status": "upcoming",
+   "id": "R3-5"
+  },
+  {
+   "round": 3,
+   "slot": 6,
+   "status": "upcoming",
+   "id": "R3-6"
+  },
+  {
+   "round": 3,
+   "slot": 7,
+   "status": "upcoming",
+   "id": "R3-7"
+  },
+  {
+   "round": 3,
+   "slot": 8,
+   "status": "upcoming",
+   "id": "R3-8"
+  },
+  {
+   "round": 3,
+   "slot": 9,
+   "status": "upcoming",
+   "id": "R3-9"
+  },
+  {
+   "round": 3,
+   "slot": 10,
+   "status": "upcoming",
+   "id": "R3-10"
+  },
+  {
+   "round": 3,
+   "slot": 11,
+   "status": "upcoming",
+   "id": "R3-11"
+  },
+  {
+   "round": 3,
+   "slot": 12,
+   "status": "upcoming",
+   "id": "R3-12"
+  },
+  {
+   "round": 3,
+   "slot": 13,
+   "status": "upcoming",
+   "id": "R3-13"
+  },
+  {
+   "round": 3,
+   "slot": 14,
+   "status": "upcoming",
+   "id": "R3-14"
+  },
+  {
+   "round": 3,
+   "slot": 15,
+   "status": "upcoming",
+   "id": "R3-15"
+  },
+  {
+   "round": 3,
+   "slot": 16,
+   "status": "upcoming",
+   "id": "R3-16"
+  },
+  {
+   "round": 4,
+   "slot": 1,
+   "status": "upcoming",
+   "id": "R4-1"
+  },
+  {
+   "round": 4,
+   "slot": 2,
+   "status": "upcoming",
+   "id": "R4-2"
+  },
+  {
+   "round": 4,
+   "slot": 3,
+   "status": "upcoming",
+   "id": "R4-3"
+  },
+  {
+   "round": 4,
+   "slot": 4,
+   "status": "upcoming",
+   "id": "R4-4"
+  },
+  {
+   "round": 4,
+   "slot": 5,
+   "status": "upcoming",
+   "id": "R4-5"
+  },
+  {
+   "round": 4,
+   "slot": 6,
+   "status": "upcoming",
+   "id": "R4-6"
+  },
+  {
+   "round": 4,
+   "slot": 7,
+   "status": "upcoming",
+   "id": "R4-7"
+  },
+  {
+   "round": 4,
+   "slot": 8,
+   "status": "upcoming",
+   "id": "R4-8"
+  },
+  {
+   "round": 5,
+   "slot": 1,
+   "status": "upcoming",
+   "id": "QF-1"
+  },
+  {
+   "round": 5,
+   "slot": 2,
+   "status": "upcoming",
+   "id": "QF-2"
+  },
+  {
+   "round": 5,
+   "slot": 3,
+   "status": "upcoming",
+   "id": "QF-3"
+  },
+  {
+   "round": 5,
+   "slot": 4,
+   "status": "upcoming",
+   "id": "QF-4"
+  },
+  {
+   "round": 6,
+   "slot": 1,
+   "status": "upcoming",
+   "id": "SF-1"
+  },
+  {
+   "round": 6,
+   "slot": 2,
+   "status": "upcoming",
+   "id": "SF-2"
+  },
+  {
+   "round": 7,
+   "slot": 1,
+   "status": "upcoming",
+   "id": "F-1"
+  }
+ ],
+ "tbdSessions": [
+  {
+   "date": "2026-12-20",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 65,
+   "round": 2
+  },
+  {
+   "date": "2026-12-20",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 66,
+   "round": 2
+  },
+  {
+   "date": "2026-12-20",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 67,
+   "round": 2
+  },
+  {
+   "date": "2026-12-20",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 68,
+   "round": 2
+  },
+  {
+   "date": "2026-12-20",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 69,
+   "round": 2
+  },
+  {
+   "date": "2026-12-20",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 70,
+   "round": 2
+  },
+  {
+   "date": "2026-12-20",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 71,
+   "round": 2
+  },
+  {
+   "date": "2026-12-20",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 72,
+   "round": 2
+  },
+  {
+   "date": "2026-12-21",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 73,
+   "round": 2
+  },
+  {
+   "date": "2026-12-21",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 74,
+   "round": 2
+  },
+  {
+   "date": "2026-12-21",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 75,
+   "round": 2
+  },
+  {
+   "date": "2026-12-21",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 76,
+   "round": 2
+  },
+  {
+   "date": "2026-12-21",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 77,
+   "round": 2
+  },
+  {
+   "date": "2026-12-21",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 78,
+   "round": 2
+  },
+  {
+   "date": "2026-12-21",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 79,
+   "round": 2
+  },
+  {
+   "date": "2026-12-21",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 80,
+   "round": 2
+  },
+  {
+   "date": "2026-12-22",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 81,
+   "round": 2
+  },
+  {
+   "date": "2026-12-22",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 82,
+   "round": 2
+  },
+  {
+   "date": "2026-12-22",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 83,
+   "round": 2
+  },
+  {
+   "date": "2026-12-22",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 84,
+   "round": 2
+  },
+  {
+   "date": "2026-12-22",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 85,
+   "round": 2
+  },
+  {
+   "date": "2026-12-22",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 86,
+   "round": 2
+  },
+  {
+   "date": "2026-12-22",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 87,
+   "round": 2
+  },
+  {
+   "date": "2026-12-22",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 88,
+   "round": 2
+  },
+  {
+   "date": "2026-12-23",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 89,
+   "round": 2
+  },
+  {
+   "date": "2026-12-23",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 90,
+   "round": 2
+  },
+  {
+   "date": "2026-12-23",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 91,
+   "round": 2
+  },
+  {
+   "date": "2026-12-23",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 92,
+   "round": 2
+  },
+  {
+   "date": "2026-12-23",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 93,
+   "round": 2
+  },
+  {
+   "date": "2026-12-23",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 94,
+   "round": 2
+  },
+  {
+   "date": "2026-12-23",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 95,
+   "round": 2
+  },
+  {
+   "date": "2026-12-23",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 96,
+   "round": 2
+  },
+  {
+   "date": "2026-12-27",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 97,
+   "round": 3
+  },
+  {
+   "date": "2026-12-27",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 98,
+   "round": 3
+  },
+  {
+   "date": "2026-12-27",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 99,
+   "round": 3
+  },
+  {
+   "date": "2026-12-27",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 100,
+   "round": 3
+  },
+  {
+   "date": "2026-12-27",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 101,
+   "round": 3
+  },
+  {
+   "date": "2026-12-27",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 102,
+   "round": 3
+  },
+  {
+   "date": "2026-12-28",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 103,
+   "round": 3
+  },
+  {
+   "date": "2026-12-28",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 104,
+   "round": 3
+  },
+  {
+   "date": "2026-12-28",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 105,
+   "round": 3
+  },
+  {
+   "date": "2026-12-28",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 106,
+   "round": 3
+  },
+  {
+   "date": "2026-12-28",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 107,
+   "round": 3
+  },
+  {
+   "date": "2026-12-28",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 108,
+   "round": 3
+  },
+  {
+   "date": "2026-12-29",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 109,
+   "round": 3
+  },
+  {
+   "date": "2026-12-29",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 110,
+   "round": 3
+  },
+  {
+   "date": "2026-12-29",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 111,
+   "round": 3
+  },
+  {
+   "date": "2026-12-29",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 112,
+   "round": 3
+  },
+  {
+   "date": "2026-12-29",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 113,
+   "round": 4
+  },
+  {
+   "date": "2026-12-29",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 114,
+   "round": 4
+  },
+  {
+   "date": "2026-12-30",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 115,
+   "round": 4
+  },
+  {
+   "date": "2026-12-30",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 116,
+   "round": 4
+  },
+  {
+   "date": "2026-12-30",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 117,
+   "round": 4
+  },
+  {
+   "date": "2026-12-30",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 118,
+   "round": 4
+  },
+  {
+   "date": "2026-12-30",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 119,
+   "round": 4
+  },
+  {
+   "date": "2026-12-30",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 120,
+   "round": 4
+  },
+  {
+   "date": "2027-01-01",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 121,
+   "round": 5
+  },
+  {
+   "date": "2027-01-01",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 122,
+   "round": 5
+  },
+  {
+   "date": "2027-01-01",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 123,
+   "round": 5
+  },
+  {
+   "date": "2027-01-01",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 124,
+   "round": 5
+  },
+  {
+   "date": "2027-01-02",
+   "time": "19:30",
+   "session": "Evening",
+   "no": 125,
+   "round": 6
+  },
+  {
+   "date": "2027-01-02",
+   "time": "19:30",
+   "session": "Evening",
+   "no": 126,
+   "round": 6
+  },
+  {
+   "date": "2027-01-03",
+   "time": "20:00",
+   "session": "Evening",
+   "no": 127,
+   "round": 7
+  }
+ ]
+}

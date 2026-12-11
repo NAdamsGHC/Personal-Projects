@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donkey Gambit Analysis</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1: #00261b; --bg2: #004833; --deep: #004833; --card: #ffffff; --panel: #f1f7f3; --panel2: #e5f1e9;
+    --line: rgba(0,50,30,.11); --ink: #0e2a1f; --muted: #5f7469;
+    --green: #22d47b; --emerald: #00824a; --gold: #ffc72c; --gold2: #e3a300; --goldrow: #fff3c8;
+    --red: #e5484d; --redrow: #fde3e5; --board-red: #d7262e; --board-green: #0d8a48;
+    --shadow: 0 8px 22px rgba(0,20,12,.32);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Poppins", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(1100px 600px at 85% -10%, #00704a 0%, transparent 60%),
+                radial-gradient(900px 500px at -10% 30%, #003524 0%, transparent 55%),
+                linear-gradient(115deg, var(--bg1) 0%, var(--bg2) 100%);
+    background-attachment: fixed; min-height: 100vh;
+  }
+  /* faint dartboard wires */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-400 -400 800 800'><g fill='none' stroke='white' stroke-opacity='0.07' stroke-width='2'><circle r='380'/><circle r='350'/><circle r='225'/><circle r='200'/><circle r='34'/><circle r='14'/><g id='w'><line x1='34' y1='0' x2='350' y2='0' transform='rotate(9)'/></g></g></svg>"),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-400 -400 800 800'><g stroke='white' stroke-opacity='0.06' stroke-width='2'><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(9)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(27)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(45)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(63)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(81)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(99)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(117)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(135)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(153)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(171)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(189)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(207)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(225)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(243)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(261)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(279)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(297)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(315)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(333)'/><line x1='0' y1='-34' x2='0' y2='-350' transform='rotate(351)'/></g></svg>");
+    background-size: min(130vw, 1100px) auto; background-position: center 30%; background-repeat: no-repeat;
+  }
+  .wrap { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 18px 14px 40px; }
+
+  header.hero { position: relative; border-radius: 20px; overflow: hidden; padding: 24px 22px 20px;
+    color: #fff; background: linear-gradient(115deg, #003a29 0%, #00603f 100%);
+    border: 1px solid rgba(255,255,255,.18); box-shadow: var(--shadow); min-height: 170px; }
+  header.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(500px 210px at 30% -60%, rgba(34,212,123,.28), transparent 70%); }
+  .hero .board { position: absolute; right: -46px; top: 50%; transform: translateY(-50%) rotate(-9deg);
+    width: 230px; height: 230px; opacity: .95; filter: drop-shadow(0 6px 16px rgba(0,0,0,.45)); }
+  .hero .txt { position: relative; z-index: 1; max-width: 70%; }
+  .hero .comp { font-size: 12px; font-weight: 600; letter-spacing: .8px; color: var(--green); text-transform: uppercase; }
+  .hero h1 { margin: 6px 0 4px; font-weight: 800; font-size: 33px; line-height: 1.05; letter-spacing: -.3px; }
+  .hero h1 .thin { color: var(--gold); }
+  .hero .sub { color: #cfe9dc; font-size: 13.5px; }
+  .pillrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; position: relative; z-index: 1; }
+  .pill { font-size: 11.5px; font-weight: 600; letter-spacing: .2px;
+    background: rgba(0,0,0,.30); border: 1px solid rgba(255,255,255,.16); color: #e8f6ee;
+    padding: 5px 11px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+  .pill.green { color: #00321f; background: var(--green); border-color: var(--green); }
+  .pill.gold { color: #3a2a00; background: var(--gold); border-color: var(--gold); }
+  .pill .donk { width: 16px; height: 16px; }
+
+  .banner { margin-top: 14px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+  .bhead { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; user-select: none; }
+  .bhead .bt { font-weight: 600; font-size: 14.5px; color: var(--deep); }
+  .bhead .bsum { font-size: 12px; color: var(--muted); }
+  .h2chev { margin-left: auto; font-size: 12px; color: var(--muted); transition: transform .18s; }
+  .collapsed .h2chev { transform: rotate(-90deg); }
+  .collapsed .bbody, .collapsed .cardbody { display: none; }
+  .bbody { padding: 2px 16px 14px; display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 12px; }
+  .fld label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .3px; color: var(--muted); margin-bottom: 5px; }
+  .fld input[type=number], .fld input[type=text] { width: 100%; font: inherit; font-size: 15px; font-weight: 600;
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { flex: 1; border: 0; background: var(--panel); font: inherit; font-size: 12.5px; font-weight: 600;
+    padding: 8px 4px; cursor: pointer; color: var(--ink); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--deep); color: #fff; }
+  .risk { margin-top: 6px; }
+  .risk .bar { position: relative; height: 6px; border-radius: 4px; background: linear-gradient(90deg, #22d47b, #ffc72c 50%, #e5484d); }
+  .risk.rev .bar { background: linear-gradient(90deg, #e5484d, #ffc72c 50%, #22d47b); }
+  .risk .bar i { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: #fff;
+    border: 2px solid var(--deep); transform: translate(-50%, -50%); transition: left .2s; }
+  .risk .ends { display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+  .risk .ends .r { color: var(--red); } .risk .ends .s { color: var(--emerald); }
+  .fld .hint { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+
+  nav.tabs { position: sticky; top: 0; z-index: 30; display: flex; gap: 8px; overflow-x: auto;
+    padding: 12px 2px; margin: 6px -2px 2px; backdrop-filter: blur(8px);
+    background: linear-gradient(rgba(0,38,27,.93), rgba(0,38,27,.78)); }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.92); color: var(--ink);
+    border-radius: 999px; padding: 7px 15px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tab.on { background: var(--green); border-color: var(--green); color: #00321f; }
+
+  section.card { position: relative; background: var(--card); border-radius: 18px; box-shadow: var(--shadow);
+    overflow: hidden; margin-top: 12px; }
+  section.card > h2 { margin: 0; padding: 14px 18px; font-size: 15.5px; font-weight: 600;
+    display: flex; align-items: center; gap: 10px; }
+  section.card > h2::before { content: ""; width: 5px; height: 18px; border-radius: 3px;
+    background: linear-gradient(var(--board-red), var(--board-green)); }
+  .cardbody { border-top: 1px solid var(--line); }
+  .empty { padding: 22px 18px; color: var(--muted); font-size: 13.5px; }
+  .err { padding: 22px 18px; color: #b00040; font-size: 13.5px; }
+
+  .mwbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+  .mwbtn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px;
+    width: 36px; height: 32px; font: inherit; font-weight: 700; cursor: pointer; }
+  .mwbtn:hover:not(:disabled) { background: var(--panel); }
+  .mwbtn:disabled { opacity: .3; cursor: default; }
+  .mwsel { flex: 1; text-align: center; font-weight: 600; font-size: 14.5px; }
+  .mwsel small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+  .sesshead { padding: 12px 18px 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .4px;
+    color: var(--board-red); text-transform: uppercase; background: var(--panel); border-top: 1px solid var(--line); }
+
+  /* match card */
+  .mc { padding: 12px 16px 14px; border-top: 1px solid var(--line); position: relative; transition: background .2s; }
+  .mc.golden { background: linear-gradient(180deg, #fff8dc 0%, #fffdf3 100%); box-shadow: inset 4px 0 0 var(--gold); }
+  .mhead { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .2px; }
+  .mhead .gtag { margin-left: auto; }
+  .mrow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 8px; }
+  .pl { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .pl.b { align-items: flex-end; text-align: right; }
+  .pname { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; line-height: 1.2; cursor: pointer; }
+  .pl.b .pname { flex-direction: row-reverse; }
+  .pname .nm { overflow: hidden; text-overflow: ellipsis; }
+  .pname:hover .nm { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
+  .pl.lost .pname { color: var(--muted); font-weight: 600; }
+  .pmeta { font-size: 11px; color: var(--muted); }
+  .seed { font-size: 10px; font-weight: 700; color: #fff; background: var(--deep); border-radius: 5px; padding: 1px 5px; flex: 0 0 auto; }
+  .seed.q { background: #6b7c73; }
+  .donk { width: 26px; height: 26px; flex: 0 0 auto; }
+  .mid { text-align: center; min-width: 74px; }
+  .mid .pc { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .mid .sc { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
+  .mid .bo { font-size: 10px; color: var(--muted); }
+  .pbar { display: flex; height: 6px; border-radius: 4px; overflow: hidden; margin: 9px 0 2px; background: var(--panel2); }
+  .pbar i { display: block; height: 100%; }
+  .pbar .a { background: var(--emerald); }
+  .pbar .b { background: #7fb79a; }
+  .pbar.flip .a { background: #7fb79a; }
+  .pbar.flip .b { background: var(--emerald); }
+
+  .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 9px; }
+  .pbox { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+  .pbox.isdonk { border-color: #b9d7c6; }
+  .pbox.gold { background: #fff3c8; border-color: var(--gold2); }
+  .pbox .vl { font-size: 12.5px; font-weight: 700; color: var(--deep); }
+  .pbox.gold .vl { color: #7a5600; }
+  .pbox .fr { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .pbox .in { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .pbox input { width: 100%; min-width: 0; font: inherit; font-size: 15px; font-weight: 700; padding: 6px 8px;
+    border: 1px solid #cfe0d6; border-radius: 9px; background: #fff; color: var(--ink); }
+  .pbox input:focus { outline: 2px solid var(--green); outline-offset: 0; border-color: transparent; }
+  .pbox input.bad { border-color: var(--red); }
+  .pbox .ed { font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .ed.pos { color: var(--emerald); } .ed.neg { color: var(--red); }
+
+  .verdict { margin-top: 9px; font-size: 12.5px; line-height: 1.45; border-radius: 10px; padding: 8px 11px;
+    background: var(--panel); color: var(--ink); display: flex; align-items: center; gap: 9px; }
+  .verdict .donk { width: 30px; height: 30px; }
+  .verdict.gold { background: linear-gradient(90deg, #ffe07a, #ffc72c); color: #3a2a00; font-weight: 600; }
+  .verdict.gold b { font-weight: 800; }
+  .verdict.meh { color: var(--muted); }
+  .verdict.done { background: #eef3f0; }
+  .spread { margin-top: 7px; font-size: 11.5px; color: var(--muted); display: grid; grid-template-columns: repeat(4, auto); gap: 4px 14px; }
+  .spread b { color: var(--ink); font-weight: 700; }
+  .spread .wide { grid-column: 1 / -1; }
+
+  .gtag { font-size: 10px; font-weight: 800; letter-spacing: .6px; color: #3a2a00; background: var(--gold);
+    border-radius: 5px; padding: 2px 6px; }
+  .lvtag { font-size: 9.5px; font-weight: 700; letter-spacing: .6px; color: #fff; background: var(--red); border-radius: 4px; padding: 1px 5px; }
+  .lvdot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); display: inline-block; animation: lvpulse 1.6s ease-in-out infinite; }
+  @keyframes lvpulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+  .mc.golden .donk.gold { animation: shine 2.4s ease-in-out infinite; }
+  @keyframes shine { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255,199,44,0)); } 50% { filter: drop-shadow(0 0 6px rgba(255,190,20,.95)); } }
+  @media (prefers-reduced-motion: reduce) { .lvdot, .mc.golden .donk.gold { animation: none; } }
+
+  /* matches tab: compact fixture + result rows */
+  .fixrow { display: grid; grid-template-columns: 54px 1fr auto; gap: 10px; align-items: center;
+    padding: 9px 16px; border-top: 1px solid var(--line); cursor: pointer; }
+  .fixrow:hover { background: var(--panel); }
+  .fixrow.golden { background: #fff8dc; box-shadow: inset 4px 0 0 var(--gold); }
+  .fxtime { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .fxtime .stage { display: inline-block; margin-top: 2px; font-size: 9.5px; font-weight: 700; letter-spacing: .4px;
+    color: #fff; background: var(--deep); border-radius: 4px; padding: 1px 5px; }
+  .teams2 { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .tl { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; min-width: 0; }
+  .tl .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tl .donk { width: 20px; height: 20px; }
+  .tl .p { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tl.w { font-weight: 800; } .tl.l { color: var(--muted); }
+  .tl .sc { margin-left: auto; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; min-width: 14px; text-align: right; }
+  .tl.l .sc { color: var(--muted); }
+  .fxright { text-align: right; min-width: 64px; font-size: 11px; color: var(--muted); }
+  .fxright .vs { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .fxright .dc { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .4px; color: #3a2a00;
+    background: var(--gold); border-radius: 5px; padding: 2px 6px; }
+  .fxright .live { color: var(--red); font-weight: 700; }
+  .dtally { display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 10px; align-items: center; padding: 14px 16px; }
+  .dtally .donk { width: 54px; height: 54px; }
+  .dtally .stat { background: var(--panel); border-radius: 12px; padding: 8px 6px; text-align: center; }
+  .dtally .stat .n { font-weight: 800; font-size: 22px; color: var(--deep); line-height: 1.1; }
+  .dtally .stat.big .n { color: #9a6a00; }
+  .dtally .stat .l { font-size: 10px; color: var(--muted); letter-spacing: .3px; }
+  .upset { padding: 0 16px 14px; font-size: 12.5px; color: var(--muted); }
+  .upset b { color: var(--ink); }
+  .ydsum { padding: 10px 16px 2px; font-size: 12.5px; color: var(--muted); }
+  .ydsum b { color: var(--ink); }
+
+  /* bracket */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px 4px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 11px;
+    font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
+  .chip.on { background: var(--deep); color: #fff; border-color: var(--deep); }
+  .secname { padding: 4px 16px 0; font-size: 12px; color: var(--muted); }
+  .bscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 8px 10px 14px; }
+  .bracket { display: flex; gap: 14px; min-width: max-content; }
+  .bcol { display: flex; flex-direction: column; justify-content: space-around; gap: 8px; width: 186px; }
+  .bcol h4 { margin: 0 0 2px; font-size: 10.5px; color: var(--muted); letter-spacing: .4px; text-transform: uppercase; text-align: center; }
+  .bcol .stack { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 8px; }
+  .bm { border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,30,15,.08); }
+  .bm:hover { border-color: var(--green); }
+  .bm.golden { border-color: var(--gold2); box-shadow: 0 0 0 2px rgba(255,199,44,.45); }
+  .bp { display: flex; align-items: center; gap: 5px; padding: 5px 7px; font-size: 12px; min-height: 28px; }
+  .bp + .bp { border-top: 1px solid var(--line); }
+  .bp .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .bp.w .nm { font-weight: 800; }
+  .bp.l { color: var(--muted); }
+  .bp .s { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .bp .pr { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bp .donk { width: 18px; height: 18px; }
+  .bp.tbd .nm { color: #9aa9a1; font-weight: 500; font-style: italic; }
+  .bm.chalk { cursor: default; }
+  .bm .when.ok { background: #dff5e8; color: var(--emerald); font-weight: 700; }
+  .bm .when.miss { background: #fff1c8; color: #7a5600; font-weight: 700; }
+  .bm .when { font-size: 9.5px; color: var(--muted); padding: 2px 7px; background: var(--panel); }
+
+  /* rankings */
+  .tscroll { overflow-x: auto; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .t th { font-size: 10.5px; letter-spacing: .3px; color: var(--muted); text-align: right; padding: 10px 8px 8px;
+    border-bottom: 1px solid var(--line); font-weight: 600; white-space: nowrap; }
+  .t th.l, .t td.l { text-align: left; }
+  .t td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  .t tr.out td { color: #9aa9a1; }
+  .t tr.out .pnm { text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
+  .t .pos { color: var(--muted); font-weight: 700; width: 30px; }
+  .t .pnm { font-weight: 700; cursor: pointer; }
+  .t .elo { font-weight: 800; color: var(--emerald); }
+  .t .mv.up { color: var(--emerald); font-weight: 700; } .t .mv.dn { color: var(--red); font-weight: 700; }
+  .t.pred td { font-size: 12.5px; padding: 8px 6px; text-align: center; }
+  .t.pred th { text-align: center; padding: 10px 6px 8px; }
+  .t.pred td.l, .t.pred th.l { text-align: left; }
+  .t.pred td.cert { color: var(--emerald); font-weight: 800; }
+  .t.pred td.nil { color: #b9c6bf; }
+  .t.pred td.fair { font-weight: 700; color: var(--deep); white-space: nowrap; }
+  .fchips { display: inline-flex; gap: 3px; }
+  .fc { width: 16px; height: 16px; border-radius: 4px; font-size: 9.5px; font-weight: 800; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; }
+  .fc.W { background: var(--emerald); } .fc.L { background: #c8d3cd; color: #44574d; }
+  .fc.D { box-shadow: 0 0 0 2px var(--gold); }
+
+  /* player sheet */
+  .sheet { position: fixed; inset: 0; z-index: 60; background: rgba(0,20,12,.6); display: none;
+    align-items: flex-end; justify-content: center; }
+  .sheet.open { display: flex; }
+  .sheetin { background: #fff; width: 100%; max-width: 640px; max-height: 88vh; overflow: auto;
+    border-radius: 20px 20px 0 0; box-shadow: var(--shadow); }
+  @media (min-width: 700px) { .sheet { align-items: center; } .sheetin { border-radius: 20px; } }
+  .shhead { position: sticky; top: 0; background: linear-gradient(115deg, #003a29, #00603f); color: #fff; padding: 16px 18px;
+    display: flex; align-items: center; gap: 12px; z-index: 2; }
+  .shhead h3 { margin: 0; font-size: 19px; }
+  .shhead .sub { font-size: 12px; color: #cfe9dc; }
+  .shx { margin-left: auto; background: rgba(255,255,255,.15); border: 0; color: #fff; width: 32px; height: 32px;
+    border-radius: 50%; font-size: 18px; cursor: pointer; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 16px 4px; }
+  .stat { background: var(--panel); border-radius: 12px; padding: 8px 6px; text-align: center; }
+  .stat .n { font-weight: 800; font-size: 18px; color: var(--deep); }
+  .stat .l { font-size: 10px; color: var(--muted); letter-spacing: .3px; }
+  .spark { padding: 6px 16px 0; }
+  .spark svg { width: 100%; height: 64px; display: block; }
+  .frow { display: grid; grid-template-columns: 18px 1fr auto auto; gap: 8px; align-items: center; padding: 8px 16px;
+    border-top: 1px solid var(--line); font-size: 12.5px; }
+  .frow .ev { font-size: 10.5px; color: var(--muted); }
+  .frow .sc { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .frow .av { font-size: 11px; color: var(--muted); text-align: right; min-width: 64px; }
+  .sheet .mc { border-top: 0; }
+
+  footer { margin-top: 26px; text-align: center; color: rgba(255,255,255,.8); font-size: 12px; line-height: 1.85; }
+  footer a { color: var(--green); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .small { font-size: 11px; color: rgba(255,255,255,.62); max-width: 640px; margin: 8px auto 0; }
+
+  @media (max-width: 520px) {
+    .hero h1 { font-size: 27px; }
+    .hero .board { width: 170px; height: 170px; right: -50px; }
+    .bbody { grid-template-columns: 1fr 1fr; }
+    .bbody .fld:first-child { grid-column: 1 / -1; }
+    .pname { font-size: 13.5px; }
+    .mc { padding: 11px 12px 12px; }
+    .spread { grid-template-columns: auto auto; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <svg class="board" id="board" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+    <div class="txt">
+      <div class="comp">PDC World Darts Championship 2026/27</div>
+      <h1>Donkey Gambit <span class="thin">Analysis</span></h1>
+      <div class="sub">Back the underdog. Go big when the donkey's golden.</div>
+    </div>
+    <div class="pillrow" id="pills"></div>
+  </header>
+
+  <div class="banner" id="settings">
+    <div class="bhead" data-toggle="settings">
+      <span class="bt">Bankroll &amp; staking</span>
+      <span class="bsum" id="setsum"></span>
+      <span class="h2chev">▼</span>
+    </div>
+    <div class="bbody">
+      <div class="fld"><label for="bank">Bankroll (£)</label>
+        <input id="bank" type="number" min="0" step="1" inputmode="decimal">
+        <div class="hint">Kept in this browser only</div></div>
+      <div class="fld"><label>Kelly fraction</label>
+        <div class="seg" id="kelly"><button data-v="0.25">¼</button><button data-v="0.5">½</button><button data-v="1">Full</button></div>
+        <div class="risk" id="kellyrisk"><div class="bar"><i></i></div><div class="ends"><span class="s">Safer</span><span class="r">Riskier</span></div></div></div>
+      <div class="fld"><label for="edge">Golden at edge of</label>
+        <div class="seg" id="edge"><button data-v="0.03">3%</button><button data-v="0.05">5%</button><button data-v="0.1">10%</button></div>
+        <div class="risk rev" id="edgerisk"><div class="bar"><i></i></div><div class="ends"><span class="r">Riskier</span><span class="s">Safer</span></div></div></div>
+      <div class="fld"><label>Show prices as</label>
+        <div class="seg" id="fmt"><button data-v="frac">5/2</button><button data-v="dec">3.50</button></div></div>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-tab="matches">Matches</button>
+    <button class="tab" data-tab="today">Value finder</button>
+    <button class="tab" data-tab="bracket">Bracket</button>
+    <button class="tab" data-tab="prediction">Prediction</button>
+    <button class="tab" data-tab="rankings">Donkey Elo rankings</button>
+  </nav>
+
+  <div id="view"></div>
+
+  <footer id="foot"></footer>
+</div>
+
+<div class="sheet" id="sheet"><div class="sheetin" id="sheetin"></div></div>
+
+<script>
+"use strict";
+/* ---------------------------------------------------------------- data */
+const RAW = "https://raw.githubusercontent.com/NAdamsGHC/Personal-Projects/main/donkey-gambit/data/";
+const LOCAL = "./data/";
+const opts = { cache: "no-store" };
+async function fetchJSON(name) {
+  for (const base of [RAW, LOCAL]) {
+    try {
+      const r = await fetch(base + name + "?v=" + Date.now(), opts);
+      if (r.ok) return await r.json();
+    } catch (e) { /* try next */ }
+  }
+  return null;
+}
+
+/* ---------------------------------------------------------------- settings */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem("dg." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("dg." + k, JSON.stringify(v)); } catch (e) {} },
+};
+const SET = Object.assign({ bank: 100, kelly: 0.25, edge: 0.05, fmt: "frac", tab: "matches", open: window.innerWidth > 560 }, LS.get("settings", {}));
+const ODDS = LS.get("odds", {});
+const saveSet = () => LS.set("settings", SET);
+const saveOdds = () => LS.set("odds", ODDS);
+
+/* ---------------------------------------------------------------- model (mirrors scripts/model.py) */
+function comb(n, k) { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; }
+function race(p, n) { const q = 1 - p; let s = 0; for (let k = 0; k < n; k++) s += comb(n - 1 + k, k) * p ** n * q ** k; return s; }
+function tiebreak(p, level, cap) { const q = 1 - p; let v = p; for (let i = 0; i < cap - level; i++) v = p * p + 2 * p * q * v; return v; }
+function setWin(p, deciding = false) {
+  if (!deciding) return race(p, 3);
+  const q = 1 - p;
+  const lead = p ** 3 + 3 * p ** 3 * q;          // 3-0, 3-1
+  const level = 6 * p * p * q * q;                // 2-2
+  return lead + level * tiebreak(p, 2, 5);        // two clear, sudden death at 5-5
+}
+function matchWin(p, bestOf, unit = "sets") {
+  const need = Math.floor(bestOf / 2) + 1;
+  if (unit === "legs") return race(p, need);
+  const s = setWin(p), t = 1 - s, sd = setWin(p, true);
+  let early = 0;
+  for (let k = 0; k < need - 1; k++) early += comb(need - 1 + k, k) * s ** need * t ** k;
+  const level = comb(2 * (need - 1), need - 1) * s ** (need - 1) * t ** (need - 1);
+  return early + level * sd;
+}
+const legProb = (ra, rb, scale) => 1 / (1 + 10 ** (-(ra - rb) / scale));
+
+function norm(s) {
+  return String(s || "").replace(/\(.*?\)/g, " ").toLowerCase()
+    .replace(/ł/g, "l").replace(/ø/g, "o").replace(/ß/g, "ss").replace(/đ/g, "d")
+    .normalize("NFKD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+}
+
+/* ---------------------------------------------------------------- prices */
+const LADDER = [[1,10],[1,8],[1,7],[1,6],[1,5],[2,9],[1,4],[2,7],[3,10],[1,3],[4,11],[2,5],[4,9],[1,2],[8,15],[4,7],[8,13],[4,6],[8,11],[4,5],[5,6],[10,11],[1,1],[11,10],[6,5],[5,4],[11,8],[6,4],[13,8],[7,4],[15,8],[2,1],[9,4],[5,2],[11,4],[3,1],[10,3],[7,2],[4,1],[9,2],[5,1],[11,2],[6,1],[13,2],[7,1],[15,2],[8,1],[9,1],[10,1],[11,1],[12,1],[14,1],[16,1],[18,1],[20,1],[22,1],[25,1],[28,1],[33,1],[40,1],[50,1],[66,1],[80,1],[100,1],[150,1],[200,1],[250,1],[500,1]]
+  .map(([n, d]) => ({ n, d, dec: 1 + n / d, s: n === d ? "evs" : n + "/" + d }));
+function fracNear(dec) { let b = LADDER[0]; for (const l of LADDER) if (Math.abs(l.dec - dec) < Math.abs(b.dec - dec)) b = l; return b.s; }
+function fracCeil(dec) { for (const l of LADDER) if (l.dec >= dec - 1e-9) return l; return null; }
+function showPrice(dec) { return SET.fmt === "dec" ? dec.toFixed(2) : fracNear(dec); }
+function showLine(dec) {
+  if (SET.fmt === "dec") return dec.toFixed(2) + "+";
+  const l = fracCeil(dec);
+  return l ? l.s + " or bigger" : "500/1+";
+}
+function parsePrice(s) {
+  s = String(s || "").trim().toLowerCase().replace(/\s+/g, "");
+  if (!s) return null;
+  if (/^(evs?|evens|even)$/.test(s)) return 2;
+  let m = s.match(/^(\d+(?:\.\d+)?)[\/-](\d+(?:\.\d+)?)$/);
+  if (m) { const d = +m[2]; return d > 0 ? 1 + (+m[1]) / d : null; }
+  m = s.match(/^([+-])(\d{3,})$/);
+  if (m) { const x = +m[2]; return m[1] === "+" ? 1 + x / 100 : 1 + 100 / x; }
+  if (/^\d+(\.\d+)?$/.test(s)) { const d = +s; return d > 1.001 ? d : null; }
+  return null;
+}
+const pct = (x, dp = 0) => (100 * x).toFixed(dp) + "%";
+const money = x => "£" + (x >= 100 ? x.toFixed(0) : x.toFixed(2));
+
+/* ---------------------------------------------------------------- icons */
+function donkeySVG(kind = "plain") {
+  const g = kind === "gold";
+  const id = "dg" + Math.random().toString(36).slice(2, 8);
+  const body = g ? `url(#${id})` : "#8f877c", muz = g ? "#fff1bd" : "#ddd3c5", ear = g ? "#f3b51c" : "#b99f95", out = g ? "#9a6a00" : "#4d463e";
+  return `<svg class="donk ${g ? "gold" : ""}" viewBox="0 0 64 64" aria-label="${g ? "golden donkey" : "donkey"}" role="img">
+    ${g ? `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#f4bf26"/><stop offset="1" stop-color="#c98d00"/></linearGradient></defs>` : ""}
+    <g stroke="${out}" stroke-width="2" stroke-linejoin="round">
+      <path d="M20 27 C13 18 12 6 15 3 C20 5 25 15 27 23 Z" fill="${body}"/>
+      <path d="M19 22 C16 15 16 9 17 7 C20 10 22 15 23 20 Z" fill="${ear}" stroke="none"/>
+      <path d="M31 23 C31 13 35 3 39 2 C42 6 39 17 35 25 Z" fill="${body}"/>
+      <path d="M33 20 C33 13 36 7 38 5 C39 9 37 15 35 20 Z" fill="${ear}" stroke="none"/>
+      <path d="M14 33 C14 24 22 20 31 21 C40 22 45 28 49 36 L56 47 C59 53 55 59 48 59 L38 59 C30 59 26 53 24 47 L18 42 C15 39 14 36 14 33 Z" fill="${body}"/>
+      <path d="M38 50 C38 44 44 41 50 42 C56 43 59 48 57 53 C55 58 49 59 44 58 C40 57 38 54 38 50 Z" fill="${muz}"/>
+      <path d="M22 25 C24 30 22 35 18 38" fill="none" stroke="${out}" stroke-width="2"/>
+    </g>
+    <ellipse cx="49" cy="49" rx="1.8" ry="2.6" fill="${out}"/><ellipse cx="54" cy="50" rx="1.4" ry="2.2" fill="${out}"/>
+    <circle cx="30" cy="34" r="3.2" fill="#1b1612"/><circle cx="31" cy="33" r="1" fill="#fff"/>
+    <path d="M42 55 Q46 57 51 55.5" fill="none" stroke="${out}" stroke-width="1.6" stroke-linecap="round"/>
+    ${g ? `<path d="M55 10 L57 15 L62 17 L57 19 L55 24 L53 19 L48 17 L53 15 Z" fill="#fff6c9" stroke="#e0a400" stroke-width="1"/>` : ""}
+  </svg>`;
+}
+function boardSVG() {
+  const order = [20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+  const R = { dbo: 100, dbi: 94, to: 63, ti: 57, ob: 16, b: 6.5 };
+  const pt = (r, a) => [r * Math.sin(a), -r * Math.cos(a)];
+  const wedge = (r1, r2, a1, a2, fill) => {
+    const [x1, y1] = pt(r2, a1), [x2, y2] = pt(r2, a2), [x3, y3] = pt(r1, a2), [x4, y4] = pt(r1, a1);
+    return `<path d="M${x1.toFixed(2)} ${y1.toFixed(2)} A${r2} ${r2} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L${x3.toFixed(2)} ${y3.toFixed(2)} A${r1} ${r1} 0 0 0 ${x4.toFixed(2)} ${y4.toFixed(2)}Z" fill="${fill}"/>`;
+  };
+  let s = `<circle r="110" fill="#141414"/>`;
+  for (let i = 0; i < 20; i++) {
+    const a1 = (i * 18 - 9) * Math.PI / 180, a2 = (i * 18 + 9) * Math.PI / 180;
+    const dark = i % 2 === 0, single = dark ? "#1a1a1a" : "#efe3c2", ring = dark ? "#d7262e" : "#0d8a48";
+    s += wedge(R.dbi, R.dbo, a1, a2, ring) + wedge(R.to, R.dbi, a1, a2, single) + wedge(R.ti, R.to, a1, a2, ring) + wedge(R.ob, R.ti, a1, a2, single);
+    const [tx, ty] = pt(105, i * 18 * Math.PI / 180);
+    s += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle" dominant-baseline="central" font-family="Poppins,sans-serif">${order[i]}</text>`;
+  }
+  s += `<circle r="${R.ob}" fill="#0d8a48"/><circle r="${R.b}" fill="#d7262e"/>`;
+  s += `<g stroke="#c9c9c9" stroke-width=".6" fill="none" opacity=".8"><circle r="${R.dbo}"/><circle r="${R.dbi}"/><circle r="${R.to}"/><circle r="${R.ti}"/><circle r="${R.ob}"/><circle r="${R.b}"/></g>`;
+  // a dart in treble 20
+  s += `<g transform="translate(4 -60) rotate(28)"><rect x="-1" y="0" width="2" height="34" fill="#cfd8dc"/><rect x="-2.6" y="6" width="5.2" height="16" rx="2" fill="#2b2b2b"/><path d="M0 30 L-9 46 L0 42 L9 46 Z" fill="#22d47b"/></g>`;
+  return s;
+}
+
+/* ---------------------------------------------------------------- state */
+let WC = null, RAT = null, STATE = null;
+
+function baseRating(p) {
+  const P = RAT ? RAT.params : { base: 1450, baseQ: 1400 };
+  return p && p.seed === "Q" ? P.baseQ : P.base;
+}
+
+/* Replay the tournament so far: every match gets the ratings both players
+   carried into it, and finished matches move the ratings on (same rule as
+   scripts/elo.py). */
+function computeState() {
+  const P = Object.assign({ scale: 400, k: 12, newBoost: 1.5, base: 1450, baseQ: 1400, n0: 0, cal: 1, gamma: 0, alpha: 0.2, avgPrior: 88 }, RAT ? RAT.params : {});
+  // RAW = stored rating that results move; E = the rating used to predict and
+  // show, pulled toward the start value while a player has few matches.
+  const RAW = {}, N = {}, B0 = {}, R = {}, START = {}, AV = {}, AV0 = {};
+  const players = RAT ? RAT.players : {};
+  const eff = k => P.n0 ? B0[k] + (RAW[k] - B0[k]) * N[k] / (N[k] + P.n0) : RAW[k];
+  const rating = p => {
+    const k = norm(p.name);
+    if (!(k in RAW)) {
+      const pl = players[k];
+      B0[k] = baseRating(p);
+      RAW[k] = pl ? (pl.raw != null ? pl.raw : pl.r) : B0[k];
+      N[k] = pl ? pl.n : 0;
+      AV[k] = AV0[k] = pl && pl.avgEw != null ? pl.avgEw : P.avgPrior;
+      R[k] = START[k] = eff(k);
+    }
+    return R[k];
+  };
+  const rounds = Object.fromEntries(WC.rounds.map(r => [r.n, r]));
+  const ms = WC.matches.slice().sort((x, y) => x.round - y.round || (x.no || 999) - (y.no || 999) || x.slot - y.slot);
+  const info = {};
+  for (const m of ms) {
+    const rd = rounds[m.round];
+    const o = { m, rd, bestOf: rd.bestOf };
+    if (m.a && m.b) {
+      const ra = rating(m.a), rb = rating(m.b);
+      const ka0 = norm(m.a.name), kb0 = norm(m.b.name);
+      // as elo.py predict(): calibrated rating gap plus the running-average gap
+      const p = legProb(P.cal * (ra - rb) + P.gamma * (AV[ka0] - AV[kb0]), 0, P.scale);
+      o.ra = ra; o.rb = rb; o.p = p;
+      o.pa = matchWin(p, rd.bestOf, "sets");
+      if (m.status === "done" && m.score) {
+        const [sa, sb] = m.score, n = sa + sb;
+        const step = P.k * Math.sqrt(n) * (sa / n - setWin(legProb(ra, rb, P.scale)));  // as elo.py update()
+        const ka = norm(m.a.name), kb = norm(m.b.name);
+        const boost = k => 1 + P.newBoost * Math.max(0, 10 - N[k]) / 10;
+        RAW[ka] += step * boost(ka); RAW[kb] -= step * boost(kb);
+        N[ka]++; N[kb]++;
+        R[ka] = eff(ka); R[kb] = eff(kb);
+        if (m.avg) [[ka, m.avg[0]], [kb, m.avg[1]]].forEach(([k, x]) => { if (x) AV[k] = (1 - P.alpha) * AV[k] + P.alpha * x; });
+        o.winner = sa > sb ? "a" : "b";
+      }
+    }
+    info[m.id] = o;
+  }
+  // who's still in
+  const alive = {};
+  for (const m of WC.matches) if (m.round === 1) for (const s of ["a", "b"]) if (m[s]) alive[norm(m[s].name)] = { name: m[s].name, seed: m[s].seed, out: null, best: 1 };
+  for (const m of ms) {
+    const o = info[m.id];
+    if (!m.a || !m.b) continue;
+    for (const s of ["a", "b"]) { const k = norm(m[s].name); if (alive[k]) alive[k].best = Math.max(alive[k].best, m.round); }
+    if (o.winner) { const l = o.winner === "a" ? "b" : "a"; const k = norm(m[l].name); if (alive[k]) alive[k].out = m.round; }
+  }
+  // Chance that player x beats player y over a given number of sets, from
+  // current ratings (same formula as each match card).
+  const beat = (x, y, bestOf) => matchWin(legProb(P.cal * (R[x] - R[y]) + P.gamma * (AV[x] - AV[y]), 0, P.scale), bestOf, "sets");
+  // Same, frozen at the ratings everyone brought into the tournament.
+  const beat0 = (x, y, bestOf) => matchWin(legProb(P.cal * (START[x] - START[y]) + P.gamma * (AV0[x] - AV0[y]), 0, P.scale), bestOf, "sets");
+  const st = { info, R, START, alive, rounds, beat, beat0 };
+  st.proj = project(st);
+  return st;
+}
+
+/* Exact bracket projection. For every match slot: the probability of each
+   player winning it, built up round by round from the two feeder slots.
+   Finished matches are fixed; a match in play is treated as not started. */
+function project(st) {
+  const key = r => WC.rounds[r - 1].key;
+  const byId = Object.fromEntries(WC.matches.map(m => [m.id, m]));
+  const win = {};            // "R2-5" -> { player key: prob }
+  const reach = {};          // player key -> [P(play R1..F)], index 1..7, plus [8] = champion
+  const names = {};
+  for (let r = 1; r <= 7; r++) {
+    const n = { 1: 64, 2: 32, 3: 16, 4: 8, 5: 4, 6: 2, 7: 1 }[r];
+    for (let k = 1; k <= n; k++) {
+      const m = byId[`${key(r)}-${k}`];
+      let A, B;
+      if (r === 1) {
+        A = m && m.a ? { [norm(m.a.name)]: 1 } : {};
+        B = m && m.b ? { [norm(m.b.name)]: 1 } : {};
+        if (m) for (const s of ["a", "b"]) if (m[s]) names[norm(m[s].name)] = m[s];
+      } else {
+        A = win[`${key(r - 1)}-${2 * k - 1}`] || {};
+        B = win[`${key(r - 1)}-${2 * k}`] || {};
+      }
+      for (const [d] of [[A], [B]]) for (const x in d) { (reach[x] = reach[x] || Array(9).fill(0))[r] += d[x]; }
+      const out = {};
+      const o = m && st.info[m.id];
+      if (o && o.winner) {
+        out[norm(m[o.winner].name)] = 1;
+      } else {
+        const bo = WC.rounds[r - 1].bestOf;
+        for (const x in A) for (const y in B) {
+          const px = st.beat(x, y, bo), w = A[x] * B[y];
+          out[x] = (out[x] || 0) + w * px;
+          out[y] = (out[y] || 0) + w * (1 - px);
+        }
+      }
+      win[`${key(r)}-${k}`] = out;
+    }
+  }
+  for (const x in win["F-1"] || {}) (reach[x] = reach[x] || Array(9).fill(0))[8] = win["F-1"][x];
+  return { win, reach, names };
+}
+const topOf = d => { let b = null; for (const x in d) if (!b || d[x] > d[b]) b = x; return b ? [b, d[b]] : null; };
+
+function oddsFor(m) {
+  const o = ODDS[m.id];
+  const key = (m.a ? m.a.name : "") + "|" + (m.b ? m.b.name : "");
+  if (!o || o.key !== key) return { a: "", b: "", key };
+  return o;
+}
+
+/* The heart of it: model vs price for one match. */
+function analyse(m) {
+  const o = STATE.info[m.id];
+  if (!o || o.pa == null) return null;
+  const typed = oddsFor(m);
+  const side = (s) => {
+    const prob = s === "a" ? o.pa : 1 - o.pa;
+    const fair = 1 / prob;
+    const line = (1 + SET.edge) / prob;
+    const dec = parsePrice(typed[s]);
+    const r = { s, prob, fair, line, typed: typed[s], dec, bad: !!typed[s] && !dec };
+    if (dec) {
+      r.edge = prob * dec - 1;
+      r.kelly = (prob * dec - 1) / (dec - 1);
+      r.stake = r.kelly > 0 ? SET.bank * SET.kelly * r.kelly : 0;
+      r.value = r.edge >= SET.edge - 1e-9;
+    }
+    return r;
+  };
+  const A = side("a"), B = side("b");
+  const modelDonkey = o.pa < 0.5 ? "a" : "b";
+  let donkey = modelDonkey, marketDonkey = null;
+  if (A.dec && B.dec && A.dec !== B.dec) { marketDonkey = A.dec > B.dec ? "a" : "b"; donkey = marketDonkey; }
+  const D = donkey === "a" ? A : B;
+  const out = { o, A, B, donkey, modelDonkey, marketDonkey, golden: !!(D.dec && D.value) };
+  if (A.dec && B.dec) {
+    const ia = 1 / A.dec, ib = 1 / B.dec, over = ia + ib;
+    out.book = { ia, ib, over, margin: over - 1, nva: ia / over, nvb: ib / over };
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------- render helpers */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const seedChip = p => !p || !p.seed ? "" : `<span class="seed ${p.seed === "Q" ? "q" : ""}" title="${p.seed === "Q" ? "International qualifier" : "Seed " + esc(p.seed)}">${esc(p.seed)}</span>`;
+const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function fmtDate(iso, long) {
+  const d = new Date(iso + "T12:00:00Z");
+  return (long ? DOW[d.getUTCDay()] + " " : "") + d.getUTCDate() + " " + MON[d.getUTCMonth()];
+}
+function rateOf(name) { const k = norm(name); return STATE.R[k]; }
+function rankMap() {
+  const ks = Object.keys(STATE.alive).sort((x, y) => STATE.R[y] - STATE.R[x]);
+  return Object.fromEntries(ks.map((k, i) => [k, i + 1]));
+}
+
+function matchCard(m) {
+  const a = analyse(m);
+  const rd = STATE.rounds[m.round];
+  const head = `<div class="mhead">${m.no ? "Match " + String(m.no).padStart(2, "0") + " · " : ""}${rd.name} · best of ${rd.bestOf} sets
+      ${m.status === "live" ? '<span class="lvtag">LIVE</span>' : ""}
+      ${a && a.golden && m.status !== "done" ? '<span class="gtag">GOLDEN DONKEY</span>' : ""}</div>`;
+  if (!a) {
+    const nm = p => p ? esc(p.name) : "<i style='color:#9aa9a1'>To be decided</i>";
+    return `<div class="mc" data-id="${m.id}">${head}<div class="mrow"><div class="pl a"><div class="pname">${nm(m.a)}</div></div><div class="mid"><div class="pc">v</div></div><div class="pl b"><div class="pname">${nm(m.b)}</div></div></div></div>`;
+  }
+  const RK = rankMap();
+  const done = m.status === "done" || m.status === "live";
+  const pl = (s) => {
+    const p = m[s], S = s === "a" ? a.A : a.B;
+    const isD = a.donkey === s;
+    const gold = isD && a.golden;
+    const lost = a.o.winner && a.o.winner !== s;
+    const k = norm(p.name);
+    const r = s === "a" ? a.o.ra : a.o.rb;
+    return `<div class="pl ${s} ${lost ? "lost" : ""}">
+      <div class="pname" data-player="${esc(p.name)}">${seedChip(p)}<span class="nm">${esc(p.name)}</span>${isD ? donkeySVG(gold ? "gold" : "plain") : ""}</div>
+      <div class="pmeta">Elo ${Math.round(r)}${RK[k] ? " · #" + RK[k] : ""} · ${pct(S.prob)}</div></div>`;
+  };
+  const mid = done && m.score
+    ? `<div class="mid"><div class="sc">${m.score[0]}–${m.score[1]}</div><div class="bo">${m.status === "live" ? '<span class="lvdot"></span> in play' : "sets"}</div></div>`
+    : `<div class="mid"><div class="pc">${m.time ? m.time : "v"}</div><div class="bo">${m.date ? fmtDate(m.date) : ""}</div></div>`;
+  const flip = a.o.pa < 0.5;
+  const bar = `<div class="pbar ${flip ? "flip" : ""}"><i class="a" style="width:${(100 * a.o.pa).toFixed(1)}%"></i><i class="b" style="width:${(100 - 100 * a.o.pa).toFixed(1)}%"></i></div>`;
+  const pbox = (s) => {
+    const S = s === "a" ? a.A : a.B, isD = a.donkey === s;
+    const ed = S.dec ? `<span class="ed ${S.edge >= 0 ? "pos" : "neg"}">${S.edge >= 0 ? "+" : ""}${pct(S.edge, 1)}</span>` : "";
+    return `<div class="pbox ${isD ? "isdonk" : ""} ${isD && S.value ? "gold" : ""}">
+      <div class="vl">Value at ${showLine(S.line)}</div>
+      <div class="fr">Fair ${showPrice(S.fair)}${SET.fmt === "frac" ? " (" + S.fair.toFixed(2) + ")" : " (" + fracNear(S.fair) + ")"}</div>
+      <div class="in"><input type="text" inputmode="decimal" autocomplete="off" placeholder="Their price" data-id="${m.id}" data-side="${s}" value="${esc(S.typed || "")}" class="${S.bad ? "bad" : ""}" aria-label="Bookmaker price for ${esc(m[s].name)}">${ed}</div>
+    </div>`;
+  };
+  const prices = m.status === "done" ? "" : `<div class="prices">${pbox("a")}${pbox("b")}</div>`;
+
+  // verdict
+  const D = a.donkey === "a" ? a.A : a.B, dn = m[a.donkey].name;
+  let v;
+  if (m.status === "done") {
+    const dw = a.o.winner === a.modelDonkey;
+    v = `<div class="verdict done">${donkeySVG(dw ? "gold" : "plain")}<span>${dw ? `<b>The donkey came in.</b> ${esc(m[a.modelDonkey].name)} won at a model chance of ${pct(a.modelDonkey === "a" ? a.o.pa : 1 - a.o.pa)}.` : `Favourite won. ${esc(m[a.o.winner].name)} was ${pct(a.o.winner === "a" ? a.o.pa : 1 - a.o.pa)} with the model.`}</span></div>`;
+  } else if (a.golden) {
+    v = `<div class="verdict gold">${donkeySVG("gold")}<span><b>Golden donkey.</b> ${esc(dn)} at ${showPrice(D.dec)} is ${pct(D.edge, 1)} over fair.
+      ${SET.bank > 0 ? `${kellyName()} stake <b>${money(D.stake)}</b> (${pct(SET.kelly * D.kelly, 1)} of bank).` : ""}</span></div>`;
+  } else if (D.dec) {
+    v = `<div class="verdict meh">${donkeySVG("plain")}<span>${esc(dn)} at ${showPrice(D.dec)} is ${D.edge >= 0 ? pct(D.edge, 1) + " over fair, under your " + pct(SET.edge) + " bar" : pct(-D.edge, 1) + " short of fair"}. Golden at ${showLine(D.line)}.${D.kelly > 0 ? ` ${kellyName()} would still say ${money(D.stake)}.` : " No bet."}</span></div>`;
+  } else {
+    v = `<div class="verdict meh">${donkeySVG("plain")}<span>${esc(dn)} is the donkey at ${pct(D.prob)}. Type the price you see: golden at <b>${showLine(D.line)}</b>.</span></div>`;
+  }
+  if (a.marketDonkey && a.marketDonkey !== a.modelDonkey && m.status !== "done") {
+    v += `<div class="verdict" style="margin-top:6px"><span>The bookie has <b>${esc(m[a.marketDonkey].name)}</b> as the underdog, but Donkey Elo makes them the favourite. That's the gap the gambit lives on.</span></div>`;
+  }
+
+  let sp = "";
+  if (a.book && m.status !== "done") {
+    const b = a.book;
+    const nvD = a.donkey === "a" ? b.nva : b.nvb, pD = D.prob;
+    sp = `<div class="spread">
+      <span>Book <b>${pct(b.ia, 1)}</b> / <b>${pct(b.ib, 1)}</b></span>
+      <span>Overround <b>${pct(b.over, 1)}</b></span>
+      <span>Margin <b>${pct(b.margin, 1)}</b></span>
+      <span>Book fair ${esc(dn.split(" ").slice(-1)[0])} <b>${showPrice(1 / nvD)}</b> v ours <b>${showPrice(1 / pD)}</b></span>
+      <span class="wide">We rate ${esc(dn)} <b>${pD >= nvD ? "+" : ""}${((pD - nvD) * 100).toFixed(1)} pts</b> ${pD >= nvD ? "higher" : "lower"} than the book does, margin stripped out.</span>
+    </div>`;
+  }
+  return `<div class="mc ${a.golden && m.status !== "done" ? "golden" : ""}" data-id="${m.id}">${head}<div class="mrow">${pl("a")}${mid}${pl("b")}</div>${bar}${prices}${v}${sp}</div>`;
+}
+const kellyName = () => ({ 0.25: "¼ Kelly", 0.5: "½ Kelly", 1: "Full Kelly" }[SET.kelly] || "Kelly");
+
+/* ---------------------------------------------------------------- views */
+let DAY = null, SECTION = 1;
+
+function viewToday() {
+  const dated = WC.matches.filter(m => m.date);
+  const days = [...new Set(dated.map(m => m.date).concat((WC.tbdSessions || []).map(t => t.date)))].sort();
+  if (!days.length) return `<section class="card"><div class="empty">No schedule yet.</div></section>`;
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+  if (!DAY || !days.includes(DAY)) DAY = days.find(d => d >= today) || days[days.length - 1];
+  const i = days.indexOf(DAY);
+  const ms = dated.filter(m => m.date === DAY);
+  const tbd = (WC.tbdSessions || []).filter(t => t.date === DAY);
+  const sessions = [...new Set(ms.map(m => m.time).concat(tbd.map(t => t.time)))].sort();
+  const golden = ms.filter(m => { const a = analyse(m); return a && a.golden && m.status !== "done"; }).length;
+  let h = `<section class="card" id="today"><div class="mwbar">
+      <button class="mwbtn" data-day="${days[i - 1] || ""}" ${i <= 0 ? "disabled" : ""}>‹</button>
+      <div class="mwsel">${fmtDate(DAY, true)}${DAY === today ? " · today" : ""}<small>${ms.length + tbd.length} matches${golden ? ` · ${golden} golden donkey${golden > 1 ? "s" : ""}` : ""}</small></div>
+      <button class="mwbtn" data-day="${days[i + 1] || ""}" ${i >= days.length - 1 ? "disabled" : ""}>›</button></div>`;
+  for (const t of sessions) {
+    const sm = ms.filter(m => m.time === t).sort((x, y) => x.no - y.no);
+    const st = tbd.filter(x => x.time === t);
+    const label = (sm[0] || st[0]).session || "";
+    h += `<div class="sesshead">${esc(label)} session · ${t}</div>`;
+    h += sm.map(matchCard).join("");
+    h += st.map(x => `<div class="mc"><div class="mhead">Match ${String(x.no).padStart(2, "0")} · ${STATE.rounds[x.round] ? STATE.rounds[x.round].name : ""}</div><div class="mrow"><div class="pl a"><div class="pname" style="color:#9aa9a1;font-weight:500">Players to be decided</div></div></div></div>`).join("");
+  }
+  return h + `</section>`;
+}
+
+/* Matches tab: the day's fixtures at a glance, then the full previous match day. */
+function fixRow(m) {
+  const a = analyse(m), rd = STATE.rounds[m.round];
+  const started = m.status !== "upcoming" && m.score;
+  const line = (s) => {
+    const p = m[s];
+    if (!p) return `<div class="tl"><span class="nm" style="color:#9aa9a1;font-style:italic;font-weight:500">To be decided</span></div>`;
+    const w = a && a.o.winner, cls = w ? (w === s ? "w" : "l") : "";
+    const isD = a && a.modelDonkey === s;
+    const right = started ? `<span class="sc">${m.score[s === "a" ? 0 : 1]}</span>`
+      : a ? `<span class="p">${pct(s === "a" ? a.o.pa : 1 - a.o.pa)}</span>` : "";
+    return `<div class="tl ${cls}">${seedChip(p)}<span class="nm">${esc(p.name)}</span>${isD ? donkeySVG(a.golden && !w ? "gold" : "plain") : ""}${right}</div>`;
+  };
+  let right = "";
+  if (m.status === "live") right = `<span class="live"><span class="lvdot"></span> live</span>`;
+  else if (m.status === "done" && a) right = a.o.winner === a.modelDonkey ? `<span class="dc">DONKEY WON</span>` : `<span>fav won</span>`;
+  else if (a && a.golden) right = `<span class="dc">GOLDEN</span>`;
+  else right = `<span class="vs">v</span>`;
+  return `<div class="fixrow ${a && a.golden && m.status === "upcoming" ? "golden" : ""}" data-match="${m.id}">
+    <div class="fxtime">${m.time || ""}<br><span class="stage">${rd.key}</span></div>
+    <div class="teams2">${line("a")}${line("b")}</div>
+    <div class="fxright">${right}</div></div>`;
+}
+/* Every finished match, scored against who the model had as the donkey going in. */
+function donkeyTally() {
+  const done = WC.matches.filter(m => m.status === "done").map(m => ({ m, a: analyse(m) })).filter(x => x.a);
+  const wins = done.filter(x => x.a.o.winner === x.a.modelDonkey);
+  let upset = null;
+  for (const x of wins) {
+    const p = x.a.modelDonkey === "a" ? x.a.o.pa : 1 - x.a.o.pa;
+    if (!upset || p < upset.p) upset = { ...x, p };
+  }
+  const exp = done.reduce((t, x) => t + Math.min(x.a.o.pa, 1 - x.a.o.pa), 0);
+  return { played: done.length, wins: wins.length, pct: done.length ? wins.length / done.length : 0, upset, exp };
+}
+function tallyCard() {
+  const t = donkeyTally();
+  let up = "";
+  if (t.upset) {
+    const m = t.upset.m, d = t.upset.a.modelDonkey, f = d === "a" ? "b" : "a";
+    up = `<div class="upset">Biggest upset: <b>${esc(m[d].name)}</b> beat ${esc(m[f].name)} ${Math.max(...m.score)}–${Math.min(...m.score)} with a ${pct(t.upset.p)} chance (${STATE.rounds[m.round].key}).</div>`;
+  }
+  return `<section class="card"><h2>Donkey tracker</h2><div class="cardbody">
+    <div class="dtally">${donkeySVG(t.wins ? "gold" : "plain")}
+      <div class="stat big"><div class="n">${t.wins}</div><div class="l">DONKEY WINS</div></div>
+      <div class="stat"><div class="n">${t.played ? pct(t.pct) : "–"}</div><div class="l">OF ${t.played} PLAYED</div></div>
+      <div class="stat"><div class="n">${t.played ? t.exp.toFixed(1) : "–"}</div><div class="l">MODEL EXPECTED</div></div>
+    </div>${up}</div></section>`;
+}
+function viewMatches() {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+  const dated = WC.matches.filter(m => m.date);
+  const days = [...new Set(dated.map(m => m.date))].sort();
+  let day = days.includes(today) ? today : days.find(d => d > today);
+  const byTime = (x, y) => (x.time || "").localeCompare(y.time || "") || (x.no || 0) - (y.no || 0);
+  const list = day ? dated.filter(m => m.date === day).sort(byTime) : [];
+  const title = !day ? "Tournament complete" : day === today ? "Today · " + fmtDate(day, true) : "Next up · " + fmtDate(day, true);
+  let h = tallyCard() + `<section class="card"><h2>${title}</h2><div class="cardbody">` +
+    (list.length ? list.map(fixRow).join("") : `<div class="empty">No more matches.</div>`) + `</div></section>`;
+
+  // The most recent match day before today, in full.
+  const prevDay = days.filter(d => d < today && dated.some(m => m.date === d && m.status === "done")).pop();
+  const prev = prevDay ? dated.filter(m => m.date === prevDay).sort(byTime) : [];
+  let sum = "";
+  if (prev.length) {
+    const done = prev.filter(m => m.status === "done"), an = done.map(analyse).filter(Boolean);
+    const dw = an.filter(x => x.o.winner === x.modelDonkey).length;
+    sum = `<div class="ydsum">${done.length} played · <b>${dw}</b> won by the donkey${done.length ? " (" + pct(dw / done.length) + ")" : ""}</div>`;
+  }
+  h += `<section class="card"><h2>${prevDay ? (prevDay === new Date(Date.parse(today + "T12:00:00Z") - 864e5).toISOString().slice(0, 10) ? "Yesterday's results" : "Last results") + " · " + fmtDate(prevDay, true) : "Yesterday's results"}</h2><div class="cardbody">` +
+    (prev.length ? sum + prev.map(fixRow).join("") : `<div class="empty">No results in yet.</div>`) + `</div></section>`;
+  return h;
+}
+
+const SEC_ROUNDS = [1, 2, 3, 4], PER = { 1: 8, 2: 4, 3: 2, 4: 1 };
+function bracketMatch(m) {
+  const a = analyse(m);
+  const row = (s) => {
+    const p = m[s];
+    if (!p) {
+      // Who's most likely to fill this slot: the favourite to win its feeder match.
+      const r = m.round, k = m.slot, fk = WC.rounds[r - 2] ? WC.rounds[r - 2].key : null;
+      const feed = fk && STATE.proj.win[`${fk}-${s === "a" ? 2 * k - 1 : 2 * k}`];
+      const t = feed && topOf(feed);
+      if (!t) return `<div class="bp tbd"><span class="nm">TBD</span></div>`;
+      return `<div class="bp tbd" title="Projected: most likely to get here">${seedChip(STATE.proj.names[t[0]])}<span class="nm">${esc(STATE.proj.names[t[0]].name)}</span><span class="pr">${pct(t[1])}</span></div>`;
+    }
+    const w = a && a.o.winner, cls = w ? (w === s ? "w" : "l") : "";
+    const isD = a && a.donkey === s && !w;
+    const prob = a ? (s === "a" ? a.o.pa : 1 - a.o.pa) : null;
+    return `<div class="bp ${cls}">${seedChip(p)}<span class="nm" title="${esc(p.name)}">${esc(p.name)}</span>${isD ? donkeySVG(a.golden ? "gold" : "plain") : ""}
+      ${m.score && w ? `<span class="s">${m.score[s === "a" ? 0 : 1]}</span>` : m.score ? `<span class="s" style="color:var(--red)">${m.score[s === "a" ? 0 : 1]}</span>` : prob != null ? `<span class="pr">${pct(prob)}</span>` : ""}</div>`;
+  };
+  return `<div class="bm ${a && a.golden && m.status !== "done" ? "golden" : ""}" data-match="${m.id}">${row("a")}${row("b")}${m.date && m.status === "upcoming" ? `<div class="when">${fmtDate(m.date, true)} · ${m.time}</div>` : ""}</div>`;
+}
+function viewBracket() {
+  const byId = Object.fromEntries(WC.matches.map(m => [m.id, m]));
+  const keys = Object.fromEntries(WC.rounds.map(r => [r.n, r.key]));
+  let chips = `<div class="chips">` + [1, 2, 3, 4, 5, 6, 7, 8].map(s => `<button class="chip ${SECTION === s ? "on" : ""}" data-sec="${s}">Section ${s}</button>`).join("") +
+    `<button class="chip ${SECTION === 9 ? "on" : ""}" data-sec="9">Finals</button></div>`;
+  let cols = "", label = "";
+  if (SECTION <= 8) {
+    const q = Math.ceil(SECTION / 2), quarter = ["First", "Second", "Third", "Fourth"][q - 1];
+    const top = byId[`R1-${(SECTION - 1) * 8 + 1}`];
+    label = `${quarter} quarter · Section ${SECTION}${top && top.a ? " · " + esc(top.a.name) + "'s section" : ""}`;
+    for (const r of SEC_ROUNDS) {
+      const n = PER[r], from = (SECTION - 1) * n + 1;
+      const ms = []; for (let k = from; k < from + n; k++) ms.push(byId[`${keys[r]}-${k}`]);
+      cols += `<div class="bcol"><h4>${STATE.rounds[r].name}</h4><div class="stack">${ms.filter(Boolean).map(bracketMatch).join("")}</div></div>`;
+    }
+  } else {
+    label = "Quarter-finals to the final · Ally Pally, 1–3 January";
+    for (const r of [5, 6, 7]) {
+      const ms = WC.matches.filter(m => m.round === r).sort((x, y) => x.slot - y.slot);
+      cols += `<div class="bcol"><h4>${STATE.rounds[r].name}</h4><div class="stack">${ms.map(bracketMatch).join("")}</div></div>`;
+    }
+  }
+  return `<section class="card"><h2>Bracket</h2><div class="cardbody">${chips}<div class="secname">${label}</div>
+    <div class="bscroll"><div class="bracket">${cols}</div></div></div></section>`;
+}
+
+/* The model's bracket: every match goes to the pre-tournament favourite. */
+function chalk() {
+  const out = {}, key = r => WC.rounds[r - 1].key;
+  const byId = Object.fromEntries(WC.matches.map(m => [m.id, m]));
+  for (let r = 1; r <= 7; r++) {
+    const n = { 1: 64, 2: 32, 3: 16, 4: 8, 5: 4, 6: 2, 7: 1 }[r];
+    for (let k = 1; k <= n; k++) {
+      let a, b;
+      if (r === 1) { const m = byId[`R1-${k}`]; a = m && m.a; b = m && m.b; }
+      else { a = (out[`${key(r - 1)}-${2 * k - 1}`] || {}).w; b = (out[`${key(r - 1)}-${2 * k}`] || {}).w; }
+      if (!a || !b) { out[`${key(r)}-${k}`] = {}; continue; }
+      const pa = STATE.beat0(norm(a.name), norm(b.name), WC.rounds[r - 1].bestOf);
+      out[`${key(r)}-${k}`] = { a, b, pa, w: pa >= 0.5 ? a : b };
+    }
+  }
+  return out;
+}
+let CHALK_SEC = 1;
+function chalkMatch(id, C) {
+  const c = C[id], real = WC.matches.find(m => m.id === id);
+  if (!c || !c.a) return `<div class="bm"><div class="bp tbd"><span class="nm">TBD</span></div><div class="bp tbd"><span class="nm">TBD</span></div></div>`;
+  const row = (p, pr, won) => `<div class="bp ${won ? "w" : "l"}">${seedChip(p)}<span class="nm" title="${esc(p.name)}">${esc(p.name)}</span><span class="pr">${pct(pr)}</span></div>`;
+  let tag = "";
+  const o = real && STATE.info[real.id];
+  if (o && o.winner) {
+    const rw = real[o.winner].name;
+    tag = norm(rw) === norm(c.w.name) ? `<div class="when ok">✓ Called it</div>` : `<div class="when miss">✗ ${esc(rw)} won</div>`;
+  } else if (real && real.a && real.b && !(norm(real.a.name) === norm(c.a.name) && norm(real.b.name) === norm(c.b.name)) && !(norm(real.a.name) === norm(c.b.name) && norm(real.b.name) === norm(c.a.name))) {
+    tag = `<div class="when miss">Actually: ${esc(real.a.name)} v ${esc(real.b.name)}</div>`;
+  }
+  return `<div class="bm chalk">${row(c.a, c.pa, c.w === c.a)}${row(c.b, 1 - c.pa, c.w === c.b)}${tag}</div>`;
+}
+function chalkBracket() {
+  const C = chalk(), keys = Object.fromEntries(WC.rounds.map(r => [r.n, r.key]));
+  const chips = `<div class="chips">` + [1, 2, 3, 4, 5, 6, 7, 8].map(s => `<button class="chip ${CHALK_SEC === s ? "on" : ""}" data-csec="${s}">Section ${s}</button>`).join("") +
+    `<button class="chip ${CHALK_SEC === 9 ? "on" : ""}" data-csec="9">Finals</button></div>`;
+  let cols = "";
+  const rounds = CHALK_SEC <= 8 ? [1, 2, 3, 4] : [5, 6, 7];
+  for (const r of rounds) {
+    const n = CHALK_SEC <= 8 ? PER[r] : { 5: 4, 6: 2, 7: 1 }[r], from = CHALK_SEC <= 8 ? (CHALK_SEC - 1) * n + 1 : 1;
+    const ids = []; for (let k = from; k < from + n; k++) ids.push(`${keys[r]}-${k}`);
+    cols += `<div class="bcol"><h4>${STATE.rounds[r].name}</h4><div class="stack">${ids.map(id => chalkMatch(id, C)).join("")}</div></div>`;
+  }
+  // Scorecard: how many finished matches the model's bracket called right.
+  let called = 0, played = 0;
+  for (const m of WC.matches) {
+    const o = STATE.info[m.id], c = C[m.id];
+    if (o && o.winner && c && c.w) { played++; if (norm(m[o.winner].name) === norm(c.w.name)) called++; }
+  }
+  const champ = C["F-1"] && C["F-1"].w;
+  return `<section class="card"><h2>The model's bracket</h2><div class="cardbody">
+    <div class="ydsum">If every favourite won: <b>${champ ? esc(champ.name) : "?"}</b> lifts the trophy. ${played ? `So far it has called <b>${called} of ${played}</b> (${pct(called / played)}).` : "Ticks and crosses appear as results land."}</div>
+    ${chips}<div class="bscroll"><div class="bracket">${cols}</div></div></div></section>`;
+}
+
+let PRED_ALL = false;
+function viewPrediction() {
+  const { reach, names } = STATE.proj;
+  const ks = Object.keys(reach).filter(k => names[k]).sort((x, y) => reach[y][8] - reach[x][8] || reach[y][7] - reach[x][7]);
+  const shown = PRED_ALL ? ks : ks.slice(0, 32);
+  const cell = v => v >= 0.9995 ? `<td class="cert">✓</td>` : v < 0.0005 ? `<td class="nil">–</td>` : `<td style="background:rgba(34,212,123,${(0.08 + 0.5 * Math.sqrt(v)).toFixed(2)})">${v < 0.01 ? "<1" : (100 * v).toFixed(v < 0.1 ? 1 : 0)}%</td>`;
+  const rows = shown.map((k, i) => {
+    const p = names[k], al = STATE.alive[k] || {}, w = reach[k][8];
+    return `<tr class="${al.out ? "out" : ""}"><td class="pos">${i + 1}</td>
+      <td class="l"><span class="pnm" data-player="${esc(p.name)}">${esc(p.name)}</span> ${seedChip(p)}</td>
+      ${[2, 3, 4, 5, 6, 7].map(r => cell(reach[k][r])).join("")}${cell(w)}
+      <td class="fair">${w >= 0.0005 ? showPrice(1 / w) : "–"}</td></tr>`;
+  }).join("");
+  // Dark horses: unseeded players most likely to reach the quarter-finals.
+  const dark = ks.filter(k => !names[k].seed || names[k].seed === "Q").sort((x, y) => reach[y][5] - reach[x][5]).slice(0, 3);
+  const champ = ks[0];
+  const champTxt = champ ? `<b>${esc(names[champ].name)}</b> is the favourite at ${pct(reach[champ][8], 1)} (fair price ${showPrice(1 / reach[champ][8])}).` : "";
+  return `<section class="card"><h2>Predicted bracket</h2><div class="cardbody">
+    <div class="ydsum">${champTxt} Dark horses (unseeded) most likely to make the quarter-finals: ${dark.map(k => `<b>${esc(names[k].name)}</b> ${pct(reach[k][5], 1)}`).join(", ")}.</div>
+    <div class="tscroll"><table class="t pred"><thead><tr><th>#</th><th class="l">Player</th><th>R2</th><th>R3</th><th>R4</th><th>QF</th><th>SF</th><th>Final</th><th>Win</th><th>Fair</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>
+    <div class="chips" style="padding-bottom:14px"><button class="chip" data-predall="1">${PRED_ALL ? "Show top 32" : "Show all 128"}</button></div>
+    <div class="ydsum" style="padding-bottom:14px">Exact odds from Donkey Elo, worked through every possible path in the draw at each round's sets length. Results already in are locked; everything else is model, so the fair outright price is only as good as the ratings.</div>
+  </div></section>` + chalkBracket();
+}
+
+function formChips(k) {
+  const f = (RAT && RAT.players[k] && RAT.players[k].form) || [];
+  return `<span class="fchips">${f.slice(0, 5).map(x => {
+    const w = x.s[0] > x.s[1];
+    return `<span class="fc ${w ? "W" : "L"} ${w && x.p < .5 ? "D" : ""}" title="${esc(x.ev)}: ${x.s[0]}-${x.s[1]} v ${esc(x.opp)}${w && x.p < .5 ? " (won as the donkey)" : ""}">${w ? "W" : "L"}</span>`;
+  }).join("")}</span>`;
+}
+function viewRankings() {
+  const ks = Object.keys(STATE.alive).sort((x, y) => STATE.R[y] - STATE.R[x]);
+  const rows = ks.map((k, i) => {
+    const p = STATE.alive[k], rp = RAT && RAT.players[k];
+    const mv = STATE.R[k] - STATE.START[k];
+    const status = p.out ? `Out ${STATE.rounds[p.out].key}` : (p.best > 1 ? STATE.rounds[p.best].key : "R1");
+    return `<tr class="${p.out ? "out" : ""}"><td class="pos">${i + 1}</td>
+      <td class="l"><span class="pnm" data-player="${esc(p.name)}">${esc(p.name)}</span> ${seedChip(p)}</td>
+      <td class="elo">${Math.round(STATE.R[k])}</td>
+      <td class="mv ${mv > 0.5 ? "up" : mv < -0.5 ? "dn" : ""}">${Math.abs(mv) < 0.5 ? "–" : (mv > 0 ? "+" : "") + Math.round(mv)}</td>
+      <td>${rp && rp.avg ? rp.avg.toFixed(1) : "–"}</td>
+      <td class="l">${formChips(k)}</td>
+      <td>${rp ? rp.n : 0}</td>
+      <td class="l">${status}</td></tr>`;
+  }).join("");
+  return `<section class="card"><h2>Donkey Elo rankings</h2><div class="cardbody tscroll">
+    <table class="t"><thead><tr><th>#</th><th class="l">Player</th><th>Elo</th><th>±WC</th><th>Avg</th><th class="l">Form</th><th>Played</th><th class="l">Now</th></tr></thead>
+    <tbody>${rows}</tbody></table></div></section>`;
+}
+
+function spark(vals) {
+  if (!vals || vals.length < 2) return "";
+  const w = 600, h = 64, lo = Math.min(...vals) - 5, hi = Math.max(...vals) + 5;
+  const pts = vals.map((v, i) => [i * w / (vals.length - 1), h - 6 - (v - lo) / (hi - lo) * (h - 12)]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d} L${w} ${h} L0 ${h}Z" fill="rgba(34,212,123,.15)"/><path d="${d}" fill="none" stroke="#00824a" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#00824a"/>`).join("")}</svg>`;
+}
+function openPlayer(name) {
+  const k = norm(name), rp = (RAT && RAT.players[k]) || null, al = STATE.alive[k] || { name };
+  const RK = rankMap();
+  const wcRows = WC.matches.filter(m => m.a && m.b && (norm(m.a.name) === k || norm(m.b.name) === k) && m.status !== "upcoming").sort((x, y) => y.round - x.round);
+  const form = (rp && rp.form) || [];
+  const donkWins = form.filter(f => f.s[0] > f.s[1] && f.p < .5).length, donkGames = form.filter(f => f.p < .5).length;
+  const frow = (w, title, sub, sc, av) => `<div class="frow"><span class="fc ${w ? "W" : "L"}">${w ? "W" : "L"}</span><div>${title}<div class="ev">${sub}</div></div><span class="sc">${sc}</span><span class="av">${av}</span></div>`;
+  let rows = wcRows.map(m => {
+    const me = norm(m.a.name) === k ? "a" : "b", op = me === "a" ? "b" : "a";
+    const s = m.score || [0, 0], my = s[me === "a" ? 0 : 1], th = s[op === "a" ? 0 : 1];
+    return frow(my > th, "v " + esc(m[op].name), "World Championship · " + STATE.rounds[m.round].name + (m.status === "live" ? " · live" : ""), my + "–" + th + " sets", "");
+  }).join("");
+  rows += form.map(f => frow(f.s[0] > f.s[1], "v " + esc(f.opp) + (f.p < .5 ? ` <span title="Model had them as the donkey">🫏</span>` : ""),
+    esc(f.ev) + " · " + fmtDate(f.d), `${f.s[0]}–${f.s[1]} ${f.u}`, f.avg ? f.avg.toFixed(2) + (f.oavg ? " v " + f.oavg.toFixed(1) : "") : "")).join("");
+  document.getElementById("sheetin").innerHTML = `
+    <div class="shhead">${donkeySVG("plain")}<div><h3>${esc(al.name || name)}</h3><div class="sub">${al.seed ? (al.seed === "Q" ? "International qualifier" : "Seed " + al.seed) : "Unseeded"}${al.out ? " · out in the " + STATE.rounds[al.out].name.toLowerCase() : ""}</div></div><button class="shx" data-close aria-label="Close">×</button></div>
+    <div class="stats">
+      <div class="stat"><div class="n">${Math.round(STATE.R[k] || baseRating(al))}</div><div class="l">DONKEY ELO</div></div>
+      <div class="stat"><div class="n">${RK[k] ? "#" + RK[k] : "–"}</div><div class="l">OF THE 128</div></div>
+      <div class="stat"><div class="n">${rp && rp.avg ? rp.avg.toFixed(1) : "–"}</div><div class="l">RECENT AVG</div></div>
+      <div class="stat"><div class="n">${donkGames ? donkWins + "/" + donkGames : "–"}</div><div class="l">WINS AS DONKEY</div></div>
+    </div>
+    ${rp && rp.trend && rp.trend.length > 1 ? `<div class="spark">${spark(rp.trend.concat(Math.abs(STATE.R[k] - STATE.START[k]) > .5 ? [Math.round(STATE.R[k])] : []))}</div>` : ""}
+    ${rows || `<div class="empty">No results on record for this player in the 2023–26 history. The model starts them at ${Math.round(baseRating(al))}.</div>`}`;
+  document.getElementById("sheet").classList.add("open");
+}
+function openMatch(id) {
+  const m = WC.matches.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById("sheetin").innerHTML = `<div class="shhead"><div><h3>${m.a && m.b ? esc(m.a.name) + " v " + esc(m.b.name) : STATE.rounds[m.round].name}</h3><div class="sub">${STATE.rounds[m.round].name}${m.date ? " · " + fmtDate(m.date, true) + " " + m.time : ""}</div></div><button class="shx" data-close aria-label="Close">×</button></div>${matchCard(m)}`;
+  document.getElementById("sheet").classList.add("open");
+}
+
+/* ---------------------------------------------------------------- paint */
+function paintChrome() {
+  const live = WC.matches.filter(m => m.status === "live").length;
+  const done = WC.matches.filter(m => m.status === "done").length;
+  const up = WC.matches.filter(m => m.status !== "done" && m.a && m.b);
+  const gold = up.filter(m => { const a = analyse(m); return a && a.golden; }).length;
+  const cur = WC.rounds.find(r => WC.matches.some(m => m.round === r.n && m.status !== "done")) || WC.rounds[WC.rounds.length - 1];
+  document.getElementById("pills").innerHTML =
+    `<span class="pill green">${esc(cur.name)}</span>` +
+    (live ? `<span class="pill"><span class="lvdot"></span> ${live} live</span>` : "") +
+    `<span class="pill">${done} of 127 played</span>` +
+    (done ? (t => `<span class="pill">${donkeySVG("plain")} ${t.wins} donkey win${t.wins === 1 ? "" : "s"} · ${pct(t.pct)}</span>`)(donkeyTally()) : "") +
+    (gold ? `<span class="pill gold">${donkeySVG("gold")} ${gold} golden donkey${gold > 1 ? "s" : ""} priced</span>` : "") +
+    (RAT ? `<span class="pill">Elo from ${RAT.historyMatches.toLocaleString()} matches</span>` : "");
+  document.getElementById("setsum").textContent = `· ${money(SET.bank)} · ${kellyName()} · golden at ${pct(SET.edge)}`;
+  document.getElementById("bank").value = SET.bank;
+  for (const id of ["kelly", "edge", "fmt"]) for (const b of document.querySelectorAll(`#${id} button`)) b.classList.toggle("on", String(SET[id]) === b.dataset.v);
+  // Marker sits under the selected button: 1/6, 3/6, 5/6 of the way along.
+  const at = (id, opts) => { const i = opts.indexOf(SET[id]); document.querySelector(`#${id}risk .bar i`).style.left = (i < 0 ? 50 : (2 * i + 1) / (2 * opts.length) * 100) + "%"; };
+  at("kelly", [0.25, 0.5, 1]); at("edge", [0.03, 0.05, 0.1]);
+  document.getElementById("settings").classList.toggle("collapsed", !SET.open);
+  for (const b of document.querySelectorAll(".tab")) b.classList.toggle("on", b.dataset.tab === SET.tab);
+}
+function paintView() {
+  const v = document.getElementById("view");
+  v.innerHTML = SET.tab === "bracket" ? viewBracket() : SET.tab === "rankings" ? viewRankings()
+    : SET.tab === "matches" ? viewMatches() : SET.tab === "prediction" ? viewPrediction() : viewToday();
+}
+function paint() {
+  STATE = computeState();
+  paintChrome();
+  paintView();
+}
+function paintFooter() {
+  const bt = RAT && RAT.backtest && RAT.backtest.test;
+  document.getElementById("foot").innerHTML = `
+    Draw, schedule and results: <a href="${esc(WC.source)}" target="_blank" rel="noopener">Wikipedia</a> · checked every 2 minutes during sessions<br>
+    Donkey Elo built from ${RAT ? RAT.historyMatches.toLocaleString() + " PDC knockout matches (2023–26)" : "seeding only"} · sense-check against <a href="https://dartsorakel.com/fdi" target="_blank" rel="noopener">DartsOrakel FDI</a>
+    <div class="small">
+      Prices are whatever you type in. They stay in this browser and are never sent anywhere.
+      Win chances come from a leg-by-leg rating converted to this round's sets format (best of 5 legs per set, two clear in a deciding set).
+      ${bt ? `Back-tested on the 2026 Worlds it scored a log-loss of ${bt.logloss.toFixed(3)} (a coin flip is 0.693) and picked the winner ${pct(bt.hit)} of the time.` : ""}
+      A model is an opinion, not a certainty. Bookmakers price darts well, so most donkeys won't be golden, which is the point.
+      18+ · Gamble responsibly · <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a>
+    </div>`;
+}
+
+/* ---------------------------------------------------------------- events */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab],[data-day],[data-sec],[data-predall],[data-csec],[data-player],[data-match],[data-close],[data-toggle],.seg button,#sheet");
+  if (!t) return;
+  if (t.matches(".seg button")) {
+    const id = t.parentElement.id, v = t.dataset.v;
+    SET[id] = id === "fmt" ? v : +v; saveSet(); paint(); return;
+  }
+  if (t.dataset.tab) { SET.tab = t.dataset.tab; saveSet(); paint(); window.scrollTo({ top: document.getElementById("tabs").offsetTop - 4, behavior: "smooth" }); return; }
+  if (t.dataset.day !== undefined && t.dataset.day) { DAY = t.dataset.day; paintView(); return; }
+  if (t.dataset.sec) { SECTION = +t.dataset.sec; paintView(); return; }
+  if (t.dataset.csec) { CHALK_SEC = +t.dataset.csec; paintView(); return; }
+  if (t.dataset.predall) { PRED_ALL = !PRED_ALL; paintView(); return; }
+  if (t.dataset.player) { openPlayer(t.dataset.player); return; }
+  if (t.dataset.match) { openMatch(t.dataset.match); return; }
+  if (t.dataset.toggle === "settings") { SET.open = !SET.open; saveSet(); paintChrome(); return; }
+  if (t.hasAttribute("data-close") || e.target.id === "sheet") { document.getElementById("sheet").classList.remove("open"); paint(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("sheet").classList.remove("open"); });
+
+// Price boxes: save on every keystroke, redraw just that card, keep the caret.
+document.addEventListener("input", e => {
+  const inp = e.target;
+  if (inp.id === "bank") { SET.bank = Math.max(0, +inp.value || 0); saveSet(); STATE = computeState(); refreshCards(); paintChrome(); return; }
+  if (!inp.dataset || !inp.dataset.side) return;
+  const m = WC.matches.find(x => x.id === inp.dataset.id);
+  const o = oddsFor(m);
+  o[inp.dataset.side] = inp.value;
+  ODDS[m.id] = { key: o.key, a: o.a, b: o.b };
+  saveOdds();
+  const pos = inp.selectionStart, side = inp.dataset.side;
+  for (const card of document.querySelectorAll(`.mc[data-id="${m.id}"]`)) {
+    const wasThis = card.contains(inp);
+    card.outerHTML = matchCard(m);
+    if (wasThis) {
+      const n = [...document.querySelectorAll(`.mc[data-id="${m.id}"] input[data-side="${side}"]`)].find(x => x.closest(".sheet") === inp.closest(".sheet") || !inp.closest(".sheet"));
+      if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) {} }
+    }
+  }
+  paintChrome();
+});
+function refreshCards() {
+  for (const card of document.querySelectorAll(".mc[data-id]")) {
+    const m = WC.matches.find(x => x.id === card.dataset.id);
+    if (m) card.outerHTML = matchCard(m);
+  }
+}
+
+/* ---------------------------------------------------------------- boot + polling */
+let poller = null;
+function schedule() {
+  clearTimeout(poller);
+  const live = WC && WC.matches.some(m => m.status === "live");
+  poller = setTimeout(pollNow, live ? 45000 : 300000);
+}
+async function pollNow() {
+  if (document.visibilityState !== "hidden") {
+    const fresh = await fetchJSON("wc-2027.json");
+    const typing = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.side;
+    if (fresh && JSON.stringify(fresh.matches) !== JSON.stringify(WC.matches) && !typing) { WC = fresh; paint(); }
+  }
+  schedule();
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && WC) pollNow(); });
+
+(async function boot() {
+  document.getElementById("board").innerHTML = boardSVG();
+  const [wc, rat] = await Promise.all([fetchJSON("wc-2027.json"), fetchJSON("ratings.json")]);
+  if (!wc) { document.getElementById("view").innerHTML = `<section class="card"><div class="err">Couldn't load the draw. Try a refresh.</div></section>`; return; }
+  WC = wc; RAT = rat;
+  paint(); paintFooter(); schedule();
+})();
+</script>
+</body>
+</html>

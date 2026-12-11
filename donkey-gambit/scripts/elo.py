@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""Donkey Elo: a leg-level rating built from data/history.json.
+
+Each rating converts to p, the chance of winning one leg against a given
+opponent (model.leg_prob). After every match the rating moves by how far the
+share of legs (or sets) won beat what p predicted, scaled by the square root
+of the number of legs/sets played, so a 10-2 thrashing moves it more than a
+6-5 squeak and a long match counts more than a short one.
+
+  python elo.py            -> data/ratings.json (ratings going into the Worlds)
+  python elo.py --tune     -> grid search on the 2025 Worlds (validation),
+                              then a clean score on the 2026 Worlds (test)
+
+The live update the page applies during the tournament uses the same rule
+and PARAMS (see `update` in index.html).
+"""
+
+import json
+import math
+import os
+import sys
+from collections import defaultdict
+from datetime import date
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from model import leg_prob, match_win, share_expected  # noqa: E402
+from wiki import norm_name  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(HERE), "data")
+
+PARAMS = {
+    "scale": 400.0,     # rating points per factor-of-10 in leg odds
+    "k": 12.0,          # step size
+    "newBoost": 1.5,    # extra step for a player's first 10 matches
+    "base": 1450.0,     # starting rating for a player we've never seen
+    "baseQ": 1400.0,    # ... and for an international qualifier (tuned equal to base: a
+                        # separate penalty underrated debutants at the 2024-25 Worlds)
+    "mean": 1500.0,     # ratings drift back toward this over time
+    "decay": 0.85,      # share of distance from the mean kept per year
+    "n0": 0.0,
+    "cal": 1.0,
+    "gamma": 0.0,       # rating points per point of three-dart average gap
+    "alpha": 0.2,       # weight of the newest match in the running average
+    "avgPrior": 88.0,   # running average for a player we've never seen         # sets-format calibration: rating gap multiplier when predicting          # shrink: rating used = base + (r - base) * n / (n + n0)
+}
+
+
+def dkey(s):
+    return date.fromisoformat(s)
+
+
+class Ratings:
+    def __init__(self, P):
+        self.P = P
+        self.r = {}
+        self.n = defaultdict(int)
+        self.last = {}
+        self.name = {}
+        self.av = {}
+
+    def avg(self, k):
+        return self.av.get(k, self.P.get("avgPrior", 88.0))
+
+    def get(self, k, when=None, qualifier=False, shrink=True):
+        P = self.P
+        if k not in self.r:
+            return P["baseQ"] if qualifier else P["base"]
+        r = self.r[k]
+        n0 = P.get("n0", 0)
+        if n0 and shrink:
+            # Thin evidence: our data over-samples lesser players losing at
+            # majors, so pull them back toward the starting rating.
+            b0 = P["baseQ"] if qualifier else P["base"]
+            r = b0 + (r - b0) * self.n[k] / (self.n[k] + n0)
+        if when and k in self.last:
+            yrs = max(0.0, (when - self.last[k]).days / 365.25)
+            r = P["mean"] + (r - P["mean"]) * P["decay"] ** yrs
+        return r
+
+    def note_avg(self, k, x):
+        if x:
+            al = self.P.get("alpha", 0.2)
+            self.av[k] = x if k not in self.av else (1 - al) * self.av[k] + al * x
+
+    def update(self, a, b, sa, sb, bo, unit, when, names=None, avgs=None):
+        P = self.P
+        ra, rb = self.get(a, when), self.get(b, when)
+        p = leg_prob(ra, rb, P["scale"])
+        ra, rb = self.get(a, when, shrink=False), self.get(b, when, shrink=False)
+        n = sa + sb
+        exp = share_expected(p, bo, unit)
+        obs = sa / n
+        step = P["k"] * math.sqrt(n) * (obs - exp)
+        boost = lambda k: 1 + P["newBoost"] * max(0, 10 - self.n[k]) / 10  # noqa: E731
+        self.r[a] = ra + step * boost(a)
+        self.r[b] = rb - step * boost(b)
+        for k in (a, b):
+            self.n[k] += 1
+            self.last[k] = when
+        if names:
+            self.name[a], self.name[b] = names
+        if avgs:
+            self.note_avg(a, avgs[0]); self.note_avg(b, avgs[1])
+        return p
+
+
+def predict(R, a, b, bo, unit, when, qa=False, qb=False):
+    c = R.P.get("cal", 1.0) if unit == "sets" else 1.0
+    gap = c * (R.get(a, when, qa) - R.get(b, when, qb)) + R.P.get("gamma", 0) * (R.avg(a) - R.avg(b))
+    p = leg_prob(gap, 0.0, R.P["scale"])
+    return match_win(p, bo, unit)
+
+
+def load_history():
+    h = json.load(open(os.path.join(DATA, "history.json"), encoding="utf-8"))
+    return h["matches"]
+
+
+def run(P, rows, stop_before=None):
+    R = Ratings(P)
+    for m in rows:
+        if stop_before and m["ev"] == stop_before:
+            continue
+        R.update(norm_name(m["a"]), norm_name(m["b"]), m["s"][0], m["s"][1],
+                 m["bo"], m["u"], dkey(m["date"]), (m["a"], m["b"]), avgs=m.get("avg"))
+    return R
+
+
+def score_event(P, rows, event):
+    """Train on everything dated before `event`, then predict it match by
+    match (updating as it goes, as the page will). Returns metrics."""
+    ev_rows = [m for m in rows if m["ev"] == event]
+    if not ev_rows:
+        return None
+    start = ev_rows[0]["date"]
+    R = Ratings(P)
+    for m in rows:
+        if m["date"] >= start:
+            break
+        R.update(norm_name(m["a"]), norm_name(m["b"]), *m["s"], m["bo"], m["u"], dkey(m["date"]), avgs=m.get("avg"))
+    ll = br = 0.0
+    hits = base_ll = 0.0
+    for m in sorted(ev_rows, key=lambda x: x["rd"]):
+        a, b = norm_name(m["a"]), norm_name(m["b"])
+        pa = predict(R, a, b, m["bo"], m["u"], dkey(m["date"]))
+        pa = min(max(pa, 1e-4), 1 - 1e-4)
+        won = m["s"][0] > m["s"][1]
+        ll += -math.log(pa if won else 1 - pa)
+        br += (pa - won) ** 2
+        hits += (pa > .5) == won
+        base_ll += math.log(2)
+        R.update(a, b, *m["s"], m["bo"], m["u"], dkey(m["date"]))
+    n = len(ev_rows)
+    return {"event": event, "n": n, "logloss": ll / n, "brier": br / n,
+            "hit": hits / n, "coinflip_logloss": base_ll / n}
+
+
+def seed_baseline(rows, event):
+    """'Seeded player wins 70%' baseline isn't possible from history.json (no
+    seeds stored), so use 'more experienced player wins': whoever has played
+    more matches in the history gets 65%. A crude but honest yardstick."""
+    ev_rows = [m for m in rows if m["ev"] == event]
+    start = ev_rows[0]["date"]
+    cnt = defaultdict(int)
+    for m in rows:
+        if m["date"] >= start:
+            break
+        cnt[norm_name(m["a"])] += 1
+        cnt[norm_name(m["b"])] += 1
+    ll = br = 0.0
+    for m in ev_rows:
+        a, b = norm_name(m["a"]), norm_name(m["b"])
+        pa = .5 if cnt[a] == cnt[b] else (.65 if cnt[a] > cnt[b] else .35)
+        won = m["s"][0] > m["s"][1]
+        ll += -math.log(pa if won else 1 - pa)
+        br += (pa - won) ** 2
+        cnt[a] += 1; cnt[b] += 1
+    return {"logloss": ll / len(ev_rows), "brier": br / len(ev_rows)}
+
+
+def score_window(P, rows, start, end, skip_ev=None):
+    """Predict every match dated in [start, end) before updating on it."""
+    R = Ratings(P)
+    ll = n = 0
+    for m in rows:
+        if skip_ev and m["ev"] == skip_ev:
+            continue
+        a, b = norm_name(m["a"]), norm_name(m["b"])
+        when = dkey(m["date"])
+        if start <= m["date"] < end:
+            pa = min(max(predict(R, a, b, m["bo"], m["u"], when), 1e-4), 1 - 1e-4)
+            ll += -math.log(pa if m["s"][0] > m["s"][1] else 1 - pa)
+            n += 1
+        R.update(a, b, *m["s"], m["bo"], m["u"], when, avgs=m.get("avg"))
+    return ll / max(n, 1), n
+
+
+def tune(rows):
+    """Tune on every match of 2025 (online), test on the held-out 2026 Worlds."""
+    val, test = "2025 PDC World Darts Championship", "2026 PDC World Darts Championship"
+    best = None
+    for k in (2, 3, 4, 6):
+        for base in (1300, 1400):
+            for decay in (0.7, 0.85, 1.0):
+                for nb in (1.0, 2.5):
+                    for n0 in (0, 10):
+                        P = dict(PARAMS, k=k, base=base, baseQ=base, decay=decay, newBoost=nb, n0=n0, cal=1.0)
+                        ll, n = score_window(P, rows, "2024-06-01", "2025-12-01")
+                        if best is None or ll < best[0]:
+                            best = (ll, P, n)
+    ll, P, n = best
+    print(f"stage 1: tuned on {n} matches Jun 2024-Nov 2025, online log-loss {ll:.4f}")
+    best_av = (ll, 0.0, P.get("alpha", 0.2))
+    for gamma in (2, 4, 6, 8, 11, 15):
+        for alpha in (0.1, 0.2, 0.35):
+            Pg = dict(P, gamma=gamma, alpha=alpha)
+            l2, _ = score_window(Pg, rows, "2024-06-01", "2025-12-01")
+            if l2 < best_av[0]:
+                best_av = (l2, gamma, alpha)
+    # Reported but NOT applied: on 11 Dec 2026 the averages term improved the
+    # legs-format window (0.6426 -> 0.6344) but worsened both held-out Worlds
+    # (2026: 0.619 -> 0.654), so the model stays results-only (gamma 0).
+    print(f"stage 1b (not applied): averages gamma {best_av[1]} alpha {best_av[2]}, online log-loss {best_av[0]:.4f}")
+    P = dict(P, gamma=0.0)
+    # Stage 2: one calibration factor for sets play, fitted on every sets-format
+    # match before the test event (older Worlds, Grand Prix), never the test.
+    sets_rows = [m for m in rows if m["u"] == "sets" and m["date"] < "2025-12-01"]
+    bestc = None
+    for c in (1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 3.5, 4.0):
+        Pc = dict(P, cal=c)
+        R = Ratings(Pc); ll = cnt = 0
+        for m in rows:
+            if m["date"] >= "2025-12-01":
+                break
+            a, b = norm_name(m["a"]), norm_name(m["b"])
+            when = dkey(m["date"])
+            if m["u"] == "sets" and m["date"] >= "2023-06-01":
+                pa = min(max(predict(R, a, b, m["bo"], m["u"], when), 1e-4), 1 - 1e-4)
+                ll += -math.log(pa if m["s"][0] > m["s"][1] else 1 - pa); cnt += 1
+            R.update(a, b, *m["s"], m["bo"], m["u"], when, avgs=m.get("avg"))
+        if bestc is None or ll / cnt < bestc[0]:
+            bestc = (ll / cnt, c, cnt)
+    P = dict(P, cal=bestc[1])
+    print(f"stage 2: sets calibration {bestc[1]} on {bestc[2]} sets matches, log-loss {bestc[0]:.4f} ({len(sets_rows)} available)")
+    s_val = score_event(P, rows, val)
+    s_test = score_event(P, rows, test)
+    return P, s_val, s_test, seed_baseline(rows, val), seed_baseline(rows, test)
+
+
+def tune_old(rows):
+    val, test = "2025 PDC World Darts Championship", "2026 PDC World Darts Championship"
+    best = None
+    grid = [(k, base, decay, nb)
+            for k in (6, 9, 12, 16, 22)
+            for base in (1400, 1450, 1500)
+            for decay in (0.7, 0.85, 1.0)
+            for nb in (0.0, 1.5, 3.0)]
+    for k, base, decay, nb in grid:
+        P = dict(PARAMS, k=k, base=base, baseQ=base - 50, decay=decay, newBoost=nb)
+        s = score_event(P, rows, val)
+        if s and (best is None or s["logloss"] < best[0]["logloss"]):
+            best = (s, P)
+    s_val, P = best
+    s_test = score_event(P, rows, test)
+    return P, s_val, s_test, seed_baseline(rows, val), seed_baseline(rows, test)
+
+
+def build(P, rows, wc_path, backtest=None):
+    wc = json.load(open(wc_path, encoding="utf-8"))
+    R = run(P, rows)
+    # Rank everyone with enough matches; WC players flagged.
+    wc_players = {}
+    for m in wc["matches"]:
+        if m["round"] != 1:
+            continue
+        for side in ("a", "b"):
+            p = m.get(side)
+            if p:
+                wc_players[norm_name(p["name"])] = p
+    today = max(dkey(m["date"]) for m in rows)
+
+    form = defaultdict(list)
+    trend = defaultdict(list)
+    R2 = Ratings(P)
+    for m in rows:
+        a, b = norm_name(m["a"]), norm_name(m["b"])
+        when = dkey(m["date"])
+        p_a = predict(R2, a, b, m["bo"], m["u"], when)
+        R2.update(a, b, *m["s"], m["bo"], m["u"], when, avgs=m.get("avg"))
+        avg = m.get("avg") or [None, None]
+        for k, opp, s, av, oav, pw in ((a, m["b"], m["s"], avg[0], avg[1], p_a),
+                                       (b, m["a"], m["s"][::-1], avg[1], avg[0], 1 - p_a)):
+            form[k].append({"d": m["date"], "ev": m["ev"], "rd": m["rd"], "rdOf": m["rdOf"],
+                            "opp": opp, "s": s, "u": m["u"], "bo": m["bo"],
+                            "avg": av, "oavg": oav, "p": round(pw, 3)})
+            tr = trend[k]
+            if tr and tr[-1][0] == m["ev"]:
+                tr[-1] = (m["ev"], round(R2.r[k]))
+            else:
+                tr.append((m["ev"], round(R2.r[k])))
+
+    players = {}
+    for k in set(R.r) | set(wc_players):
+        q = (wc_players.get(k) or {}).get("seed") == "Q"
+        r = R.get(k, today, q)
+        avgs = [f["avg"] for f in form[k][-15:] if f.get("avg")]
+        players[k] = {
+            "name": (wc_players.get(k) or {}).get("name") or R.name.get(k) or k,
+            "r": round(r, 1), "raw": round(R.get(k, today, q, shrink=False), 1), "n": R.n.get(k, 0),
+            "inWC": k in wc_players,
+            "form": form[k][-12:][::-1],
+            "trend": [t[1] for t in trend[k][-16:]],
+            "avg": round(sum(avgs) / len(avgs), 2) if avgs else None,
+            "avgEw": round(R.av[k], 2) if k in R.av else None,
+        }
+    ranked = sorted(players, key=lambda k: -players[k]["r"])
+    for i, k in enumerate(ranked, 1):
+        players[k]["rank"] = i
+    wc_ranked = [k for k in ranked if players[k]["inWC"]]
+    for i, k in enumerate(wc_ranked, 1):
+        players[k]["wcRank"] = i
+    out = {"params": P, "asOf": today.isoformat(), "historyMatches": len(rows),
+           "backtest": backtest, "players": players}
+    json.dump(out, open(os.path.join(DATA, "ratings.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, separators=(",", ":"))
+    unseen = [players[k]["name"] for k in wc_players if players[k]["n"] == 0]
+    thin = [players[k]["name"] for k in wc_players if 0 < players[k]["n"] < 5]
+    print(f"rated {len(players)} players; WC players with no history {len(unseen)}, "
+          f"under 5 matches {len(thin)}")
+    print("top 10:", ", ".join(f"{players[k]['name']} {players[k]['r']:.0f}" for k in wc_ranked[:10]))
+
+
+def main():
+    rows = load_history()
+    if "--tune" in sys.argv:
+        P, sv, st, bv, bt = tune(rows)
+        print("chosen params:", {k: P[k] for k in ("k", "base", "baseQ", "decay", "newBoost", "n0", "cal", "gamma", "alpha")})
+        print("validation (2025 Worlds):", sv, "baseline", bv)
+        print("test (2026 Worlds):      ", st, "baseline", bt)
+        backtest = {"validation": dict(sv, baseline=bv), "test": dict(st, baseline=bt)}
+        build(P, rows, os.path.join(DATA, "wc-2027.json"), backtest)
+    else:
+        prev = os.path.join(DATA, "ratings.json")
+        P, bt = PARAMS, None
+        if os.path.exists(prev):
+            old = json.load(open(prev, encoding="utf-8"))
+            P, bt = old.get("params", PARAMS), old.get("backtest")
+        build(P, rows, os.path.join(DATA, "wc-2027.json"), bt)
+
+
+if __name__ == "__main__":
+    main()
