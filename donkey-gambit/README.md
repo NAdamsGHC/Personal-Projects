@@ -8,6 +8,7 @@ Live at `https://nadamsghc.github.io/Personal-Projects/donkey-gambit/`
 
 - **Today**: each session's matches. For every player it shows the model's win chance, the fair price, and **"value at X or bigger"**: the price at which that player clears your edge bar. Type the price you see into the box (`5/2`, `3.5`, `evs` and `+250` all work).
   - Donkey's price at or above the line → **golden donkey**, with the Kelly stake from your bankroll.
+  - Favourite's price at or above its line → **back the goat**, same stake maths. The goat only shows when the favourite is value.
   - Both prices typed in → the **spread**: each side's implied chance, the overround and margin, the bookmaker's fair price with the margin taken out, and how far our view is from theirs.
   - Once both prices are in, the donkey is the market's underdog. If the market and the model disagree about who the underdog is, the page says so.
 - **Bracket**: all 8 sections plus the finals, winners filled in as results land.
@@ -22,7 +23,9 @@ Bankroll, Kelly fraction, edge bar and typed prices live in your browser's local
 
 | File | What | Made by |
 |---|---|---|
-| `data/wc-2027.json` | Draw, seeds, schedule, set scores | `scripts/fetch_draw.py` (GitHub Action, every 2 min in sessions) |
+| `data/wc-2027.json` | Draw, seeds, schedule, set scores | `scripts/fetch_draw.py` (GitHub Action snapshot) |
+
+Live scores don't wait for the Action: GitHub's scheduler is best-effort and can run hours late or not at all. The page reads the Wikipedia schedule itself (every minute in session hours, every 30 seconds while a match is on) and lays the scores over the snapshot, filling later rounds from the winners. Scores on that page are written `{{dart score|3|1}}`; both parsers read that form.
 | `data/history.json` | PDC knockout results 2023–26 | `scripts/build_history.py` (run by hand) |
 | `data/ratings.json` | Donkey Elo going into the Worlds, form, back-test | `scripts/elo.py` |
 

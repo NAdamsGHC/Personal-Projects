@@ -161,7 +161,9 @@ def parse_schedule(text):
             continue
         p1, sc, p2 = rest[0], _cell(rest[1]), rest[2]
         sets = [_set(c) for c in rest[3:]]
-        sm2 = re.search(r"(\d+)\s*[–\-−]\s*(\d+)", strip_markup(sc))
+        # Scores are written {{dart score|3|1}}; older edits use "3–1".
+        sm2 = re.search(r"dart score\s*\|\s*(\d+)\s*\|\s*(\d+)", sc, flags=re.I) \
+            or re.search(r"(\d+)\s*[–\-−]\s*(\d+)", strip_markup(sc))
         rows.append({
             "date": day, "session": sess, "time": tm, "no": int(no), "round": rnd,
             "a": _name(p1), "b": _name(p2),

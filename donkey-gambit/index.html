@@ -443,6 +443,23 @@ const pct = (x, dp = 0) => (100 * x).toFixed(dp) + "%";
 const money = x => "£" + (x >= 100 ? x.toFixed(0) : x.toFixed(2));
 
 /* ---------------------------------------------------------------- icons */
+// The goat only appears when the favourite's price is value, so it's always gold.
+function goatSVG() {
+  const id = "gt" + Math.random().toString(36).slice(2, 8);
+  return `<svg class="donk goat" viewBox="0 0 64 64" aria-label="value favourite (goat)" role="img">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#f4c534"/><stop offset="1" stop-color="#c98d00"/></linearGradient></defs>
+    <g stroke="#7a5600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M25 17 C20 9 12 6 6 9 C11 10 16 14 19 21" fill="#e9dcc0"/>
+      <path d="M39 17 C44 9 52 6 58 9 C53 10 48 14 45 21" fill="#e9dcc0"/>
+      <path d="M21 25 C14 23 8 25 5 29 C10 31 16 31 21 30 Z" fill="url(#${id})"/>
+      <path d="M43 25 C50 23 56 25 59 29 C54 31 48 31 43 30 Z" fill="url(#${id})"/>
+      <path d="M22 22 C22 15 27 13 32 13 C37 13 42 15 42 22 L41 38 C40 45 36 49 32 49 C28 49 24 45 23 38 Z" fill="url(#${id})"/>
+      <path d="M27 44 C28 51 30 58 32 61 C34 58 36 51 37 44" fill="#f7f0de"/>
+    </g>
+    <circle cx="27" cy="28" r="2.2" fill="#3a2a00"/><circle cx="37" cy="28" r="2.2" fill="#3a2a00"/>
+    <path d="M29 41 C31 42.5 33 42.5 35 41" fill="none" stroke="#7a5600" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`;
+}
 function donkeySVG(kind = "plain") {
   const g = kind === "gold";
   const id = "dg" + Math.random().toString(36).slice(2, 8);
@@ -638,7 +655,11 @@ function analyse(m) {
   let donkey = modelDonkey, marketDonkey = null;
   if (A.dec && B.dec && A.dec !== B.dec) { marketDonkey = A.dec > B.dec ? "a" : "b"; donkey = marketDonkey; }
   const D = donkey === "a" ? A : B;
-  const out = { o, A, B, donkey, modelDonkey, marketDonkey, golden: !!(D.dec && D.value) };
+  const F = donkey === "a" ? B : A;   // the favourite
+  // Golden donkey: the underdog's price is value. Goat: the favourite's is.
+  const out = { o, A, B, donkey, fav: donkey === "a" ? "b" : "a", modelDonkey, marketDonkey,
+    golden: !!(D.dec && D.value), goat: !!(F.dec && F.value) };
+  out.any = out.golden || out.goat;
   if (A.dec && B.dec) {
     const ia = 1 / A.dec, ib = 1 / B.dec, over = ia + ib;
     out.book = { ia, ib, over, margin: over - 1, nva: ia / over, nvb: ib / over };
@@ -665,7 +686,7 @@ function matchCard(m) {
   const rd = STATE.rounds[m.round];
   const head = `<div class="mhead">${m.no ? "Match " + String(m.no).padStart(2, "0") + " · " : ""}${rd.name} · best of ${rd.bestOf} sets
       ${m.status === "live" ? '<span class="lvtag">LIVE</span>' : ""}
-      ${a && a.golden && m.status !== "done" ? '<span class="gtag">GOLDEN DONKEY</span>' : ""}</div>`;
+      ${a && a.golden && m.status !== "done" ? '<span class="gtag">GOLDEN DONKEY</span>' : ""}${a && a.goat && m.status !== "done" ? '<span class="gtag">BACK THE GOAT</span>' : ""}</div>`;
   if (!a) {
     const nm = p => p ? esc(p.name) : "<i style='color:#9aa9a1'>To be decided</i>";
     return `<div class="mc" data-id="${m.id}">${head}<div class="mrow"><div class="pl a"><div class="pname">${nm(m.a)}</div></div><div class="mid"><div class="pc">v</div></div><div class="pl b"><div class="pname">${nm(m.b)}</div></div></div></div>`;
@@ -680,7 +701,7 @@ function matchCard(m) {
     const k = norm(p.name);
     const r = s === "a" ? a.o.ra : a.o.rb;
     return `<div class="pl ${s} ${lost ? "lost" : ""}">
-      <div class="pname" data-player="${esc(p.name)}">${seedChip(p)}<span class="nm">${esc(p.name)}</span>${isD ? donkeySVG(gold ? "gold" : "plain") : ""}</div>
+      <div class="pname" data-player="${esc(p.name)}">${seedChip(p)}<span class="nm">${esc(p.name)}</span>${isD ? donkeySVG(gold ? "gold" : "plain") : a.goat && m.status !== "done" ? goatSVG() : ""}</div>
       <div class="pmeta">Elo ${Math.round(r)}${RK[k] ? " · #" + RK[k] : ""} · ${pct(S.prob)}</div></div>`;
   };
   const mid = done && m.score
@@ -691,11 +712,11 @@ function matchCard(m) {
   const pbox = (s) => {
     const S = s === "a" ? a.A : a.B, isD = a.donkey === s;
     const ed = S.dec ? `<span class="ed ${S.edge >= 0 ? "pos" : "neg"}">${S.edge >= 0 ? "+" : ""}${pct(S.edge, 1)}</span>` : "";
-    return `<div class="pbox ${isD ? "isdonk" : ""} ${isD && S.value ? "gold" : ""}">
+    return `<div class="pbox ${isD ? "isdonk" : ""} ${S.value ? "gold" : ""}">
       <div class="vl">Value at ${showLine(S.line)}</div>
       <div class="fr">Fair ${showPrice(S.fair)}${SET.fmt === "frac" ? " (" + S.fair.toFixed(2) + ")" : " (" + fracNear(S.fair) + ")"}</div>
       <div class="in">${priceInputs(m, s, S)}${ed}</div>
-      ${isD && S.value ? `<div class="pstake">Bet <b>${pct(SET.kelly * S.kelly, 1)}</b> of bank${SET.bank > 0 ? ` · <b>${money(S.stake)}</b>` : ""}</div>` : ""}
+      ${S.value ? `<div class="pstake">Bet <b>${pct(SET.kelly * S.kelly, 1)}</b> of bank${SET.bank > 0 ? ` · <b>${money(S.stake)}</b>` : ""}</div>` : ""}
     </div>`;
   };
   const prices = m.status === "done" ? "" : `<div class="prices">${pbox("a")}${pbox("b")}</div>`;
@@ -706,6 +727,11 @@ function matchCard(m) {
   if (m.status === "done") {
     const dw = a.o.winner === a.modelDonkey;
     v = `<div class="verdict done">${donkeySVG(dw ? "gold" : "plain")}<span>${dw ? `<b>The donkey came in.</b> ${esc(m[a.modelDonkey].name)} won at a model chance of ${pct(a.modelDonkey === "a" ? a.o.pa : 1 - a.o.pa)}.` : `Favourite won. ${esc(m[a.o.winner].name)} was ${pct(a.o.winner === "a" ? a.o.pa : 1 - a.o.pa)} with the model.`}</span></div>`;
+  } else if (a.goat && !a.golden) {
+    const F = a.fav === "a" ? a.A : a.B, fn = m[a.fav].name;
+    v = `<div class="verdict gold">${goatSVG()}<span><b>Back the goat.</b> ${esc(fn)} at ${showPrice(F.dec)}: ${pct(F.edge, 1)} over fair.
+      <small>The favourite is the value here, not the donkey. ${kellyName()} of the full Kelly ${pct(F.kelly, 1)}.</small></span>
+      <span class="stakebox"><span class="bet">BET</span><span class="sp">${pct(SET.kelly * F.kelly, 1)}</span><span class="of">of bank</span>${SET.bank > 0 ? `<span class="gbp">${money(F.stake)}</span>` : ""}</span></div>`;
   } else if (a.golden) {
     v = `<div class="verdict gold">${donkeySVG("gold")}<span><b>Golden donkey.</b> Back ${esc(dn)} at ${showPrice(D.dec)}: ${pct(D.edge, 1)} over fair.
       <small>${kellyName()} of the full Kelly ${pct(D.kelly, 1)}.</small></span>
@@ -731,7 +757,7 @@ function matchCard(m) {
       <span class="wide">We rate ${esc(dn)} <b>${pD >= nvD ? "+" : ""}${((pD - nvD) * 100).toFixed(1)} pts</b> ${pD >= nvD ? "higher" : "lower"} than the book does, margin stripped out.</span>
     </div>`;
   }
-  return `<div class="mc ${a.golden && m.status !== "done" ? "golden" : ""}" data-id="${m.id}">${head}<div class="mrow">${pl("a")}${mid}${pl("b")}</div>${bar}${prices}${v}${sp}</div>`;
+  return `<div class="mc ${a.any && m.status !== "done" ? "golden" : ""}" data-id="${m.id}">${head}<div class="mrow">${pl("a")}${mid}${pl("b")}</div>${bar}${prices}${v}${sp}</div>`;
 }
 /* Price entry. Fractional mode: two number boxes, [5] / [2], the second
    starting at 1. Decimal mode: one box (which also takes 5/2, evs, +250). */
@@ -767,9 +793,10 @@ function viewToday() {
   const tbd = (WC.tbdSessions || []).filter(t => t.date === DAY);
   const sessions = [...new Set(ms.map(m => m.time).concat(tbd.map(t => t.time)))].sort();
   const golden = ms.filter(m => { const a = analyse(m); return a && a.golden && m.status !== "done"; }).length;
+  const goats = ms.filter(m => { const a = analyse(m); return a && a.goat && m.status !== "done"; }).length;
   let h = `<section class="card" id="today"><div class="mwbar">
       <button class="mwbtn" data-day="${days[i - 1] || ""}" ${i <= 0 ? "disabled" : ""}>‹</button>
-      <div class="mwsel">${fmtDate(DAY, true)}${DAY === today ? " · today" : ""}<small>${ms.length + tbd.length} matches${golden ? ` · ${golden} golden donkey${golden > 1 ? "s" : ""}` : ""}</small></div>
+      <div class="mwsel">${fmtDate(DAY, true)}${DAY === today ? " · today" : ""}<small>${ms.length + tbd.length} matches${golden ? ` · ${golden} golden donkey${golden > 1 ? "s" : ""}` : ""}${goats ? ` · ${goats} goat${goats > 1 ? "s" : ""}` : ""}</small></div>
       <button class="mwbtn" data-day="${days[i + 1] || ""}" ${i >= days.length - 1 ? "disabled" : ""}>›</button></div>`;
   for (const t of sessions) {
     const sm = ms.filter(m => m.time === t).sort((x, y) => x.no - y.no);
@@ -795,14 +822,15 @@ function fixRow(m) {
     const isD = a && (m.status === "done" ? a.modelDonkey : a.donkey) === s;
     const right = started ? `<span class="sc">${m.score[s === "a" ? 0 : 1]}</span>`
       : a ? `<span class="p">${pct(s === "a" ? a.o.pa : 1 - a.o.pa)}</span>` : "";
-    return `<div class="tl ${cls}">${seedChip(p)}<span class="nm">${esc(p.name)}</span>${isD ? donkeySVG(a.golden && !w ? "gold" : "plain") : ""}${right}</div>`;
+    const goat = a && a.goat && !w && m.status === "upcoming" && a.fav === s;
+    return `<div class="tl ${cls}">${seedChip(p)}<span class="nm">${esc(p.name)}</span>${isD ? donkeySVG(a.golden && !w ? "gold" : "plain") : goat ? goatSVG() : ""}${right}</div>`;
   };
   let right = "";
   if (m.status === "live") right = `<span class="live"><span class="lvdot"></span> live</span>`;
   else if (m.status === "done" && a) right = a.o.winner === a.modelDonkey ? `<span class="dc">DONKEY WON</span>` : `<span>fav won</span>`;
-  else if (a && a.golden) { const D = a.donkey === "a" ? a.A : a.B; right = `<span class="dc">BET ${pct(SET.kelly * D.kelly, 1)}</span>${SET.bank > 0 ? `<br><span>${money(D.stake)}</span>` : ""}`; }
+  else if (a && a.any) { const X = a.golden ? (a.donkey === "a" ? a.A : a.B) : (a.fav === "a" ? a.A : a.B); right = `<span class="dc">${a.golden ? "" : "GOAT "}BET ${pct(SET.kelly * X.kelly, 1)}</span>${SET.bank > 0 ? `<br><span>${money(X.stake)}</span>` : ""}`; }
   else right = `<span class="vs">v</span>`;
-  return `<div class="fixrow ${a && a.golden && m.status === "upcoming" ? "golden" : ""}" data-match="${m.id}">
+  return `<div class="fixrow ${a && a.any && m.status === "upcoming" ? "golden" : ""}" data-match="${m.id}">
     <div class="fxtime">${m.time || ""}<br><span class="stage">${rd.key}</span></div>
     <div class="teams2">${line("a")}${line("b")}</div>
     <div class="fxright">${right}</div></div>`;
@@ -874,10 +902,10 @@ function bracketMatch(m) {
     const w = a && a.o.winner, cls = w ? (w === s ? "w" : "l") : "";
     const isD = a && a.donkey === s && !w;
     const prob = a ? (s === "a" ? a.o.pa : 1 - a.o.pa) : null;
-    return `<div class="bp ${cls}">${seedChip(p)}<span class="nm" title="${esc(p.name)}">${esc(p.name)}</span>${isD ? donkeySVG(a.golden ? "gold" : "plain") : ""}
+    return `<div class="bp ${cls}">${seedChip(p)}<span class="nm" title="${esc(p.name)}">${esc(p.name)}</span>${isD ? donkeySVG(a.golden ? "gold" : "plain") : a && a.goat && !w && a.fav === s ? goatSVG() : ""}
       ${m.score && w ? `<span class="s">${m.score[s === "a" ? 0 : 1]}</span>` : m.score ? `<span class="s" style="color:var(--red)">${m.score[s === "a" ? 0 : 1]}</span>` : prob != null ? `<span class="pr">${pct(prob)}</span>` : ""}</div>`;
   };
-  return `<div class="bm ${a && a.golden && m.status !== "done" ? "golden" : ""}" data-match="${m.id}">${row("a")}${row("b")}${m.date && m.status === "upcoming" ? `<div class="when">${fmtDate(m.date, true)} · ${m.time}</div>` : ""}</div>`;
+  return `<div class="bm ${a && a.any && m.status !== "done" ? "golden" : ""}" data-match="${m.id}">${row("a")}${row("b")}${m.date && m.status === "upcoming" ? `<div class="when">${fmtDate(m.date, true)} · ${m.time}</div>` : ""}</div>`;
 }
 function viewBracket() {
   const byId = Object.fromEntries(WC.matches.map(m => [m.id, m]));
@@ -1059,6 +1087,7 @@ function paintChrome() {
   const done = WC.matches.filter(m => m.status === "done").length;
   const up = WC.matches.filter(m => m.status !== "done" && m.a && m.b);
   const gold = up.filter(m => { const a = analyse(m); return a && a.golden; }).length;
+  const goats = up.filter(m => { const a = analyse(m); return a && a.goat; }).length;
   const cur = WC.rounds.find(r => WC.matches.some(m => m.round === r.n && m.status !== "done")) || WC.rounds[WC.rounds.length - 1];
   document.getElementById("pills").innerHTML =
     `<span class="pill green">${esc(cur.name)}</span>` +
@@ -1066,6 +1095,9 @@ function paintChrome() {
     `<span class="pill">${done} of 127 played</span>` +
     (done ? (t => `<span class="pill">${donkeySVG("plain")} ${t.wins} donkey win${t.wins === 1 ? "" : "s"} · ${pct(t.pct)}</span>`)(donkeyTally()) : "") +
     (gold ? `<span class="pill gold">${donkeySVG("gold")} ${gold} golden donkey${gold > 1 ? "s" : ""} priced</span>` : "") +
+    (goats ? `<span class="pill gold">${goatSVG()} ${goats} goat${goats > 1 ? "s" : ""} to back</span>` : "") +
+    (LAST_WIKI ? `<span class="pill" title="Scores read straight from Wikipedia">Results checked ${LAST_WIKI.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</span>`
+      : WIKI_OK === false ? `<span class="pill">Live results unavailable, showing last snapshot</span>` : "") +
     (RAT ? `<span class="pill">Elo from ${RAT.historyMatches.toLocaleString()} matches</span>` : "");
   document.getElementById("setsum").textContent = `· ${money(SET.bank)} · ${kellyName()} · golden at ${pct(SET.edge)}`;
   document.getElementById("bank").value = SET.bank;
@@ -1089,14 +1121,14 @@ function paint() {
 function paintFooter() {
   const bt = RAT && RAT.backtest && RAT.backtest.test;
   document.getElementById("foot").innerHTML = `
-    Draw, schedule and results: <a href="${esc(WC.source)}" target="_blank" rel="noopener">Wikipedia</a> · checked every 2 minutes during sessions<br>
+    Draw, schedule and results: <a href="${esc(WC.source)}" target="_blank" rel="noopener">Wikipedia</a>, read live every minute during sessions (30 seconds while a match is on)<br>
     Donkey Elo built from ${RAT ? RAT.historyMatches.toLocaleString() + " PDC knockout matches (2023–26)" : "seeding only"} · sense-check against <a href="https://dartsorakel.com/fdi" target="_blank" rel="noopener">DartsOrakel FDI</a>
     <div class="small">
       Prices are whatever you type in. They stay in this browser and are never sent anywhere.
       Win chances come from a leg-by-leg rating converted to this round's sets format (best of 5 legs per set, two clear in a deciding set).
       ${bt ? `Back-tested on the 2026 Worlds it scored a log-loss of ${bt.logloss.toFixed(3)} (a coin flip is 0.693; lower is better) and picked the winner ${pct(bt.hit)} of the time.
       A crude "more experienced player wins" rule scored ${bt.baseline.logloss.toFixed(3)}${Math.abs(bt.baseline.logloss - bt.logloss) < 0.01 ? ", about the same" : bt.baseline.logloss > bt.logloss ? ", so the model is a bit better than that" : ", so the model is no better than that"}: there's no proven edge here, so treat stakes as a guide, not a system.` : ""}
-      A model is an opinion, not a certainty. Bookmakers price darts well, so most donkeys won't be golden, which is the point.
+      If the favourite's price is the value instead, the app says <b>back the goat</b>; the goat only appears when there's value on the favourite. A model is an opinion, not a certainty. Bookmakers price darts well, so most donkeys won't be golden, which is the point.
       18+ · Gamble responsibly · <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a>
     </div>`;
 }
@@ -1162,18 +1194,129 @@ function refreshCards() {
   }
 }
 
+/* ---------------------------------------------------------------- live results from Wikipedia
+   GitHub's scheduler runs hours late, so the page reads Wikipedia itself
+   (the MediaWiki API allows browser requests) and lays the scores over the
+   committed snapshot. Mirrors parse_schedule() in scripts/fetch_draw.py. */
+const WIKI = "https://en.wikipedia.org/w/api.php?action=parse&page=2027_PDC_World_Darts_Championship&format=json&formatversion=2&origin=*";
+const MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+const ROUND_TOK = { "1": 1, "2": 2, "3": 3, "4": 4, qf: 5, sf: 6, f: 7 };
+let BASE = null, LIVE_ROWS = [], SCHED_SECTION = null, LAST_WIKI = null, WIKI_OK = null;
+
+function wikiStrip(t) {
+  return String(t).replace(/<ref[^>]*\/>/g, "").replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, "").replace(/<[^>]+>/g, " ")
+    .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/'{2,3}/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+}
+const dropAttr = c => c.replace(/^\s*(?:[a-z-]+\s*=\s*"[^"]*"\s*)+\|(?!\|)/, "");
+function wikiName(c) {
+  const t = wikiStrip(dropAttr(c).replace(/\{\{[^}]*\}\}/g, "")).replace(/\s*\d{2,3}\.\d{1,2}\s*$/, "").trim();
+  return t || null;
+}
+function parseSchedule(text) {
+  const rows = []; let day = null, sess = null, tm = null, rnd = null;
+  for (const line of text.split("\n")) {
+    const dm = line.match(/\{\{hidden begin\|[^}]*?title=\s*[A-Za-z]+,\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (dm) { day = `${dm[3]}-${String(MONTHS[dm[2].toLowerCase()]).padStart(2, "0")}-${dm[1].padStart(2, "0")}`; continue; }
+    const sm = line.match(/(Afternoon|Evening|Morning)\s+session\s*\((\d{1,2}:\d{2})/);
+    if (sm) { sess = sm[1]; tm = sm[2]; continue; }
+    if (!line.startsWith("|") || !line.includes("||")) continue;
+    const cells = line.slice(1).split("||").map(c => c.trim());
+    const no = wikiStrip(cells[0]);
+    if (!/^\d{1,3}$/.test(no)) continue;
+    let rest = cells.slice(1);
+    if (rest.length) {
+      const f = rest[0];
+      const tok = wikiStrip(f.includes("|") ? f.split("|").pop() : f).toLowerCase();
+      if (tok in ROUND_TOK) { rnd = ROUND_TOK[tok]; rest = rest.slice(1); }
+    }
+    if (rest.length < 3) continue;
+    // Scores are written {{dart score|3|1}}; older edits use "3–1".
+    const sc = rest[1].match(/dart score\s*\|\s*(\d+)\s*\|\s*(\d+)/i) || wikiStrip(dropAttr(rest[1])).match(/(\d+)\s*[–\-−]\s*(\d+)/);
+    rows.push({ date: day, session: sess, time: tm, no: +no, round: rnd, a: wikiName(rest[0]), b: wikiName(rest[2]),
+      score: sc ? [+sc[1], +sc[2]] : null });
+  }
+  return rows;
+}
+async function fetchWikiSchedule() {
+  try {
+    if (SCHED_SECTION == null) {
+      const s = await (await fetch(WIKI + "&prop=sections", opts)).json();
+      const sec = s.parse.sections.find(x => /^schedule$/i.test(x.line));
+      if (!sec) return null;
+      SCHED_SECTION = sec.index;
+    }
+    const d = await (await fetch(WIKI + "&prop=wikitext&section=" + SCHED_SECTION, opts)).json();
+    const text = d.parse && d.parse.wikitext;
+    // Editors add sections above it now and then; if we landed elsewhere, look it up again next time.
+    if (!text || !/^==\s*Schedule\s*==/i.test(text.trim())) { SCHED_SECTION = null; return null; }
+    return parseSchedule(text);
+  } catch (e) { return null; }
+}
+
+const winnerOf = m => m && m.status === "done" && m.score ? (m.score[0] > m.score[1] ? m.a : m.b) : null;
+/* Snapshot + Wikipedia rows -> the data the page draws. Never undoes a
+   finished result from the snapshot; fills later rounds from winners. */
+function mergeLive(base, rows) {
+  const W = JSON.parse(JSON.stringify(base));
+  const key = r => W.rounds[r - 1].key, byId = Object.fromEntries(W.matches.map(m => [m.id, m]));
+  const need = r => Math.floor(W.rounds[r - 1].bestOf / 2) + 1;
+  const pk = (r, a, b) => r + "|" + [norm(a), norm(b)].sort().join("|");
+  for (let pass = 0; pass < 8; pass++) {
+    let changed = false;
+    for (const m of W.matches) if (m.round > 1) {
+      for (const [s, f] of [["a", 2 * m.slot - 1], ["b", 2 * m.slot]]) {
+        if (!m[s]) { const w = winnerOf(byId[`${key(m.round - 1)}-${f}`]); if (w) { m[s] = { ...w }; changed = true; } }
+      }
+    }
+    const idx = new Map(W.matches.filter(m => m.a && m.b).map(m => [pk(m.round, m.a.name, m.b.name), m]));
+    for (const r of rows) {
+      if (!r.a || !r.b || !r.round) continue;
+      const m = idx.get(pk(r.round, r.a, r.b));
+      if (!m) continue;
+      if (r.date && !m.date) { m.date = r.date; m.time = r.time; m.session = r.session; m.no = r.no; changed = true; }
+      if (r.score && m.status !== "done") {
+        const sc = norm(r.a) === norm(m.a.name) ? r.score : [r.score[1], r.score[0]];
+        const st = Math.max(...sc) >= need(m.round) ? "done" : "live";
+        if (JSON.stringify(sc) !== JSON.stringify(m.score) || st !== m.status) { m.score = sc; m.status = st; changed = true; }
+      }
+    }
+    if (!changed) break;
+  }
+  // Sessions still waiting on players, minus any now matched to a real match.
+  const taken = new Set(W.matches.filter(m => m.no).map(m => m.no));
+  W.tbdSessions = (W.tbdSessions || []).filter(t => !taken.has(t.no));
+  return W;
+}
+
 /* ---------------------------------------------------------------- boot + polling */
-let poller = null;
+let poller = null, lastBase = 0;
+function inSession() {
+  const now = new Date();
+  const d = now.toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+  const t = now.toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour12: false });
+  const hm = +t.slice(0, 2) * 60 + +t.slice(3, 5);
+  const playing = WC && WC.matches.concat(WC.tbdSessions || []).some(m => m.date === d);
+  return !!playing && ((hm >= 12 * 60 + 15 && hm <= 18 * 60) || hm >= 18 * 60 + 45 || hm <= 30);
+}
 function schedule() {
   clearTimeout(poller);
   const live = WC && WC.matches.some(m => m.status === "live");
-  poller = setTimeout(pollNow, live ? 45000 : 300000);
+  poller = setTimeout(pollNow, live ? 30000 : inSession() ? 60000 : 300000);
 }
 async function pollNow() {
   if (document.visibilityState !== "hidden") {
-    const fresh = await fetchJSON("wc-2027.json");
+    if (Date.now() - lastBase > 300000) {           // snapshot from GitHub: every 5 minutes is plenty
+      const fresh = await fetchJSON("wc-2027.json");
+      if (fresh) BASE = fresh;
+      lastBase = Date.now();
+    }
+    const rows = await fetchWikiSchedule();
+    WIKI_OK = !!rows;
+    if (rows) { LIVE_ROWS = rows; LAST_WIKI = new Date(); }
+    const next = mergeLive(BASE, LIVE_ROWS);
     const typing = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.side;
-    if (fresh && JSON.stringify(fresh.matches) !== JSON.stringify(WC.matches) && !typing) { WC = fresh; paint(); }
+    if (JSON.stringify(next.matches) !== JSON.stringify(WC.matches) && !typing) { WC = next; paint(); }
+    else paintChrome();
   }
   schedule();
 }
@@ -1183,10 +1326,11 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
   document.getElementById("board").innerHTML = boardSVG();
   const [wc, rat] = await Promise.all([fetchJSON("wc-2027.json"), fetchJSON("ratings.json")]);
   if (!wc) { document.getElementById("view").innerHTML = `<section class="card"><div class="err">Couldn't load the draw. Try a refresh.</div></section>`; return; }
-  WC = wc; RAT = rat;
-  paint(); paintFooter(); schedule();
+  BASE = wc; WC = wc; RAT = rat; lastBase = Date.now();
+  paint(); paintFooter();
   if (!RAT) document.getElementById("view").insertAdjacentHTML("afterbegin",
     `<section class="card"><div class="err">Couldn't load the ratings, so win chances, prices and stakes are switched off. Try a refresh.</div></section>`);
+  pollNow();   // straight to Wikipedia for anything newer than the snapshot
 })();
 </script>
 </body>
