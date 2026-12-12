@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-06T19:25:58Z",
+ "fetched": "2026-12-12T21:19:54Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -1828,28 +1828,52 @@
    "date": "2026-12-12",
    "time": "15:00",
    "team1": "Fulham",
-   "team2": "Brentford"
+   "team2": "Brentford",
+   "score": {
+    "ft": [
+     0,
+     2
+    ]
+   }
   },
   {
    "round": "Matchday 15",
    "date": "2026-12-12",
    "time": "15:00",
    "team1": "Ipswich Town",
-   "team2": "Newcastle United"
+   "team2": "Newcastle United",
+   "score": {
+    "ft": [
+     0,
+     3
+    ]
+   }
   },
   {
    "round": "Matchday 15",
    "date": "2026-12-12",
    "time": "15:00",
    "team1": "Liverpool",
-   "team2": "Leeds United"
+   "team2": "Leeds United",
+   "score": {
+    "ft": [
+     0,
+     0
+    ]
+   }
   },
   {
    "round": "Matchday 15",
    "date": "2026-12-12",
    "time": "17:30",
    "team1": "Manchester City",
-   "team2": "Chelsea"
+   "team2": "Chelsea",
+   "score": {
+    "ft": [
+     3,
+     3
+    ]
+   }
   },
   {
    "round": "Matchday 15",
