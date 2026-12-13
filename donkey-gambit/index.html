@@ -390,8 +390,11 @@
 const RAW = "https://raw.githubusercontent.com/NAdamsGHC/Personal-Projects/main/donkey-gambit/data/";
 const LOCAL = "./data/";
 const opts = { cache: "no-store" };
+// Ratings only change when the site is pushed, so read them from the site
+// itself (always in step with this page). Raw GitHub files are cached for
+// up to 5 minutes per server and ignore cache-busting queries.
 async function fetchJSON(name) {
-  for (const base of [RAW, LOCAL]) {
+  for (const base of name === "ratings.json" ? [LOCAL, RAW] : [RAW, LOCAL]) {
     try {
       const r = await fetch(base + name + "?v=" + Date.now(), opts);
       if (r.ok) return await r.json();
