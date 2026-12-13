@@ -63,9 +63,9 @@ History: 5,207 PDC knockout matches from 101 events, 2023–26 (majors, Premier 
 
 | | Log-loss | Brier | Winner picked |
 |---|---|---|---|
-| **2026 Worlds (test)**, Donkey Elo | 0.570 | 0.197 | 69% |
+| **2026 Worlds (test)**, Donkey Elo | 0.549 | 0.190 | 69% |
 | 2026 Worlds, "more experienced player wins 65%" | 0.622 | 0.215 | – |
-| 2025 Worlds (in-sample), Donkey Elo | 0.658 | 0.235 | 60% |
+| 2025 Worlds (in-sample), Donkey Elo | 0.659 | 0.237 | 59% |
 | 2025 Worlds, experience rule | 0.664 | 0.236 | – |
 | Coin flip | 0.693 | 0.250 | 50% |
 
@@ -75,6 +75,11 @@ What changed after Dilly's check:
 - Idle ratings used to drift toward 1500 when the pool average is about 1370, so long-absent qualifiers *gained* points for not playing (Mal Cuming +101) and two first-round matches flipped. Now idle ratings can only drift down to the start value, and the tuning chose no drift.
 - A separate finals bracket (quarter-finals on) was sorted among the first-round matches; rounds now sort in order.
 - World Championship debutants start at 1200 (see step 4).
+
+Change on 13 December 2026 (the women were over-rated):
+- Against men at the 2023–26 Worlds, the women in our data are 0 from 12; the model expected about 4 wins. A start bug made it worse: only this year's debutants got the qualifier start, so anyone who first came through an earlier Worlds (most of the women) started level with a tour pro. Fixed, and Women's Series qualifiers now get their own start of 1100.
+- With the women split out, the other qualifiers fit best at the general start (1250, not 1200), on 2024–25 and on the 2026 test. 2026 test log-loss is now 0.549 (was 0.570); the experience rule scores 0.622.
+- The 2027 women are set by hand (Nathaniel's call): Greaves, Sherrock, Hayter and Ashton take their DartsRec Elo converted to our scale (`ours = 797.1 + 0.278 × DartsRec`, matching the two scales over the 64 players with 30+ matches in both). Pruim isn't on DartsRec, so she's level with the bottom of the field. See `MANUAL` in `scripts/elo.py`; player cards say when a rating was set by hand.
 
 Tried and dropped: a running three-dart-average term. It helped on legs-format matches but made both Worlds worse.
 

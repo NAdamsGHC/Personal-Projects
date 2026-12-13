@@ -1070,8 +1070,9 @@ function openPlayer(name) {
       <div class="stat"><div class="n">${rp && rp.avg ? rp.avg.toFixed(1) : "–"}</div><div class="l">RECENT AVG</div></div>
       <div class="stat"><div class="n">${donkGames ? donkWins + "/" + donkGames : "–"}</div><div class="l">WINS AS DONKEY</div></div>
     </div>
+    ${rp && rp.manual ? `<div class="empty" style="margin-bottom:8px">Rating set by hand: ${esc(rp.manual)}. Our data has too few of her matches to rate her fairly.</div>` : ""}
     ${rp && rp.trend && rp.trend.length > 1 ? `<div class="spark">${spark(rp.trend.concat(Math.abs(STATE.R[k] - STATE.START[k]) > .5 ? [Math.round(STATE.R[k])] : []))}</div>` : ""}
-    ${rows || `<div class="empty">No results on record for this player in the 2023–26 history. The model starts them at ${Math.round(baseRating(al))}.</div>`}`;
+    ${rows || `<div class="empty">No results on record for this player in the 2023–26 history. The model starts them at ${Math.round(rp ? (rp.raw != null ? rp.raw : rp.r) : baseRating(al))}.</div>`}`;
   document.getElementById("sheet").classList.add("open");
 }
 function openMatch(id) {

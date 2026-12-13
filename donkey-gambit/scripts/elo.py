@@ -36,9 +36,14 @@ PARAMS = {
     "k": 4.0,           # step size
     "newBoost": 2.5,    # extra step for a player's first 10 matches
     "base": 1300.0,     # starting rating for a player we've never seen
-    "baseQ": 1200.0,    # ... for a World Championship debutant (any WC player with no
+    "baseQ": 1250.0,    # ... for a World Championship debutant (any WC player with no
                         # history). Fitted on the 2024-25 Worlds only: at the general
                         # start they came out level with the median tour pro.
+    "baseW": 1100.0,    # ... for a Women's Series qualifier. Their record against men at
+                        # the 2023-26 Worlds is 0 from 12 (model expected ~4 at baseQ).
+                        # Log-loss keeps improving down to ~1050, so 0-from-12 can't
+                        # pin it; 1100 is where the model expects ~0.8 wins from those
+                        # 12, i.e. take the record seriously without over-reading it.
     "mean": 1300.0,     # idle ratings drift toward this (tuned; was wrongly 1500,
                         # which handed points to players who hadn't played)
     "decay": 0.85,      # share of distance from the mean kept per idle year
@@ -48,6 +53,41 @@ PARAMS = {
     "alpha": 0.2,       # weight of the newest match in the running average
     "avgPrior": 88.0,   # running average for a player we've never seen
 }
+
+
+# Women's Series qualifiers, by the year of the World Championship.
+# (Greaves came through the Pro Tour for 2027, so her start is the general one;
+# with 19 tour matches her rating is driven by results either way.)
+WOMENS_SERIES = {
+    2023: ["Lisa Ashton", "Beau Greaves", "Fallon Sherrock"],
+    2024: ["Fallon Sherrock", "Mikuru Suzuki"],
+    2025: ["Fallon Sherrock", "Noa-Lynn van Leuven"],
+    2026: ["Lisa Ashton", "Fallon Sherrock", "Noa-Lynn van Leuven", "Gemma Hayter", "Beau Greaves"],
+    2027: ["Lisa Ashton", "Fallon Sherrock", "Gemma Hayter", "Vicky Pruim"],
+}
+WS_KEYS = {y: {norm_name(n) for n in v} for y, v in WOMENS_SERIES.items()}
+
+
+# Hand-set ratings for the 2027 women (Nathaniel's call, 13 Dec 2026). Our data
+# barely has them: Women's Series events aren't in it, so their ratings rest on
+# a handful of Worlds losses. Instead, take DartsRec's Elo (dartsrec.com/power-
+# rankings, read 13 Dec 2026) and convert it to our scale by matching the two
+# scales' mean and spread over the 64 players with 30+ matches in both:
+#   ours = 797.1 + 0.2780 x DartsRec
+# Anyone DartsRec doesn't list goes level with the bottom of the field.
+DARTSREC_SCALE = (797.1, 0.2780)
+MANUAL = {
+    "Beau Greaves": 1759,
+    "Fallon Sherrock": 1503,
+    "Gemma Hayter": 1495,
+    "Lisa Ashton": 1427,
+    "Vicky Pruim": None,   # not on DartsRec: bottom of the field (season average ~74)
+}
+
+
+def start_for(P, k, year):
+    """Starting rating for a player first seen at the `year` Worlds."""
+    return P.get("baseW", P["baseQ"]) if k in WS_KEYS.get(year, ()) else P["baseQ"]
 
 
 def dkey(s):
@@ -87,8 +127,23 @@ class Ratings:
             al = self.P.get("alpha", 0.2)
             self.av[k] = x if k not in self.av else (1 - al) * self.av[k] + al * x
 
-    def update(self, a, b, sa, sb, bo, unit, when, names=None, avgs=None):
+    def see(self, a, b, ev, when):
+        """A player first seen at a World Championship came in through a
+        qualifier (international, women's, development or Challenge Tour), so
+        starts at baseQ, not the tour-pro start. Applies to every past Worlds,
+        not just this one: before 13 Dec 2026 only the back-test did this,
+        and the live build started earlier qualifiers (most of the women) at
+        the general start."""
+        if ev and "World Darts Championship" in ev:
+            year = int(ev[:4])
+            for k in (a, b):
+                if k not in self.r:
+                    self.r[k] = start_for(self.P, k, year)
+                    self.last[k] = when
+
+    def update(self, a, b, sa, sb, bo, unit, when, names=None, avgs=None, ev=None):
         P = self.P
+        self.see(a, b, ev, when)
         ra, rb = self.get(a, when), self.get(b, when)
         p = leg_prob(ra, rb, P["scale"])
         ra, rb = self.get(a, when, shrink=False), self.get(b, when, shrink=False)
@@ -127,7 +182,7 @@ def run(P, rows, stop_before=None):
         if stop_before and m["ev"] == stop_before:
             continue
         R.update(norm_name(m["a"]), norm_name(m["b"]), m["s"][0], m["s"][1],
-                 m["bo"], m["u"], dkey(m["date"]), (m["a"], m["b"]), avgs=m.get("avg"))
+                 m["bo"], m["u"], dkey(m["date"]), (m["a"], m["b"]), avgs=m.get("avg"), ev=m["ev"])
     return R
 
 
@@ -142,16 +197,13 @@ def score_event(P, rows, event):
     for m in rows:
         if m["date"] >= start:
             break
-        R.update(norm_name(m["a"]), norm_name(m["b"]), *m["s"], m["bo"], m["u"], dkey(m["date"]), avgs=m.get("avg"))
+        R.update(norm_name(m["a"]), norm_name(m["b"]), *m["s"], m["bo"], m["u"], dkey(m["date"]), avgs=m.get("avg"), ev=m["ev"])
     ll = br = 0.0
     hits = base_ll = 0.0
     wc = "World Darts Championship" in event
     for m in sorted(ev_rows, key=lambda x: x["rd"]):
         a, b = norm_name(m["a"]), norm_name(m["b"])
-        if wc:  # debutants start at baseQ, as the live page does
-            for k in (a, b):
-                if k not in R.r:
-                    R.r[k] = P["baseQ"]; R.last[k] = dkey(m["date"])
+        R.see(a, b, m["ev"], dkey(m["date"]))  # debutants start at baseQ, as the live page does
         pa = predict(R, a, b, m["bo"], m["u"], dkey(m["date"]))
         pa = min(max(pa, 1e-4), 1 - 1e-4)
         won = m["s"][0] > m["s"][1]
@@ -159,7 +211,7 @@ def score_event(P, rows, event):
         br += (pa - won) ** 2
         hits += (pa > .5) == won
         base_ll += math.log(2)
-        R.update(a, b, *m["s"], m["bo"], m["u"], dkey(m["date"]))
+        R.update(a, b, *m["s"], m["bo"], m["u"], dkey(m["date"]), ev=m["ev"])
     n = len(ev_rows)
     return {"event": event, "n": n, "logloss": ll / n, "brier": br / n,
             "hit": hits / n, "coinflip_logloss": base_ll / n}
@@ -197,11 +249,12 @@ def score_window(P, rows, start, end, skip_ev=None):
             continue
         a, b = norm_name(m["a"]), norm_name(m["b"])
         when = dkey(m["date"])
+        R.see(a, b, m["ev"], when)
         if start <= m["date"] < end:
             pa = min(max(predict(R, a, b, m["bo"], m["u"], when), 1e-4), 1 - 1e-4)
             ll += -math.log(pa if m["s"][0] > m["s"][1] else 1 - pa)
             n += 1
-        R.update(a, b, *m["s"], m["bo"], m["u"], when, avgs=m.get("avg"))
+        R.update(a, b, *m["s"], m["bo"], m["u"], when, avgs=m.get("avg"), ev=m["ev"])
     return ll / max(n, 1), n
 
 
@@ -251,10 +304,11 @@ def tune(rows):
                 break
             a, b = norm_name(m["a"]), norm_name(m["b"])
             when = dkey(m["date"])
+            R.see(a, b, m["ev"], when)
             if m["u"] == "sets" and m["date"] >= "2023-06-01":
                 pa = min(max(predict(R, a, b, m["bo"], m["u"], when), 1e-4), 1 - 1e-4)
                 ll += -math.log(pa if m["s"][0] > m["s"][1] else 1 - pa); cnt += 1
-            R.update(a, b, *m["s"], m["bo"], m["u"], when, avgs=m.get("avg"))
+            R.update(a, b, *m["s"], m["bo"], m["u"], when, avgs=m.get("avg"), ev=m["ev"])
         if bestc is None or ll / cnt < bestc[0]:
             bestc = (ll / cnt, c, cnt)
     P = dict(P, cal=bestc[1])
@@ -302,8 +356,9 @@ def build(P, rows, wc_path, backtest=None):
     for m in rows:
         a, b = norm_name(m["a"]), norm_name(m["b"])
         when = dkey(m["date"])
+        R2.see(a, b, m["ev"], when)
         p_a = predict(R2, a, b, m["bo"], m["u"], when)
-        R2.update(a, b, *m["s"], m["bo"], m["u"], when, avgs=m.get("avg"))
+        R2.update(a, b, *m["s"], m["bo"], m["u"], when, avgs=m.get("avg"), ev=m["ev"])
         avg = m.get("avg") or [None, None]
         for k, opp, s, av, oav, pw in ((a, m["b"], m["s"], avg[0], avg[1], p_a),
                                        (b, m["a"], m["s"][::-1], avg[1], avg[0], 1 - p_a)):
@@ -319,6 +374,8 @@ def build(P, rows, wc_path, backtest=None):
     players = {}
     for k in set(R.r) | set(wc_players):
         q = k in wc_players   # only matters for a player with no history
+        if q and k not in R.r:   # debutant: start by route of entry
+            R.r[k] = start_for(P, k, 2027); R.last[k] = today
         r = R.get(k, today, q)
         avgs = [f["avg"] for f in form[k][-15:] if f.get("avg")]
         players[k] = {
@@ -330,6 +387,18 @@ def build(P, rows, wc_path, backtest=None):
             "avg": round(sum(avgs) / len(avgs), 2) if avgs else None,
             "avgEw": round(R.av[k], 2) if k in R.av else None,
         }
+    a0, b0 = DARTSREC_SCALE
+    for nm, dr in MANUAL.items():
+        k = norm_name(nm)
+        if k in players and dr:
+            v = round(a0 + b0 * dr, 1)
+            players[k].update(r=v, raw=v, manual=f"DartsRec {dr}, converted to our scale")
+    unset = {norm_name(nm) for nm, dr in MANUAL.items() if not dr}
+    floor = min(p["r"] for k, p in players.items() if p["inWC"] and k not in unset)
+    for nm, dr in MANUAL.items():
+        k = norm_name(nm)
+        if k in players and not dr:
+            players[k].update(r=floor, raw=floor, manual="Not on DartsRec: set level with the bottom of the field")
     ranked = sorted(players, key=lambda k: -players[k]["r"])
     for i, k in enumerate(ranked, 1):
         players[k]["rank"] = i
