@@ -280,15 +280,26 @@
     "name": "Mal Cuming",
     "seed": "Q"
    },
+   "score": [
+    3,
+    2
+   ],
+   "avg": [
+    89.86,
+    92.18
+   ],
    "date": "2026-12-12",
    "time": "19:00",
    "session": "Evening",
    "no": 12,
    "sets": [
     "3-0",
-    "0-3"
+    "0-3",
+    "0-3",
+    "3-1",
+    "5-3"
    ],
-   "status": "upcoming",
+   "status": "done",
    "id": "R1-10"
   },
   {
@@ -1351,6 +1362,9 @@
    "slot": 5,
    "a": {
     "name": "Beau Greaves"
+   },
+   "b": {
+    "name": "Gabriel Clemens"
    },
    "status": "upcoming",
    "id": "R2-5"
