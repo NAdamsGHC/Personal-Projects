@@ -296,6 +296,28 @@
   .frow .sc { font-weight: 800; font-variant-numeric: tabular-nums; }
   .frow .av { font-size: 11px; color: var(--muted); text-align: right; min-width: 64px; }
   .sheet .mc { border-top: 0; }
+  .mc.fold { padding: 0; }
+  .msum { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+  .msum:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+  .msum .fno { font-size: 10.5px; color: var(--muted); font-weight: 700; width: 16px; flex: 0 0 auto; }
+  .msum .fteams { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; font-weight: 600; }
+  .msum .fn { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+  .msum .fn .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .msum .fn small { color: var(--muted); font-weight: 600; font-size: 11px; }
+  .msum .fn .donk { width: 18px; height: 18px; }
+  .msum .fn.tbd { color: #9aa9a1; font-style: italic; }
+  .msum .fv { color: var(--muted); font-size: 11px; font-weight: 500; }
+  .msum .ft { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; letter-spacing: .3px; border-radius: 999px; padding: 3px 8px; background: #eef4f0; color: var(--muted); }
+  .msum .ft.bet { background: var(--gold); color: #3a2a00; }
+  .msum .ft.line { color: var(--emerald); }
+  .msum .ft.sc { background: var(--ink); color: #fff; }
+  .msum .chev { flex: 0 0 auto; color: var(--muted); font-size: 18px; transition: transform .15s; }
+  .mc.fold.open .chev { transform: rotate(90deg); }
+  .mc.fold .mbody { display: none; padding: 0 14px 12px; }
+  .mc.fold.open .mbody { display: block; }
+  .mc.fold .prices { margin-top: 0; }
+  .mc.fold .spread .wide { display: none; }
+  .mc .more { all: unset; cursor: pointer; display: block; margin-top: 8px; font-size: 11.5px; font-weight: 600; color: var(--emerald); text-decoration: underline; }
 
   footer { margin-top: 26px; text-align: center; color: rgba(255,255,255,.8); font-size: 12px; line-height: 1.85; }
   footer a { color: var(--green); text-decoration: none; }
@@ -681,12 +703,37 @@ function rankMap() {
   return Object.fromEntries(ks.map((k, i) => [k, i + 1]));
 }
 
-function matchCard(m) {
+/* Value finder: one compact line per match; tap to open the prices. */
+const OPEN = new Set();
+function foldSummary(m, a) {
+  const nm = s => {
+    const p = m[s]; if (!p) return `<span class="fn tbd">TBD</span>`;
+    const icon = a && a.donkey === s && m.status !== "done" ? donkeySVG(a.golden ? "gold" : "plain")
+      : a && a.goat && a.fav === s && m.status !== "done" ? goatSVG() : "";
+    const pr = a ? pct(s === "a" ? a.o.pa : 1 - a.o.pa) : "";
+    return `<span class="fn"><span class="nm">${esc(p.name)}</span>${icon}<small>${pr}</small></span>`;
+  };
+  let tag;
+  if (!a) tag = `<span class="ft">–</span>`;
+  else if (m.status === "done" || m.status === "live") tag = `<span class="ft sc">${m.score[0]}–${m.score[1]}${m.status === "live" ? " · live" : ""}</span>`;
+  else if (a.any) {
+    const X = a.golden ? (a.donkey === "a" ? a.A : a.B) : (a.fav === "a" ? a.A : a.B);
+    tag = `<span class="ft bet">${a.golden ? "" : "GOAT "}BET ${pct(SET.kelly * X.kelly, 1)}</span>`;
+  } else {
+    const D = a.donkey === "a" ? a.A : a.B;
+    tag = D.dec ? `<span class="ft no">No bet</span>` : `<span class="ft line">Gold at ${showLine(D.line)}</span>`;
+  }
+  return `<button class="msum" data-fold="${m.id}" aria-expanded="${OPEN.has(m.id)}">
+    <span class="fno">${m.no ? String(m.no).padStart(2, "0") : ""}</span>
+    <span class="fteams">${nm("a")}<span class="fv">v</span>${nm("b")}</span>${tag}<span class="chev">›</span></button>`;
+}
+function matchCard(m, fold) {
   const a = analyse(m);
   const rd = STATE.rounds[m.round];
   const head = `<div class="mhead">${m.no ? "Match " + String(m.no).padStart(2, "0") + " · " : ""}${rd.name} · best of ${rd.bestOf} sets
       ${m.status === "live" ? '<span class="lvtag">LIVE</span>' : ""}
       ${a && a.golden && m.status !== "done" ? '<span class="gtag">GOLDEN DONKEY</span>' : ""}${a && a.goat && m.status !== "done" ? '<span class="gtag">BACK THE GOAT</span>' : ""}</div>`;
+  if (!a && fold) return `<div class="mc fold" data-id="${m.id}">${foldSummary(m, a)}</div>`;
   if (!a) {
     const nm = p => p ? esc(p.name) : "<i style='color:#9aa9a1'>To be decided</i>";
     return `<div class="mc" data-id="${m.id}">${head}<div class="mrow"><div class="pl a"><div class="pname">${nm(m.a)}</div></div><div class="mid"><div class="pc">v</div></div><div class="pl b"><div class="pname">${nm(m.b)}</div></div></div></div>`;
@@ -757,6 +804,7 @@ function matchCard(m) {
       <span class="wide">We rate ${esc(dn)} <b>${pD >= nvD ? "+" : ""}${((pD - nvD) * 100).toFixed(1)} pts</b> ${pD >= nvD ? "higher" : "lower"} than the book does, margin stripped out.</span>
     </div>`;
   }
+  if (fold) return `<div class="mc fold ${OPEN.has(m.id) ? "open" : ""} ${a.any && m.status !== "done" ? "golden" : ""}" data-id="${m.id}">${foldSummary(m, a)}<div class="mbody">${prices}${v}${sp}<button class="more" data-match="${m.id}">Elo, form and full match details</button></div></div>`;
   return `<div class="mc ${a.any && m.status !== "done" ? "golden" : ""}" data-id="${m.id}">${head}<div class="mrow">${pl("a")}${mid}${pl("b")}</div>${bar}${prices}${v}${sp}</div>`;
 }
 /* Price entry. Fractional mode: two number boxes, [5] / [2], the second
@@ -803,7 +851,7 @@ function viewToday() {
     const st = tbd.filter(x => x.time === t);
     const label = (sm[0] || st[0]).session || "";
     h += `<div class="sesshead">${esc(label)} session · ${t}</div>`;
-    h += sm.map(matchCard).join("");
+    h += sm.map(m => matchCard(m, true)).join("");
     h += st.map(x => `<div class="mc"><div class="mhead">Match ${String(x.no).padStart(2, "0")} · ${STATE.rounds[x.round] ? STATE.rounds[x.round].name : ""}</div><div class="mrow"><div class="pl a"><div class="pname" style="color:#9aa9a1;font-weight:500">Players to be decided</div></div></div></div>`).join("");
   }
   return h + `</section>`;
@@ -1136,6 +1184,13 @@ function paintFooter() {
 
 /* ---------------------------------------------------------------- events */
 document.addEventListener("click", e => {
+  const f = e.target.closest("[data-fold]");
+  if (f) {
+    const id = f.dataset.fold, card = f.closest(".mc");
+    OPEN.has(id) ? OPEN.delete(id) : OPEN.add(id);
+    card.classList.toggle("open", OPEN.has(id)); f.setAttribute("aria-expanded", OPEN.has(id));
+    return;
+  }
   const t = e.target.closest("[data-tab],[data-day],[data-sec],[data-predall],[data-csec],[data-player],[data-match],[data-close],[data-toggle],.seg button,#sheet");
   if (!t) return;
   if (t.matches(".seg button")) {
@@ -1174,7 +1229,7 @@ document.addEventListener("input", e => {
   const pos = inp.selectionStart, side = inp.dataset.side, part = inp.dataset.part;
   for (const card of document.querySelectorAll(`.mc[data-id="${m.id}"]`)) {
     const wasThis = card.contains(inp);
-    card.outerHTML = matchCard(m);
+    card.outerHTML = matchCard(m, card.classList.contains("fold"));
     if (wasThis) {
       const n = [...document.querySelectorAll(`.mc[data-id="${m.id}"] input[data-side="${side}"]${part ? `[data-part="${part}"]` : ""}`)].find(x => x.closest(".sheet") === inp.closest(".sheet") || !inp.closest(".sheet"));
       if (n) { RESTORING = true; n.focus(); RESTORING = false; try { n.setSelectionRange(pos, pos); } catch (err) {} }
@@ -1191,7 +1246,7 @@ document.addEventListener("focusin", e => {
 function refreshCards() {
   for (const card of document.querySelectorAll(".mc[data-id]")) {
     const m = WC.matches.find(x => x.id === card.dataset.id);
-    if (m) card.outerHTML = matchCard(m);
+    if (m) card.outerHTML = matchCard(m, card.classList.contains("fold"));
   }
 }
 
