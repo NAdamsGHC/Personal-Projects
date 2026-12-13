@@ -580,7 +580,8 @@ function computeState() {
       o.pa = matchWin(p, rd.bestOf, "sets");
       if (m.status === "done" && m.score) {
         const [sa, sb] = m.score, n = sa + sb;
-        const step = P.k * Math.sqrt(n) * (sa / n - setWin(legProb(ra, rb, P.scale)));  // as elo.py update()
+        let step = P.k * Math.sqrt(n) * (sa / n - setWin(legProb(ra, rb, P.scale)));  // as elo.py update()
+        if ((sa > n - sa && step < 0) || (sa < n - sa && step > 0)) step = 0;   // the winner never loses points
         const ka = norm(m.a.name), kb = norm(m.b.name);
         const boost = k => 1 + P.newBoost * Math.max(0, 10 - N[k]) / 10;
         RAW[ka] += step * boost(ka); RAW[kb] -= step * boost(kb);

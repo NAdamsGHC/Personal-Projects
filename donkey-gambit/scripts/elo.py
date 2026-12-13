@@ -151,6 +151,12 @@ class Ratings:
         exp = share_expected(p, bo, unit)
         obs = sa / n
         step = P["k"] * math.sqrt(n) * (obs - exp)
+        # The winner never loses points (13 Dec 2026). Scored on set/leg share
+        # alone, a favourite who only just wins (Nijman 3-2) dropped while the
+        # loser rose, which reads as back to front. A narrow win now counts as
+        # no change; a heavy loss for a winner can't happen.
+        if (sa > sb and step < 0) or (sb > sa and step > 0):
+            step = 0.0
         boost = lambda k: 1 + P["newBoost"] * max(0, 10 - self.n[k]) / 10  # noqa: E731
         self.r[a] = ra + step * boost(a)
         self.r[b] = rb - step * boost(b)
