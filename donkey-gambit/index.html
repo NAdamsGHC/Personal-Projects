@@ -122,6 +122,12 @@
   .pname:hover .nm { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
   .pl.lost .pname { color: var(--muted); font-weight: 600; }
   .pmeta { font-size: 11px; color: var(--muted); }
+  .thin { display: inline-grid; place-items: center; flex: 0 0 auto; width: 15px; height: 15px; border-radius: 50%;
+    background: #ffb020; color: #3a2a00; font-size: 10px; font-weight: 800; line-height: 1; margin-left: 3px; cursor: help; }
+  .thinkey { font-size: 11.5px; color: var(--muted); padding: 8px 16px; display: flex; align-items: center; gap: 6px; }
+  .thinkey .thin { margin-left: 0; }
+  .verdict.thinwarn { margin-top: 6px; background: #fff4dc; color: #5a4300; display: flex; gap: 8px; align-items: flex-start; }
+  .verdict.thinwarn .thin { margin: 2px 0 0; }
   .seed { font-size: 10px; font-weight: 700; color: #fff; background: var(--deep); border-radius: 5px; padding: 1px 5px; flex: 0 0 auto; }
   .seed.q { background: #6b7c73; }
   .donk { width: 26px; height: 26px; flex: 0 0 auto; }
@@ -694,7 +700,19 @@ function analyse(m) {
 
 /* ---------------------------------------------------------------- render helpers */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const seedChip = p => !p || !p.seed ? "" : `<span class="seed ${p.seed === "Q" ? "q" : ""}" title="${p.seed === "Q" ? "International qualifier" : "Seed " + esc(p.seed)}">${esc(p.seed)}</span>`;
+/* Low data: under 10 matches in our 2023-26 history, so the rating is mostly
+   its starting value (or set by hand). Marked with an amber "?". */
+const THIN_N = 10;
+function thinInfo(p) {
+  if (!p || !RAT) return null;
+  const rp = RAT.players[norm(p.name)], n = rp ? rp.n : 0;
+  if (n >= THIN_N) return null;
+  return { n, manual: rp && rp.manual,
+    text: (n ? `Only ${n} match${n === 1 ? "" : "es"} in our data` : "No matches in our data") + (rp && rp.manual ? `; rating set by hand (${rp.manual})` : "; rating is mostly a starting guess") };
+}
+const thinChip = p => { const t = thinInfo(p); return t ? `<span class="thin" title="${esc(t.text)}">?</span>` : ""; };
+const THIN_KEY = `<div class="thinkey"><span class="thin">?</span> Little data: under ${THIN_N} matches in our history, so treat their % (and any golden donkey or goat on them) with caution.</div>`;
+const seedChip = p => (!p || !p.seed ? "" : `<span class="seed ${p.seed === "Q" ? "q" : ""}" title="${p.seed === "Q" ? "International qualifier" : "Seed " + esc(p.seed)}">${esc(p.seed)}</span>`) + thinChip(p);
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function fmtDate(iso, long) {
   const d = new Date(iso + "T12:00:00Z");
@@ -714,7 +732,7 @@ function foldSummary(m, a) {
     const icon = a && a.donkey === s && m.status !== "done" ? donkeySVG(a.golden ? "gold" : "plain")
       : a && a.goat && a.fav === s && m.status !== "done" ? goatSVG() : "";
     const pr = a ? pct(s === "a" ? a.o.pa : 1 - a.o.pa) : "";
-    return `<span class="fn"><span class="nm">${esc(p.name)}</span>${icon}<small>${pr}</small></span>`;
+    return `<span class="fn"><span class="nm">${esc(p.name)}</span>${thinChip(p)}${icon}<small>${pr}</small></span>`;
   };
   let tag;
   if (!a) tag = `<span class="ft">–</span>`;
@@ -791,6 +809,12 @@ function matchCard(m, fold) {
   } else {
     v = `<div class="verdict meh">${donkeySVG("plain")}<span>${esc(dn)} is the donkey at ${pct(D.prob)}. Type the price you see: golden at <b>${showLine(D.line)}</b>.</span></div>`;
   }
+  if (a.any && m.status !== "done") {
+    const who = a.golden ? a.donkey : a.fav, opp = who === "a" ? "b" : "a";
+    const tw = thinInfo(m[who]), to = thinInfo(m[opp]);
+    const bits = [tw && `${esc(m[who].name)} (${tw.n ? tw.n + " match" + (tw.n === 1 ? "" : "es") : "no matches"})`, to && `${esc(m[opp].name)} (${to.n ? to.n + " match" + (to.n === 1 ? "" : "es") : "no matches"})`].filter(Boolean);
+    if (bits.length) v += `<div class="verdict thinwarn"><span class="thin">?</span><span><b>Little data</b> on ${bits.join(" and ")}. The value here may be the model not knowing ${tw ? "them" : "the opponent"}, not a bad price. Consider a smaller stake.</span></div>`;
+  }
   if (a.marketDonkey && a.marketDonkey !== a.modelDonkey && m.status !== "done") {
     v += `<div class="verdict" style="margin-top:6px"><span>The bookie has <b>${esc(m[a.marketDonkey].name)}</b> as the underdog, but Donkey Elo makes them the favourite. That's the gap the gambit lives on.</span></div>`;
   }
@@ -848,7 +872,7 @@ function viewToday() {
   let h = `<section class="card" id="today"><div class="mwbar">
       <button class="mwbtn" data-day="${days[i - 1] || ""}" ${i <= 0 ? "disabled" : ""}>‹</button>
       <div class="mwsel">${fmtDate(DAY, true)}${DAY === today ? " · today" : ""}<small>${ms.length + tbd.length} matches${golden ? ` · ${golden} golden donkey${golden > 1 ? "s" : ""}` : ""}${goats ? ` · ${goats} goat${goats > 1 ? "s" : ""}` : ""}</small></div>
-      <button class="mwbtn" data-day="${days[i + 1] || ""}" ${i >= days.length - 1 ? "disabled" : ""}>›</button></div>`;
+      <button class="mwbtn" data-day="${days[i + 1] || ""}" ${i >= days.length - 1 ? "disabled" : ""}>›</button></div>${THIN_KEY}`;
   for (const t of sessions) {
     const sm = ms.filter(m => m.time === t).sort((x, y) => x.no - y.no);
     const st = tbd.filter(x => x.time === t);
@@ -920,7 +944,7 @@ function viewMatches() {
   const byTime = (x, y) => (x.time || "").localeCompare(y.time || "") || (x.no || 0) - (y.no || 0);
   const list = day ? dated.filter(m => m.date === day).sort(byTime) : [];
   const title = !day ? "Tournament complete" : day === today ? "Today · " + fmtDate(day, true) : "Next up · " + fmtDate(day, true);
-  let h = tallyCard() + `<section class="card"><h2>${title}</h2><div class="cardbody">` +
+  let h = tallyCard() + `<section class="card"><h2>${title}</h2><div class="cardbody">${THIN_KEY}` +
     (list.length ? list.map(fixRow).join("") : `<div class="empty">No more matches.</div>`) + `</div></section>`;
 
   // The most recent match day before today, in full.
@@ -1087,7 +1111,7 @@ function viewRankings() {
       <td>${rp ? rp.n : 0}</td>
       <td class="l">${status}</td></tr>`;
   }).join("");
-  return `<section class="card"><h2>Donkey Elo rankings</h2><div class="cardbody tscroll">
+  return `<section class="card"><h2>Donkey Elo rankings</h2>${THIN_KEY}<div class="cardbody tscroll">
     <table class="t"><thead><tr><th>#</th><th class="l">Player</th><th>Elo</th><th>±WC</th><th>Avg</th><th class="l">Form</th><th>Played</th><th class="l">Now</th></tr></thead>
     <tbody>${rows}</tbody></table></div></section>`;
 }
@@ -1121,6 +1145,7 @@ function openPlayer(name) {
       <div class="stat"><div class="n">${rp && rp.avg ? rp.avg.toFixed(1) : "–"}</div><div class="l">RECENT AVG</div></div>
       <div class="stat"><div class="n">${donkGames ? donkWins + "/" + donkGames : "–"}</div><div class="l">WINS AS DONKEY</div></div>
     </div>
+    ${!(rp && rp.manual) && thinInfo(al) ? `<div class="empty" style="margin-bottom:8px"><span class="thin">?</span> Little data: ${esc(thinInfo(al).text)}.</div>` : ""}
     ${rp && rp.manual ? `<div class="empty" style="margin-bottom:8px">Rating set by hand: ${esc(rp.manual)}. Our data has too few of her matches to rate her fairly.</div>` : ""}
     ${rp && rp.trend && rp.trend.length > 1 ? `<div class="spark">${spark(rp.trend.concat(Math.abs(STATE.R[k] - STATE.START[k]) > .5 ? [Math.round(STATE.R[k])] : []))}</div>` : ""}
     ${rows || `<div class="empty">No results on record for this player in the 2023–26 history. The model starts them at ${Math.round(rp ? (rp.raw != null ? rp.raw : rp.r) : baseRating(al))}.</div>`}`;
