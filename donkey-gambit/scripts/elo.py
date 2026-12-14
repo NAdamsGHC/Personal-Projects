@@ -47,7 +47,10 @@ PARAMS = {
     "mean": 1300.0,     # idle ratings drift toward this (tuned; was wrongly 1500,
                         # which handed points to players who hadn't played)
     "decay": 0.85,      # share of distance from the mean kept per idle year
-    "n0": 0.0,          # shrink: rating used = base + (r - base) * n / (n + n0)
+    "n0": 4.0,          # shrink: rating used = prior + (r - prior) * n / (n + n0)
+    "prior": 1200.0,    # ... toward this. Fitted on the 2024-25 Worlds (14 Dec 2026):
+                        # stops a qualifier with two lucky wins being a favourite
+                        # over an established pro. Hand-set ratings are exempt.
     "cal": 1.0,         # sets-format calibration: rating gap multiplier when predicting
     "gamma": 0.0,       # rating points per point of three-dart average gap (off)
     "alpha": 0.2,       # weight of the newest match in the running average
@@ -113,9 +116,11 @@ class Ratings:
         r = self.r[k]
         n0 = P.get("n0", 0)
         if n0 and shrink:
-            # Thin evidence: our data over-samples lesser players losing at
-            # majors, so pull them back toward the starting rating.
-            b0 = P["baseQ"] if qualifier else P["base"]
+            # Thin evidence: until a player has a run of matches, pull the
+            # rating used to predict toward a cautious prior (below the start),
+            # so two lucky wins don't make a qualifier a favourite over an
+            # established pro. Results still move the stored rating in full.
+            b0 = P.get("prior", P["base"])
             r = b0 + (r - b0) * self.n[k] / (self.n[k] + n0)
         if when and k in self.last:
             yrs = max(0.0, (when - self.last[k]).days / 365.25)

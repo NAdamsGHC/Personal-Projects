@@ -63,9 +63,9 @@ History: 5,207 PDC knockout matches from 101 events, 2023–26 (majors, Premier 
 
 | | Log-loss | Brier | Winner picked |
 |---|---|---|---|
-| **2026 Worlds (test)**, Donkey Elo | 0.547 | 0.190 | 70% |
+| **2026 Worlds (test)**, Donkey Elo | 0.565 | 0.197 | 69% |
 | 2026 Worlds, "more experienced player wins 65%" | 0.622 | 0.215 | – |
-| 2025 Worlds (in-sample), Donkey Elo | 0.659 | 0.237 | 59% |
+| 2025 Worlds (in-sample), Donkey Elo | 0.641 | – | – |
 | 2025 Worlds, experience rule | 0.664 | 0.236 | – |
 | Coin flip | 0.693 | 0.250 | 50% |
 
@@ -82,6 +82,8 @@ Change on 13 December 2026 (the women were over-rated):
 - The 2027 women are set by hand (Nathaniel's call): Greaves, Sherrock, Hayter and Ashton take their DartsRec Elo converted to our scale (`ours = 797.1 + 0.278 × DartsRec`, matching the two scales over the 64 players with 30+ matches in both). Pruim isn't on DartsRec, so she's level with the bottom of the field. See `MANUAL` in `scripts/elo.py`; player cards say when a rating was set by hand.
 
 Change on 13 December 2026 (evening): the winner never loses points. Ratings move on set or leg share, so a favourite who only just won (Nijman 3–2 v van den Herik) used to drop while the loser rose. A narrow win now means no change. 2026 test log-loss 0.547 (was 0.549).
+
+Change on 14 December 2026: thin ratings lean toward a cautious prior. With qualifiers starting at 1250, a qualifier with no data (Arihara) or a couple of wins (Muramatsu, Drayton) came out favourite over established pros. The rating used to predict is now `1200 + (r − 1200) × n / (n + 4)`, so it takes a run of matches to earn a high rating; results still move the stored rating in full. Fitted on the 2024–25 Worlds (log-loss 0.644 → 0.625). It costs a little on the 2026 test (0.547 → 0.565, still well ahead of the experience rule's 0.622). The hand-set women are exempt.
 
 Tried and dropped: a running three-dart-average term. It helped on legs-format matches but made both Worlds worse.
 

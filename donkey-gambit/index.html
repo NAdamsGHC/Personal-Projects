@@ -552,13 +552,21 @@ function computeState() {
   // show, pulled toward the start value while a player has few matches.
   const RAW = {}, N = {}, B0 = {}, R = {}, START = {}, AV = {}, AV0 = {};
   const players = RAT ? RAT.players : {};
-  const eff = k => P.n0 ? B0[k] + (RAW[k] - B0[k]) * N[k] / (N[k] + P.n0) : RAW[k];
+  // As elo.py get(): thin ratings lean toward a cautious prior until a player
+  // has a run of matches. Hand-set ratings (the women) are used as set.
+  const FIXED = {};
+  const eff = k => {
+    if (!P.n0 || FIXED[k]) return RAW[k];
+    const pr = P.prior != null ? P.prior : B0[k];
+    return pr + (RAW[k] - pr) * N[k] / (N[k] + P.n0);
+  };
   const rating = p => {
     const k = norm(p.name);
     if (!(k in RAW)) {
       const pl = players[k];
       B0[k] = baseRating(p);
       RAW[k] = pl ? (pl.raw != null ? pl.raw : pl.r) : B0[k];
+      FIXED[k] = !!(pl && pl.manual);
       N[k] = pl ? pl.n : 0;
       AV[k] = AV0[k] = pl && pl.avgEw != null ? pl.avgEw : P.avgPrior;
       R[k] = START[k] = eff(k);
