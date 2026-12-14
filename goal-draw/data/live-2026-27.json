@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-13T20:39:46Z",
+ "fetched": "2026-12-14T02:34:16Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -1933,10 +1933,12 @@
    "time": "19:00",
    "team1": "Crystal Palace",
    "team2": "Manchester United",
-   "live": [
-    2,
-    0
-   ]
+   "score": {
+    "ft": [
+     2,
+     1
+    ]
+   }
   },
   {
    "round": "Matchday 15",
