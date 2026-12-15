@@ -1224,11 +1224,19 @@
    "b": {
     "name": "Alexander Merkx"
    },
+   "score": [
+    3,
+    0
+   ],
+   "avg": [
+    96.69,
+    89.03
+   ],
    "date": "2026-12-15",
    "time": "12:30",
    "session": "Afternoon",
    "no": 27,
-   "status": "upcoming",
+   "status": "done",
    "id": "R1-50"
   },
   {
@@ -1739,6 +1747,9 @@
   {
    "round": 2,
    "slot": 25,
+   "b": {
+    "name": "Alan Soutar"
+   },
    "status": "upcoming",
    "id": "R2-25"
   },
