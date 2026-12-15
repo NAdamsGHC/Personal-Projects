@@ -463,11 +463,24 @@
     "name": "Derek Coulson",
     "seed": "Q"
    },
+   "score": [
+    3,
+    0
+   ],
+   "avg": [
+    97.11,
+    89.81
+   ],
    "date": "2026-12-14",
    "time": "19:00",
    "session": "Evening",
    "no": 22,
-   "status": "upcoming",
+   "sets": [
+    "3-2",
+    "3-2",
+    "3-1"
+   ],
+   "status": "done",
    "id": "R1-15"
   },
   {
@@ -698,11 +711,24 @@
     "name": "Haruki Muramatsu",
     "seed": "Q"
    },
+   "score": [
+    0,
+    3
+   ],
+   "avg": [
+    86.93,
+    92.46
+   ],
    "date": "2026-12-14",
    "time": "19:00",
    "session": "Evening",
    "no": 21,
-   "status": "upcoming",
+   "sets": [
+    "2-3",
+    "0-3",
+    "1-3"
+   ],
+   "status": "done",
    "id": "R1-28"
   },
   {
@@ -930,11 +956,24 @@
     "name": "Brody Klinge",
     "seed": "Q"
    },
+   "score": [
+    3,
+    0
+   ],
+   "avg": [
+    105.98,
+    89.3
+   ],
    "date": "2026-12-14",
    "time": "19:00",
    "session": "Evening",
    "no": 24,
-   "status": "upcoming",
+   "sets": [
+    "3-1",
+    "3-0",
+    "3-0"
+   ],
+   "status": "done",
    "id": "R1-40"
   },
   {
@@ -948,11 +987,25 @@
     "name": "Rusty-Jake Rodriguez",
     "seed": "Q"
    },
+   "score": [
+    3,
+    1
+   ],
+   "avg": [
+    99.47,
+    90.57
+   ],
    "date": "2026-12-14",
    "time": "19:00",
    "session": "Evening",
    "no": 23,
-   "status": "upcoming",
+   "sets": [
+    "3-1",
+    "2-3",
+    "3-0",
+    "3-1"
+   ],
+   "status": "done",
    "id": "R1-41"
   },
   {
@@ -1512,6 +1565,10 @@
   {
    "round": 2,
    "slot": 8,
+   "a": {
+    "name": "Rob Cross",
+    "seed": "24"
+   },
    "status": "upcoming",
    "id": "R2-8"
   },
@@ -1551,6 +1608,10 @@
    "a": {
     "name": "Andrew Gilding",
     "seed": "28"
+   },
+   "b": {
+    "name": "Haruki Muramatsu",
+    "seed": "Q"
    },
    "status": "upcoming",
    "id": "R2-14"
@@ -1596,12 +1657,19 @@
     "name": "Gary Anderson",
     "seed": "18"
    },
+   "b": {
+    "name": "Michael Smith"
+   },
    "status": "upcoming",
    "id": "R2-20"
   },
   {
    "round": 2,
    "slot": 21,
+   "a": {
+    "name": "Ross Smith",
+    "seed": "7"
+   },
    "status": "upcoming",
    "id": "R2-21"
   },
