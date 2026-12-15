@@ -857,15 +857,20 @@
     "name": "Andras Borbely",
     "seed": "Q"
    },
+   "score": [
+    3,
+    0
+   ],
    "date": "2026-12-15",
    "time": "12:30",
    "session": "Afternoon",
    "no": 26,
    "sets": [
     "3-0",
-    "3-2"
+    "3-2",
+    "3-0"
    ],
-   "status": "upcoming",
+   "status": "done",
    "id": "R1-35"
   },
   {
