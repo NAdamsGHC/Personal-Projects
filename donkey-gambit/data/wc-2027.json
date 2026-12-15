@@ -1236,6 +1236,11 @@
    "time": "12:30",
    "session": "Afternoon",
    "no": 27,
+   "sets": [
+    "3-2",
+    "3-2",
+    "3-2"
+   ],
    "status": "done",
    "id": "R1-50"
   },
