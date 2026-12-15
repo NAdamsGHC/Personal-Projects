@@ -913,6 +913,9 @@
    "time": "12:30",
    "session": "Afternoon",
    "no": 25,
+   "sets": [
+    "3-1"
+   ],
    "status": "upcoming",
    "id": "R1-38"
   },
