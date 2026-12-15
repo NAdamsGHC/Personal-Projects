@@ -1289,11 +1289,19 @@
    "b": {
     "name": "Tom Sykes"
    },
+   "score": [
+    3,
+    2
+   ],
+   "avg": [
+    95.96,
+    100.3
+   ],
    "date": "2026-12-15",
    "time": "12:30",
    "session": "Afternoon",
    "no": 28,
-   "status": "upcoming",
+   "status": "done",
    "id": "R1-53"
   },
   {
@@ -1767,6 +1775,10 @@
   {
    "round": 2,
    "slot": 27,
+   "a": {
+    "name": "Ryan Searle",
+    "seed": "14"
+   },
    "status": "upcoming",
    "id": "R2-27"
   },
