@@ -523,15 +523,20 @@
    "b": {
     "name": "Owen Bates"
    },
+   "score": [
+    3,
+    0
+   ],
    "date": "2026-12-16",
    "time": "19:00",
    "session": "Evening",
    "no": 39,
    "sets": [
     "3-0",
-    "3-2"
+    "3-2",
+    "3-0"
    ],
-   "status": "upcoming",
+   "status": "done",
    "id": "R1-17"
   },
   {
