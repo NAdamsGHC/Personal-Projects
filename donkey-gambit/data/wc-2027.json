@@ -244,11 +244,24 @@
     "seed": "Q",
     "flag": "POL"
    },
+   "score": [
+    3,
+    0
+   ],
+   "avg": [
+    84.45,
+    74.1
+   ],
    "date": "2026-12-16",
    "time": "12:30",
    "session": "Afternoon",
    "no": 35,
-   "status": "upcoming",
+   "sets": [
+    "3-1",
+    "3-2",
+    "3-0"
+   ],
+   "status": "done",
    "id": "R1-7"
   },
   {
@@ -578,11 +591,25 @@
    "b": {
     "name": "Adam Gawlas"
    },
+   "score": [
+    1,
+    3
+   ],
+   "avg": [
+    86.97,
+    89.9
+   ],
    "date": "2026-12-16",
    "time": "12:30",
    "session": "Afternoon",
    "no": 36,
-   "status": "upcoming",
+   "sets": [
+    "2-3",
+    "0-3",
+    "3-0",
+    "1-3"
+   ],
+   "status": "done",
    "id": "R1-21"
   },
   {
@@ -1103,15 +1130,24 @@
     "name": "David Cameron",
     "seed": "Q"
    },
+   "score": [
+    3,
+    0
+   ],
+   "avg": [
+    104.01,
+    92.53
+   ],
    "date": "2026-12-16",
    "time": "12:30",
    "session": "Afternoon",
    "no": 34,
    "sets": [
     "3-0",
+    "3-1",
     "3-1"
    ],
-   "status": "upcoming",
+   "status": "done",
    "id": "R1-42"
   },
   {
@@ -1654,6 +1690,10 @@
   {
    "round": 2,
    "slot": 4,
+   "a": {
+    "name": "Kevin Doets",
+    "seed": "17"
+   },
    "b": {
     "name": "Connor Scutt"
    },
@@ -1719,6 +1759,9 @@
   {
    "round": 2,
    "slot": 11,
+   "a": {
+    "name": "Adam Gawlas"
+   },
    "b": {
     "name": "Charlie Manby"
    },
@@ -1822,6 +1865,9 @@
    "a": {
     "name": "Ross Smith",
     "seed": "7"
+   },
+   "b": {
+    "name": "Robert Owen"
    },
    "status": "upcoming",
    "id": "R2-21"
