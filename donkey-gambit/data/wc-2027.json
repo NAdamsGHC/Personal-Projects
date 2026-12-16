@@ -840,6 +840,9 @@
    "time": "12:30",
    "session": "Afternoon",
    "no": 33,
+   "sets": [
+    "2-3"
+   ],
    "status": "upcoming",
    "id": "R1-32"
   },
