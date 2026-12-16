@@ -1396,6 +1396,10 @@
     3,
     2
    ],
+   "avg": [
+    91.25,
+    84.55
+   ],
    "date": "2026-12-16",
    "time": "19:00",
    "session": "Evening",
@@ -1974,6 +1978,10 @@
   {
    "round": 2,
    "slot": 26,
+   "a": {
+    "name": "Niko Springer",
+    "seed": "30"
+   },
    "status": "upcoming",
    "id": "R2-26"
   },
