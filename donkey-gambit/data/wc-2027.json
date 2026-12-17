@@ -1428,11 +1428,19 @@
     "name": "Raymond Smith",
     "seed": "Q"
    },
+   "score": [
+    2,
+    3
+   ],
+   "avg": [
+    90.11,
+    92.52
+   ],
    "date": "2026-12-17",
    "time": "19:00",
    "session": "Evening",
    "no": 47,
-   "status": "upcoming",
+   "status": "done",
    "id": "R1-49"
   },
   {
@@ -2072,6 +2080,10 @@
   {
    "round": 2,
    "slot": 25,
+   "a": {
+    "name": "Raymond Smith",
+    "seed": "Q"
+   },
    "b": {
     "name": "Alan Soutar"
    },
