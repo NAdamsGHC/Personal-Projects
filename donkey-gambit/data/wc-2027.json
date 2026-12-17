@@ -730,6 +730,10 @@
     3,
     0
    ],
+   "avg": [
+    88.27,
+    86.1
+   ],
    "date": "2026-12-17",
    "time": "19:00",
    "session": "Evening",
@@ -1945,6 +1949,10 @@
    "a": {
     "name": "Jermaine Wattimena",
     "seed": "20"
+   },
+   "b": {
+    "name": "Ricky Evans",
+    "seed": "Q"
    },
    "status": "upcoming",
    "id": "R2-12"
