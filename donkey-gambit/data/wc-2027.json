@@ -696,11 +696,19 @@
     "name": "Jesús Sálate",
     "seed": "Q"
    },
+   "score": [
+    3,
+    0
+   ],
+   "avg": [
+    91.94,
+    88.25
+   ],
    "date": "2026-12-17",
    "time": "19:00",
    "session": "Evening",
    "no": 46,
-   "status": "upcoming",
+   "status": "done",
    "id": "R1-23"
   },
   {
@@ -1905,6 +1913,10 @@
   {
    "round": 2,
    "slot": 12,
+   "a": {
+    "name": "Jermaine Wattimena",
+    "seed": "20"
+   },
    "status": "upcoming",
    "id": "R2-12"
   },
