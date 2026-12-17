@@ -591,6 +591,9 @@
    "time": "12:30",
    "session": "Afternoon",
    "no": 42,
+   "sets": [
+    "2-3"
+   ],
    "status": "upcoming",
    "id": "R1-20"
   },
@@ -992,17 +995,30 @@
    "round": 1,
    "slot": 36,
    "a": {
-    "name": "Mensur Suljovic"
+    "name": "Mensur Suljović"
    },
    "b": {
     "name": "Stef Kosters",
     "seed": "Q"
    },
+   "score": [
+    3,
+    0
+   ],
+   "avg": [
+    88.2,
+    81.74
+   ],
    "date": "2026-12-17",
    "time": "12:30",
    "session": "Afternoon",
    "no": 41,
-   "status": "upcoming",
+   "sets": [
+    "3-1",
+    "3-0",
+    "3-0"
+   ],
+   "status": "done",
    "id": "R1-36"
   },
   {
@@ -1895,6 +1911,9 @@
    "a": {
     "name": "Daryl Gurney",
     "seed": "31"
+   },
+   "b": {
+    "name": "Mensur Suljović"
    },
    "status": "upcoming",
    "id": "R2-18"
