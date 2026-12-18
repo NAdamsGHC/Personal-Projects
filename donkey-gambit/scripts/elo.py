@@ -97,6 +97,11 @@ DARTSREC_SCALE = (797.1, 0.2780)
 # Only used in build(), never in back-tests (it would leak).
 FDI_SCALE = (473.2, 0.4574)
 FDI_SEED_MAX_N = 10
+# FDI's published list stops at its top 1000 (lowest 1506 on 18 Dec 2026). A
+# little-data player who isn't on it is below that, so they start no higher
+# than 1506 on our scale (1162), not the general 1200. Otherwise Lihao Wen
+# came out a +70% golden donkey at 8/1 against O'Connor.
+FDI_FLOOR = 1506
 FDI_SEED = {
     "Anton Ostlund": 1643, "Lok Yin Lee": 1578, "Rudie van Staden": 1550, "Christian Perez": 1630,
     "Daniel Larsson": 1682, "Andras Borbely": 1557, "Brody Klinge": 1724, "Rusty-Jake Rodriguez": 1526,
@@ -397,6 +402,10 @@ def build(P, rows, wc_path, backtest=None):
         k = norm_name(nm)
         if k in wc_players and R.n.get(k, 0) < FDI_SEED_MAX_N:
             R.prior_k[k] = round(fa + fb * f, 1); fdi[k] = f
+    manual = {norm_name(n) for n in MANUAL}
+    for k in wc_players:
+        if k not in R.prior_k and k not in manual and R.n.get(k, 0) < FDI_SEED_MAX_N:
+            R.prior_k[k] = round(fa + fb * FDI_FLOOR, 1); fdi[k] = f"under {FDI_FLOOR}"
 
     form = defaultdict(list)
     trend = defaultdict(list)
