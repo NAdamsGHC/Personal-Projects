@@ -124,6 +124,19 @@
   .pmeta { font-size: 11px; color: var(--muted); }
   .thin { display: inline-grid; place-items: center; flex: 0 0 auto; width: 15px; height: 15px; border-radius: 50%;
     background: #ffb020; color: #3a2a00; font-size: 10px; font-weight: 800; line-height: 1; margin-left: 3px; cursor: help; }
+  .pastebar { display: flex; align-items: center; gap: 10px; padding: 8px 16px 4px; flex-wrap: wrap; }
+  .pastebtn { border: 0; background: var(--gold); color: #3a2a00; font: inherit; font-weight: 700; font-size: 13px;
+    padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+  .pastebar small { font-size: 11.5px; color: var(--muted); }
+  .pastebox { padding: 16px 18px; }
+  .pastebox p { margin: 0 0 10px; font-size: 13.5px; }
+  .pastebox ol { margin: 0 0 12px; padding-left: 20px; font-size: 13px; color: var(--muted); }
+  .pastebox textarea { width: 100%; min-height: 170px; font: inherit; font-size: 12.5px; padding: 10px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  .pastebox .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .pastebox .res { font-size: 13px; }
+  .pastebox .res b { color: var(--emerald); }
+  .pastebox .res ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; max-height: 180px; overflow: auto; }
   .thinkey { font-size: 11.5px; color: var(--muted); padding: 8px 16px; display: flex; align-items: center; gap: 6px; }
   .thinkey .thin { margin-left: 0; }
   .verdict.thinwarn { margin-top: 6px; background: #fff4dc; color: #5a4300; display: flex; gap: 8px; align-items: flex-start; }
@@ -993,7 +1006,7 @@ function viewToday() {
   let h = `<section class="card" id="today"><div class="mwbar">
       <button class="mwbtn" data-day="${days[i - 1] || ""}" ${i <= 0 ? "disabled" : ""}>‹</button>
       <div class="mwsel">${fmtDate(DAY, true)}${DAY === today ? " · today" : ""}<small>${ms.length + tbd.length} matches${golden ? ` · ${golden} golden donkey${golden > 1 ? "s" : ""}` : ""}${goats ? ` · ${goats} goat${goats > 1 ? "s" : ""}` : ""}</small></div>
-      <button class="mwbtn" data-day="${days[i + 1] || ""}" ${i >= days.length - 1 ? "disabled" : ""}>›</button></div>${THIN_KEY}`;
+      <button class="mwbtn" data-day="${days[i + 1] || ""}" ${i >= days.length - 1 ? "disabled" : ""}>›</button></div>${PASTE_BAR()}${THIN_KEY}`;
   for (const t of sessions) {
     const sm = ms.filter(m => m.time === t).sort((x, y) => x.no - y.no);
     const st = tbd.filter(x => x.time === t);
@@ -1004,6 +1017,89 @@ function viewToday() {
   }
   return h + `</section>`;
 }
+
+/* ---------------------------------------------------------------- paste prices
+   No odds API: copy a whole page of prices (DartsOrakel's Beat the Odds, or
+   any bookie's darts page), paste it in, and we read a price next to each
+   name we know. On a line with several prices we take the last one (on
+   DartsOrakel that's the bookmaker column, not their model's). If a name's
+   line has no price, the first price on the next couple of lines. Both names
+   of a match must sit within a few lines of each other, so tournament-winner
+   lists further down the page aren't mistaken for match prices. */
+const PRICE_RE = /(?:^|[\s(])(evs|evens|\d{1,3}\/\d{1,3}|\d{1,3}\.\d{1,2}|[+-]\d{3,4})(?=$|[\s)])/gi;
+function pricesOn(line) {
+  const out = []; let m; PRICE_RE.lastIndex = 0;
+  while ((m = PRICE_RE.exec(line))) {
+    const t = m[1].toLowerCase(), d = parsePrice(t);
+    if (d && d < 1001 && !(t.includes(".") && d > 200)) out.push(/^ev/.test(t) ? "1/1" : t);
+  }
+  return out;
+}
+function findName(lines, name, from = 0) {
+  const full = norm(name), parts = full.split(" "), sur = parts[parts.length - 1], ini = parts[0][0];
+  const hits = [];
+  lines.forEach((l, i) => { if (i >= from && (" " + norm(l) + " ").includes(" " + full + " ")) hits.push(i); });
+  if (hits.length) return hits;
+  // Fallback for "Cameron Crabtree" v our "Cam Crabtree": surname plus first initial.
+  lines.forEach((l, i) => {
+    if (i < from) return;
+    const w = norm(l).split(" "), j = w.indexOf(sur);
+    if (j > 0 && w[j - 1][0] === ini) hits.push(i);
+  });
+  return hits;
+}
+function priceAfter(lines, i, stop) {
+  const here = pricesOn(lines[i]);
+  if (here.length) return here[here.length - 1];
+  for (let j = i + 1; j <= Math.min(i + 2, lines.length - 1); j++) {
+    if (j === stop) break;
+    const p = pricesOn(lines[j]); if (p.length) return p[0];
+  }
+  return null;
+}
+function fillFromPaste(text) {
+  const lines = String(text).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const done = [], missed = [];
+  for (const m of WC.matches) {
+    if (!m.a || !m.b || m.status === "done") continue;
+    const ha = findName(lines, m.a.name), hb = findName(lines, m.b.name);
+    let best = null;
+    for (const i of ha) for (const j of hb) if (Math.abs(i - j) <= 6 && (!best || Math.min(i, j) < Math.min(best[0], best[1]))) best = [i, j];
+    if (!best) continue;
+    let pa, pb;
+    if (best[0] === best[1]) {
+      // Both on one line ("Aspinall 1.17 van Schie 4.50"): split the line at the later name.
+      const l = lines[best[0]], low = l.toLowerCase();
+      const at = n => { const sur = n.split(" ").pop().toLowerCase(); return low.indexOf(sur); };
+      const ia = at(m.a.name), ib = at(m.b.name);
+      if (ia < 0 || ib < 0) continue;
+      const cut = Math.max(ia, ib), first = pricesOn(l.slice(0, cut)), second = pricesOn(l.slice(cut));
+      const p1 = first.length ? first[first.length - 1] : null, p2 = second.length ? second[second.length - 1] : null;
+      [pa, pb] = ia < ib ? [p1, p2] : [p2, p1];
+    } else {
+      pa = priceAfter(lines, best[0], best[1]); pb = priceAfter(lines, best[1], best[0]);
+    }
+    if (!pa && !pb) { missed.push(`${m.a.name} v ${m.b.name}`); continue; }
+    const o = oddsFor(m);
+    ODDS[m.id] = { key: o.key, a: pa || o.a || "", b: pb || o.b || "" };
+    done.push(`${m.a.name} ${pa || "–"} v ${m.b.name} ${pb || "–"}`);
+  }
+  saveOdds();
+  return { done, missed };
+}
+function openPaste() {
+  document.getElementById("sheetin").innerHTML = `<div class="shhead"><div><h3>Paste prices</h3><div class="sub">Fills the price boxes for every match it recognises</div></div><button class="shx" data-close aria-label="Close">×</button></div>
+    <div class="pastebox">
+      <ol><li>Open <a href="https://dartsorakel.com/beat-the-odds" target="_blank" rel="noopener">DartsOrakel's Beat the Odds</a> (best bookmaker price per player), or your bookie's darts page.</li>
+        <li>Select everything (Ctrl+A, or long-press and Select all on a phone) and copy.</li>
+        <li>Paste it below and press Fill prices.</li></ol>
+      <textarea id="pastetxt" placeholder="Paste the whole page here"></textarea>
+      <div class="row"><button class="pastebtn" data-dopaste>Fill prices</button><span class="res" id="pasteres">Prices you've typed are replaced for any match found in the paste.</span></div>
+    </div>`;
+  document.getElementById("sheet").classList.add("open");
+  setTimeout(() => document.getElementById("pastetxt").focus(), 50);
+}
+const PASTE_BAR = () => `<div class="pastebar"><button class="pastebtn" data-paste>Paste prices</button><small>Copy a page of odds from DartsOrakel or a bookie and the boxes fill themselves.</small></div>`;
 
 /* ---------------------------------------------------------------- banter */
 /* Donkey ranks, by the donkey's chance. */
@@ -1163,7 +1259,7 @@ function viewHalf() {
   const d = dayPick();
   if (!d) return `<section class="card"><div class="empty">No schedule yet.</div></section>`;
   const gold = d.ms.filter(m => { const a = analyse(m); return a && a.golden && m.status !== "done"; }).length;
-  let h = dotdCard(DAY) + `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches${gold ? ` · ${gold} golden donkey${gold > 1 ? "s" : ""}` : ""}`)}${THIN_KEY}`;
+  let h = dotdCard(DAY) + `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches${gold ? ` · ${gold} golden donkey${gold > 1 ? "s" : ""}` : ""}`)}${PASTE_BAR()}${THIN_KEY}`;
   for (const t of d.sessions) {
     const sm = d.ms.filter(m => m.time === t), st = d.tbd.filter(x => x.time === t);
     h += `<div class="sesshead">${esc((sm[0] || st[0]).session || "")} session · ${t}</div>` + sm.map(halfRow).join("") + st.map(tbdRow).join("");
@@ -1512,11 +1608,19 @@ document.addEventListener("click", e => {
     card.classList.toggle("open", OPEN.has(id)); f.setAttribute("aria-expanded", OPEN.has(id));
     return;
   }
-  const t = e.target.closest("[data-mode],[data-tab],[data-day],[data-sec],[data-predall],[data-csec],[data-player],[data-match],[data-close],[data-toggle],.seg button,#sheet");
+  const t = e.target.closest("[data-paste],[data-dopaste],[data-mode],[data-tab],[data-day],[data-sec],[data-predall],[data-csec],[data-player],[data-match],[data-close],[data-toggle],.seg button,#sheet");
   if (!t) return;
   if (t.matches(".seg button")) {
     const id = t.parentElement.id, v = t.dataset.v;
     SET[id] = id === "fmt" ? v : +v; saveSet(); paint(); return;
+  }
+  if (t.hasAttribute("data-paste")) { openPaste(); return; }
+  if (t.hasAttribute("data-dopaste")) {
+    const r = fillFromPaste(document.getElementById("pastetxt").value);
+    document.getElementById("pasteres").innerHTML = r.done.length
+      ? `<b>Filled ${r.done.length} match${r.done.length > 1 ? "es" : ""}.</b> Close this to see them.<ul>${r.done.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`
+      : `Couldn't find any of the upcoming matches in that text. Did the whole page copy?`;
+    return;
   }
   if (t.dataset.mode) { SET.mode = t.dataset.mode; saveSet(); paint(); return; }
   if (t.dataset.tab) { SET.tab = t.dataset.tab; saveSet(); paint(); window.scrollTo({ top: document.getElementById("tabs").offsetTop - 4, behavior: "smooth" }); return; }
