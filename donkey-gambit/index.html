@@ -45,7 +45,7 @@
   .hero .txt { position: relative; z-index: 1; max-width: 70%; }
   .hero .comp { font-size: 12px; font-weight: 600; letter-spacing: .8px; color: var(--green); text-transform: uppercase; }
   .hero h1 { margin: 6px 0 4px; font-weight: 800; font-size: 33px; line-height: 1.05; letter-spacing: -.3px; }
-  .hero h1 .thin { color: var(--gold); }
+  .hero h1 .ana { color: var(--gold); }
   .hero .sub { color: #cfe9dc; font-size: 13.5px; }
   .pillrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; position: relative; z-index: 1; }
   .pill { font-size: 11.5px; font-weight: 600; letter-spacing: .2px;
@@ -62,7 +62,7 @@
   .h2chev { margin-left: auto; font-size: 12px; color: var(--muted); transition: transform .18s; }
   .collapsed .h2chev { transform: rotate(-90deg); }
   .collapsed .bbody, .collapsed .cardbody { display: none; }
-  .bbody { padding: 2px 16px 14px; display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 12px; }
+  .bbody { padding: 2px 16px 14px; display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr 1fr; gap: 12px; }
   .fld label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .3px; color: var(--muted); margin-bottom: 5px; }
   .fld input[type=number], .fld input[type=text] { width: 100%; font: inherit; font-size: 15px; font-weight: 600;
     padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); }
@@ -330,7 +330,59 @@
   footer a:hover { text-decoration: underline; }
   footer .small { font-size: 11px; color: rgba(255,255,255,.62); max-width: 640px; margin: 8px auto 0; }
 
+  /* detail toggle */
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; padding: 5px;
+    background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; }
+  .modes button { border: 0; border-radius: 12px; background: transparent; color: #e8f6ee; font: inherit; cursor: pointer;
+    padding: 9px 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.2; }
+  .modes button b { font-size: 14px; font-weight: 700; }
+  .modes button small { font-size: 10.5px; color: #a9cdbb; font-weight: 500; text-align: center; }
+  .modes button.on { background: var(--gold); color: #3a2a00; }
+  .modes button.on small { color: #6b5200; }
+  .modes button:not(.on):hover { background: rgba(255,255,255,.08); }
+  .mode-bareback #settings, .mode-bareback #tabs, .mode-half #tabs { display: none; }
+  .mode-bareback #view, .mode-half #view { margin-top: 14px; }
+  /* Bareback rows */
+  .bb { display: grid; grid-template-columns: 44px 1fr auto 1fr 64px; gap: 8px; align-items: center;
+    padding: 10px 16px; border-top: 1px solid var(--line); font-size: 14px; }
+  .bb .t { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .bb .p { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 500; }
+  .bb .p.b { justify-content: flex-end; text-align: right; }
+  .bb .p .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bb .p.d .nm { font-weight: 700; color: var(--deep); }
+  .bb .p.l { opacity: .45; }
+  .bb .p.w .nm { font-weight: 700; }
+  .bb .v { color: var(--muted); font-size: 12px; text-align: center; min-width: 30px; }
+  .bb .v.sc { color: var(--ink); font-weight: 700; font-size: 14px; }
+  .bb .r { text-align: right; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .bb .r.dw { color: #8a6400; }
+  .bb.dwin { background: #fff8dc; }
+  .bb .donk { width: 22px; height: 22px; }
+  /* Half-donkey rows */
+  .hd { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center;
+    padding: 11px 16px; border-top: 1px solid var(--line); }
+  .hd.golden { background: #fff8dc; box-shadow: inset 4px 0 0 var(--gold); }
+  .hd .who { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .hd .who .donk { width: 30px; height: 30px; }
+  .hd .who .nm { font-weight: 700; font-size: 15px; color: var(--deep); }
+  .hd .who small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+  .hd .ch { text-align: right; font-size: 18px; font-weight: 800; color: var(--deep); line-height: 1.1; }
+  .hd .ch small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: .3px; }
+  .hd .pr { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 12.5px; }
+  .hd .pr .gl { color: var(--muted); }
+  .hd .pr .gl b { color: var(--ink); }
+  .hd .pr input { width: 64px; }
+  .hd .pr .frac input { width: 46px; }
+  .hd .bet { margin-left: auto; background: var(--gold); color: #3a2a00; font-weight: 800; border-radius: 10px; padding: 5px 10px; font-size: 13px; }
+  .hd .nob { margin-left: auto; color: var(--red); font-weight: 700; font-size: 12px; }
+  .hd .res { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); }
+  .hd .res b { color: var(--ink); }
+
   @media (max-width: 520px) {
+    .modes button small { display: none; }
+    .bb { grid-template-columns: 36px 1fr auto 1fr; padding: 10px 12px; font-size: 13px; }
+    .bb .r { grid-column: 1 / -1; text-align: center; margin-top: -4px; }
+    .bb .r:empty { display: none; }
     .hero h1 { font-size: 27px; }
     .hero .board { width: 170px; height: 170px; right: -50px; }
     .bbody { grid-template-columns: 1fr 1fr; }
@@ -348,11 +400,17 @@
     <svg class="board" id="board" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
     <div class="txt">
       <div class="comp">PDC World Darts Championship 2026/27</div>
-      <h1>Donkey Gambit <span class="thin">Analysis</span></h1>
+      <h1>Donkey Gambit <span class="ana">Analysis</span></h1>
       <div class="sub">Back the underdog. Go big when the donkey's golden.</div>
     </div>
     <div class="pillrow" id="pills"></div>
   </header>
+
+  <div class="modes" id="modes" role="tablist" aria-label="How much detail">
+    <button data-mode="bareback"><b>Bareback</b><small>Every match, who's the donkey</small></button>
+    <button data-mode="half"><b>Half-donkey</b><small>Just the donkeys, with value</small></button>
+    <button data-mode="stonks"><b>Stonks donkey</b><small>Full analysis</small></button>
+  </div>
 
   <div class="banner" id="settings">
     <div class="bhead" data-toggle="settings">
@@ -370,6 +428,9 @@
       <div class="fld"><label for="edge">Golden at edge of</label>
         <div class="seg" id="edge"><button data-v="0.03">3%</button><button data-v="0.05">5%</button><button data-v="0.1">10%</button></div>
         <div class="risk rev" id="edgerisk"><div class="bar"><i></i></div><div class="ends"><span class="r">Riskier</span><span class="s">Safer</span></div></div></div>
+      <div class="fld"><label>Trust the bookie</label>
+        <div class="seg" id="trust"><button data-v="0">Off</button><button data-v="0.33">⅓</button><button data-v="0.5">½</button></div>
+        <div class="risk rev" id="trustrisk"><div class="bar"><i></i></div><div class="ends"><span class="r">Riskier</span><span class="s">Safer</span></div></div></div>
       <div class="fld"><label>Show prices as</label>
         <div class="seg" id="fmt"><button data-v="frac">5/2</button><button data-v="dec">3.50</button></div></div>
     </div>
@@ -414,7 +475,7 @@ const LS = {
   get(k, d) { try { const v = localStorage.getItem("dg." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem("dg." + k, JSON.stringify(v)); } catch (e) {} },
 };
-const SET = Object.assign({ bank: 100, kelly: 0.25, edge: 0.05, fmt: "frac", tab: "matches", open: window.innerWidth > 560 }, LS.get("settings", {}));
+const SET = Object.assign({ bank: 100, kelly: 0.25, edge: 0.05, fmt: "frac", tab: "matches", open: window.innerWidth > 560, trust: 0.5, mode: "stonks" }, LS.get("settings", {}));
 const ODDS = LS.get("odds", {});
 const saveSet = () => LS.set("settings", SET);
 const saveOdds = () => LS.set("odds", ODDS);
@@ -670,21 +731,35 @@ function oddsFor(m) {
   return o;
 }
 
-/* The heart of it: model vs price for one match. */
+/* The heart of it: model vs price for one match.
+   Value is judged on a blend of our chance and the bookie's (18 Dec 2026):
+   the model alone ran too hot, e.g. +77% "edges" on players it barely knows.
+   Bookie's chance = both prices with the margin stripped out; with only one
+   price typed, that price less an assumed 5% margin. "Trust the bookie" sets
+   the bookie's share (default ½; Off = model only). */
+const MARGIN0 = 0.05;
 function analyse(m) {
   const o = STATE.info[m.id];
   if (!o || o.pa == null) return null;
   if (!RAT) return null;   // never price or stake off placeholder ratings
   const typed = oddsFor(m);
+  const decA = parsePrice(typed.a), decB = parsePrice(typed.b);
+  let book = null;
+  if (decA && decB) { const ia = 1 / decA, ib = 1 / decB, over = ia + ib; book = { ia, ib, over, margin: over - 1, nva: ia / over, nvb: ib / over }; }
+  const w = Math.min(Math.max(+SET.trust || 0, 0), 0.9), K = 1 + MARGIN0;
   const side = (s) => {
     const prob = s === "a" ? o.pa : 1 - o.pa;
-    const fair = 1 / prob;
-    const line = (1 + SET.edge) / prob;
-    const dec = parsePrice(typed[s]);
-    const r = { s, prob, fair, line, typed: typed[s], dec, bad: !!typed[s] && !dec };
+    // Price at which the blended chance gives zero edge / the golden edge
+    // (solves ((1-w)·prob + w/(K·d))·d = 1 + e for d).
+    const fair = (1 - w / K) / ((1 - w) * prob);
+    const line = (1 + SET.edge - w / K) / ((1 - w) * prob);
+    const dec = s === "a" ? decA : decB;
+    const r = { s, prob, fair, line, typed: typed[s], dec, bad: !!typed[s] && !dec, pv: prob };
     if (dec) {
-      r.edge = prob * dec - 1;
-      r.kelly = (prob * dec - 1) / (dec - 1);
+      r.pmkt = book ? (s === "a" ? book.nva : book.nvb) : 1 / (dec * K);
+      r.pv = (1 - w) * prob + w * r.pmkt;
+      r.edge = r.pv * dec - 1;
+      r.kelly = (r.pv * dec - 1) / (dec - 1);
       r.stake = r.kelly > 0 ? SET.bank * SET.kelly * r.kelly : 0;
       r.value = r.edge >= SET.edge - 1e-9;
     }
@@ -698,14 +773,11 @@ function analyse(m) {
   const F = donkey === "a" ? B : A;   // the favourite
   // Golden donkey: the underdog's price is value. Goat: the favourite's is.
   const out = { o, A, B, donkey, fav: donkey === "a" ? "b" : "a", modelDonkey, marketDonkey,
-    golden: !!(D.dec && D.value), goat: !!(F.dec && F.value) };
+    golden: !!(D.dec && D.value), goat: !!(F.dec && F.value), book };
   out.any = out.golden || out.goat;
-  if (A.dec && B.dec) {
-    const ia = 1 / A.dec, ib = 1 / B.dec, over = ia + ib;
-    out.book = { ia, ib, over, margin: over - 1, nva: ia / over, nvb: ib / over };
-  }
   return out;
 }
+const blendNote = S => S.dec && SET.trust ? ` Chance used ${pct(S.pv, 1)}: ours ${pct(S.prob)}, bookie ${pct(S.pmkt)}.` : "";
 
 /* ---------------------------------------------------------------- render helpers */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -807,11 +879,11 @@ function matchCard(m, fold) {
   } else if (a.goat && !a.golden) {
     const F = a.fav === "a" ? a.A : a.B, fn = m[a.fav].name;
     v = `<div class="verdict gold">${goatSVG()}<span><b>Back the goat.</b> ${esc(fn)} at ${showPrice(F.dec)}: ${pct(F.edge, 1)} over fair.
-      <small>The favourite is the value here, not the donkey. ${kellyName()} of the full Kelly ${pct(F.kelly, 1)}.</small></span>
+      <small>The favourite is the value here, not the donkey.${blendNote(F)} ${kellyName()} of the full Kelly ${pct(F.kelly, 1)}.</small></span>
       <span class="stakebox"><span class="bet">BET</span><span class="sp">${pct(SET.kelly * F.kelly, 1)}</span><span class="of">of bank</span>${SET.bank > 0 ? `<span class="gbp">${money(F.stake)}</span>` : ""}</span></div>`;
   } else if (a.golden) {
     v = `<div class="verdict gold">${donkeySVG("gold")}<span><b>Golden donkey.</b> Back ${esc(dn)} at ${showPrice(D.dec)}: ${pct(D.edge, 1)} over fair.
-      <small>${kellyName()} of the full Kelly ${pct(D.kelly, 1)}.</small></span>
+      <small>${blendNote(D)} ${kellyName()} of the full Kelly ${pct(D.kelly, 1)}.</small></span>
       <span class="stakebox"><span class="bet">BET</span><span class="sp">${pct(SET.kelly * D.kelly, 1)}</span><span class="of">of bank</span>${SET.bank > 0 ? `<span class="gbp">${money(D.stake)}</span>` : ""}</span></div>`;
   } else if (D.dec) {
     v = `<div class="verdict meh">${donkeySVG("plain")}<span>${esc(dn)} at ${showPrice(D.dec)} is ${D.edge >= 0 ? pct(D.edge, 1) + " over fair, under your " + pct(SET.edge) + " bar" : pct(-D.edge, 1) + " short of fair"}. Golden at ${showLine(D.line)}.${D.kelly > 0 ? ` If you went anyway, ${kellyName()} is ${pct(SET.kelly * D.kelly, 1)} of bank (${money(D.stake)}).` : " <b>No bet.</b>"}</span></div>`;
@@ -889,6 +961,77 @@ function viewToday() {
     h += `<div class="sesshead">${esc(label)} session · ${t}</div>`;
     h += sm.map(m => matchCard(m, true)).join("");
     h += st.map(x => `<div class="mc"><div class="mhead">Match ${String(x.no).padStart(2, "0")} · ${STATE.rounds[x.round] ? STATE.rounds[x.round].name : ""}</div><div class="mrow"><div class="pl a"><div class="pname" style="color:#9aa9a1;font-weight:500">Players to be decided</div></div></div></div>`).join("");
+  }
+  return h + `</section>`;
+}
+
+/* Shared day picker for the simpler views: same DAY as the value finder. */
+function dayPick() {
+  const dated = WC.matches.filter(m => m.date);
+  const days = [...new Set(dated.map(m => m.date).concat((WC.tbdSessions || []).map(t => t.date)))].sort();
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+  if (!days.length) return null;
+  if (!DAY || !days.includes(DAY)) DAY = days.find(d => d >= today) || days[days.length - 1];
+  const i = days.indexOf(DAY);
+  const ms = dated.filter(m => m.date === DAY).sort((x, y) => (x.time || "").localeCompare(y.time || "") || (x.no || 0) - (y.no || 0));
+  const tbd = (WC.tbdSessions || []).filter(t => t.date === DAY);
+  const sessions = [...new Set(ms.map(m => m.time).concat(tbd.map(t => t.time)))].sort();
+  const bar = sub => `<div class="mwbar">
+      <button class="mwbtn" data-day="${days[i - 1] || ""}" ${i <= 0 ? "disabled" : ""}>‹</button>
+      <div class="mwsel">${fmtDate(DAY, true)}${DAY === today ? " · today" : ""}<small>${sub}</small></div>
+      <button class="mwbtn" data-day="${days[i + 1] || ""}" ${i >= days.length - 1 ? "disabled" : ""}>›</button></div>`;
+  return { ms, tbd, sessions, bar };
+}
+const tbdRow = x => `<div class="bb"><span class="t">${String(x.no).padStart(2, "0")}</span><span class="p" style="grid-column:2/-1;color:#9aa9a1">${STATE.rounds[x.round] ? STATE.rounds[x.round].name : ""}: players to be decided</span></div>`;
+
+/* Bareback: every match of the day and who the donkey is. Nothing else. */
+function viewBareback() {
+  const d = dayPick();
+  if (!d) return `<section class="card"><div class="empty">No schedule yet.</div></section>`;
+  const row = m => {
+    const a = analyse(m), done = m.status === "done", live = m.status === "live";
+    const dk = a ? (done ? a.modelDonkey : a.donkey) : null, w = a && a.o.winner;
+    const side = s => `<span class="p ${s} ${dk === s ? "d" : ""} ${w ? (w === s ? "w" : "l") : ""}">${s === "b" && dk === s ? donkeySVG(w === s ? "gold" : "plain") : ""}<span class="nm">${esc(m[s].name)}</span>${s === "a" && dk === s ? donkeySVG(w === s ? "gold" : "plain") : ""}</span>`;
+    const mid = (done || live) && m.score ? `<span class="v sc">${m.score[0]}–${m.score[1]}</span>` : `<span class="v">v</span>`;
+    const r = done && w ? (w === dk ? `<span class="r dw">DONKEY WON</span>` : `<span class="r">fav won</span>`) : live ? `<span class="r"><span class="lvdot"></span> live</span>` : `<span class="r"></span>`;
+    return `<div class="bb ${done && w === dk ? "dwin" : ""}"><span class="t">${m.time || ""}</span>${side("a")}${mid}${side("b")}${r}</div>`;
+  };
+  let h = `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches`)}`;
+  for (const t of d.sessions) {
+    const sm = d.ms.filter(m => m.time === t), st = d.tbd.filter(x => x.time === t);
+    h += `<div class="sesshead">${esc((sm[0] || st[0]).session || "")} session · ${t}</div>` + sm.map(row).join("") + st.map(tbdRow).join("");
+  }
+  return h + `</section>`;
+}
+
+/* Half-donkey: one row per match, about the donkey only, with its value line,
+   a box for its price, and the stake when it's golden. */
+function halfRow(m) {
+  const a = analyse(m);
+  if (!a) return `<div class="hd" data-id="${m.id}"><div class="who"><span class="nm">${m.a ? esc(m.a.name) : "TBD"} v ${m.b ? esc(m.b.name) : "TBD"}</span></div></div>`;
+  const done = m.status === "done", live = m.status === "live";
+  const s = done ? a.modelDonkey : a.donkey, o = s === "a" ? "b" : "a", D = s === "a" ? a.A : a.B;
+  const gold = !done && a.golden;
+  const who = `<div class="who">${donkeySVG(gold || (done && a.o.winner === s) ? "gold" : "plain")}<div><span class="nm">${esc(m[s].name)}</span>${thinChip(m[s])}<small>v ${esc(m[o].name)}${m.time ? " · " + m.time : ""}</small></div></div>`;
+  const ch = `<div class="ch">${pct(D.prob)}<small>DONKEY CHANCE</small></div>`;
+  if (done || live) {
+    const sc = m.score ? `${m.score[s === "a" ? 0 : 1]}–${m.score[o === "a" ? 0 : 1]}` : "";
+    const res = done ? (a.o.winner === s ? `<b>Donkey won</b> ${sc}` : `Lost ${sc}`) : `<span class="lvdot"></span> In play ${sc}`;
+    return `<div class="hd ${done && a.o.winner === s ? "golden" : ""}" data-id="${m.id}">${who}${ch}<div class="res">${res}</div></div>`;
+  }
+  const tail = gold ? `<span class="bet">BET ${pct(SET.kelly * D.kelly, 1)}${SET.bank > 0 ? " · " + money(D.stake) : ""}</span>`
+    : D.dec ? `<span class="nob">No bet (${D.edge >= 0 ? "+" : ""}${pct(D.edge, 1)})</span>` : "";
+  return `<div class="hd ${gold ? "golden" : ""}" data-id="${m.id}">${who}${ch}
+    <div class="pr"><span class="gl">Golden at <b>${showLine(D.line)}</b></span><span class="in">${priceInputs(m, s, D)}</span>${tail}</div></div>`;
+}
+function viewHalf() {
+  const d = dayPick();
+  if (!d) return `<section class="card"><div class="empty">No schedule yet.</div></section>`;
+  const gold = d.ms.filter(m => { const a = analyse(m); return a && a.golden && m.status !== "done"; }).length;
+  let h = `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches${gold ? ` · ${gold} golden donkey${gold > 1 ? "s" : ""}` : ""}`)}${THIN_KEY}`;
+  for (const t of d.sessions) {
+    const sm = d.ms.filter(m => m.time === t), st = d.tbd.filter(x => x.time === t);
+    h += `<div class="sesshead">${esc((sm[0] || st[0]).session || "")} session · ${t}</div>` + sm.map(halfRow).join("") + st.map(tbdRow).join("");
   }
   return h + `</section>`;
 }
@@ -1185,17 +1328,21 @@ function paintChrome() {
     (LAST_WIKI ? `<span class="pill" title="Scores read straight from Wikipedia">Results checked ${LAST_WIKI.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</span>`
       : WIKI_OK === false ? `<span class="pill">Live results unavailable, showing last snapshot</span>` : "") +
     (RAT ? `<span class="pill">Elo from ${RAT.historyMatches.toLocaleString()} matches</span>` : "");
-  document.getElementById("setsum").textContent = `· ${money(SET.bank)} · ${kellyName()} · golden at ${pct(SET.edge)}`;
+  document.getElementById("setsum").textContent = `· ${money(SET.bank)} · ${kellyName()} · golden at ${pct(SET.edge)} · bookie ${({ 0: "off", 0.33: "⅓", 0.5: "½" })[SET.trust] || pct(SET.trust)}`;
   document.getElementById("bank").value = SET.bank;
-  for (const id of ["kelly", "edge", "fmt"]) for (const b of document.querySelectorAll(`#${id} button`)) b.classList.toggle("on", String(SET[id]) === b.dataset.v);
+  for (const id of ["kelly", "edge", "fmt", "trust"]) for (const b of document.querySelectorAll(`#${id} button`)) b.classList.toggle("on", String(SET[id]) === b.dataset.v);
   // Marker sits under the selected button: 1/6, 3/6, 5/6 of the way along.
   const at = (id, opts) => { const i = opts.indexOf(SET[id]); document.querySelector(`#${id}risk .bar i`).style.left = (i < 0 ? 50 : (2 * i + 1) / (2 * opts.length) * 100) + "%"; };
-  at("kelly", [0.25, 0.5, 1]); at("edge", [0.03, 0.05, 0.1]);
+  at("kelly", [0.25, 0.5, 1]); at("edge", [0.03, 0.05, 0.1]); at("trust", [0, 0.33, 0.5]);
   document.getElementById("settings").classList.toggle("collapsed", !SET.open);
+  document.body.className = "mode-" + SET.mode;
+  for (const b of document.querySelectorAll("#modes button")) { b.classList.toggle("on", b.dataset.mode === SET.mode); b.setAttribute("aria-selected", b.dataset.mode === SET.mode); }
   for (const b of document.querySelectorAll(".tab")) b.classList.toggle("on", b.dataset.tab === SET.tab);
 }
 function paintView() {
   const v = document.getElementById("view");
+  if (SET.mode === "bareback") { v.innerHTML = viewBareback(); return; }
+  if (SET.mode === "half") { v.innerHTML = viewHalf(); return; }
   v.innerHTML = SET.tab === "bracket" ? viewBracket() : SET.tab === "rankings" ? viewRankings()
     : SET.tab === "matches" ? viewMatches() : SET.tab === "prediction" ? viewPrediction() : viewToday();
 }
@@ -1214,6 +1361,7 @@ function paintFooter() {
       Win chances come from a leg-by-leg rating converted to this round's sets format (best of 5 legs per set, two clear in a deciding set).
       ${bt ? `Back-tested on the 2026 Worlds it scored a log-loss of ${bt.logloss.toFixed(3)} (a coin flip is 0.693; lower is better) and picked the winner ${pct(bt.hit)} of the time.
       A crude "more experienced player wins" rule scored ${bt.baseline.logloss.toFixed(3)}${Math.abs(bt.baseline.logloss - bt.logloss) < 0.01 ? ", about the same" : bt.baseline.logloss > bt.logloss ? ", so the model is a bit better than that" : ", so the model is no better than that"}: there's no proven edge here, so treat stakes as a guide, not a system.` : ""}
+      Value is judged on a blend of our chance and the bookie's (margin stripped out), set by <b>Trust the bookie</b>: the model alone can be over-bold on players it barely knows.
       If the favourite's price is the value instead, the app says <b>back the goat</b>; the goat only appears when there's value on the favourite. A model is an opinion, not a certainty. Bookmakers price darts well, so most donkeys won't be golden, which is the point.
       18+ · Gamble responsibly · <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a>
     </div>`;
@@ -1228,12 +1376,13 @@ document.addEventListener("click", e => {
     card.classList.toggle("open", OPEN.has(id)); f.setAttribute("aria-expanded", OPEN.has(id));
     return;
   }
-  const t = e.target.closest("[data-tab],[data-day],[data-sec],[data-predall],[data-csec],[data-player],[data-match],[data-close],[data-toggle],.seg button,#sheet");
+  const t = e.target.closest("[data-mode],[data-tab],[data-day],[data-sec],[data-predall],[data-csec],[data-player],[data-match],[data-close],[data-toggle],.seg button,#sheet");
   if (!t) return;
   if (t.matches(".seg button")) {
     const id = t.parentElement.id, v = t.dataset.v;
     SET[id] = id === "fmt" ? v : +v; saveSet(); paint(); return;
   }
+  if (t.dataset.mode) { SET.mode = t.dataset.mode; saveSet(); paint(); return; }
   if (t.dataset.tab) { SET.tab = t.dataset.tab; saveSet(); paint(); window.scrollTo({ top: document.getElementById("tabs").offsetTop - 4, behavior: "smooth" }); return; }
   if (t.dataset.day !== undefined && t.dataset.day) { DAY = t.dataset.day; paintView(); return; }
   if (t.dataset.sec) { SECTION = +t.dataset.sec; paintView(); return; }
@@ -1264,11 +1413,12 @@ document.addEventListener("input", e => {
   ODDS[m.id] = { key: o.key, a: o.a, b: o.b };
   saveOdds();
   const pos = inp.selectionStart, side = inp.dataset.side, part = inp.dataset.part;
-  for (const card of document.querySelectorAll(`.mc[data-id="${m.id}"]`)) {
+  for (const card of document.querySelectorAll(`.mc[data-id="${m.id}"], .hd[data-id="${m.id}"]`)) {
     const wasThis = card.contains(inp);
-    card.outerHTML = matchCard(m, card.classList.contains("fold"));
+    card.outerHTML = card.classList.contains("hd") ? halfRow(m) : matchCard(m, card.classList.contains("fold"));
     if (wasThis) {
-      const n = [...document.querySelectorAll(`.mc[data-id="${m.id}"] input[data-side="${side}"]${part ? `[data-part="${part}"]` : ""}`)].find(x => x.closest(".sheet") === inp.closest(".sheet") || !inp.closest(".sheet"));
+      const sel = `input[data-side="${side}"]${part ? `[data-part="${part}"]` : ""}`;
+      const n = [...document.querySelectorAll(`.mc[data-id="${m.id}"] ${sel}, .hd[data-id="${m.id}"] ${sel}`)].find(x => x.closest(".sheet") === inp.closest(".sheet") || !inp.closest(".sheet"));
       if (n) { RESTORING = true; n.focus(); RESTORING = false; try { n.setSelectionRange(pos, pos); } catch (err) {} }
     }
   }
@@ -1281,9 +1431,9 @@ document.addEventListener("focusin", e => {
   if (!RESTORING && t.dataset && t.dataset.part === "d") setTimeout(() => { try { t.select(); } catch (err) {} }, 0);
 });
 function refreshCards() {
-  for (const card of document.querySelectorAll(".mc[data-id]")) {
+  for (const card of document.querySelectorAll(".mc[data-id], .hd[data-id]")) {
     const m = WC.matches.find(x => x.id === card.dataset.id);
-    if (m) card.outerHTML = matchCard(m, card.classList.contains("fold"));
+    if (m) card.outerHTML = card.classList.contains("hd") ? halfRow(m) : matchCard(m, card.classList.contains("fold"));
   }
 }
 
@@ -1302,7 +1452,10 @@ function wikiStrip(t) {
 }
 const dropAttr = c => c.replace(/^\s*(?:[a-z-]+\s*=\s*"[^"]*"\s*)+\|(?!\|)/, "");
 function wikiName(c) {
-  const t = wikiStrip(dropAttr(c).replace(/\{\{[^}]*\}\}/g, "")).replace(/\s*\d{2,3}\.\d{1,2}\s*$/, "").trim();
+  let t = wikiStrip(dropAttr(c).replace(/\{\{[^}]*\}\}/g, "")).replace(/\s*\d{2,3}\.\d{1,2}\s*$/, "").trim();
+  // Since 15 Dec 2026 players are written {{PDCFlag|Joe Cullen|avg=96.96|b=1}}:
+  // the name is the template's first value.
+  if (!t) { const f = c.match(/\{\{\s*[A-Za-z ]*flag[A-Za-z ]*\|\s*([^|}=]+?)\s*[|}]/i); t = f ? wikiStrip(f[1]) : ""; }
   return t || null;
 }
 function parseSchedule(text) {

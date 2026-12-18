@@ -51,7 +51,10 @@ PARAMS = {
     "prior": 1200.0,    # ... toward this. Fitted on the 2024-25 Worlds (14 Dec 2026):
                         # stops a qualifier with two lucky wins being a favourite
                         # over an established pro. Hand-set ratings are exempt.
-    "cal": 1.0,         # sets-format calibration: rating gap multiplier when predicting
+    "cal": 0.8,         # sets-format calibration: rating gap multiplier when predicting.
+                        # 0.8 since 18 Dec 2026: the model was over-confident at the Worlds
+                        # (2024-26 pooled log-loss 0.601 at 1.0, 0.599 at 0.8; this year's
+                        # first 52 matches 0.600 -> 0.588). The old grid never tried below 1.
     "gamma": 0.0,       # rating points per point of three-dart average gap (off)
     "alpha": 0.2,       # weight of the newest match in the running average
     "avgPrior": 88.0,   # running average for a player we've never seen
@@ -307,7 +310,7 @@ def tune(rows):
     # match before the test event (older Worlds, Grand Prix), never the test.
     sets_rows = [m for m in rows if m["u"] == "sets" and m["date"] < "2025-12-01"]
     bestc = None
-    for c in (1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 3.5, 4.0):
+    for c in (0.6, 0.7, 0.8, 0.9, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0):
         Pc = dict(P, cal=c)
         R = Ratings(Pc); ll = cnt = 0
         for m in rows:

@@ -85,6 +85,13 @@ Change on 13 December 2026 (evening): the winner never loses points. Ratings mov
 
 Change on 14 December 2026: thin ratings lean toward a cautious prior. With qualifiers starting at 1250, a qualifier with no data (Arihara) or a couple of wins (Muramatsu, Drayton) came out favourite over established pros. The rating used to predict is now `1200 + (r − 1200) × n / (n + 4)`, so it takes a run of matches to earn a high rating; results still move the stored rating in full. Fitted on the 2024–25 Worlds (log-loss 0.644 → 0.625). It costs a little on the 2026 test (0.547 → 0.565, still well ahead of the experience rule's 0.622). The hand-set women are exempt.
 
+Changes on 18 December 2026:
+
+- **Softer predictions.** The sets calibration grid only ever tried 1.0 and up, so it could make the model bolder but never softer. Re-checked from 0.5: 0.8 fits best on the 2024–26 Worlds pooled (log-loss 0.601 → 0.599) and on this year's first 52 matches (0.600 → 0.588). Favourites in the 50–70% band had been winning less often than predicted.
+- **Value blends in the bookie.** Edge and Kelly now use `(1 − w) × our chance + w × the bookie's chance`. The bookie's chance is both prices with the margin stripped out; with one price typed, it's that price less an assumed 5% margin. `w` is "Trust the bookie" (Off, ⅓, ½; default ½). This stops +50–80% "edges" on players the model barely knows.
+- **Results feed.** Wikipedia now writes schedule players as `{{PDCFlag|Name|avg=…}}`, which both parsers were throwing away, so no match got a date. An edit also pasted draw sections 2–8 in twice; `fetch_draw.py` now keeps one copy of each (the one with more scores).
+- **Three detail levels** at the top: Bareback (every match, who's the donkey), Half-donkey (just the donkeys, value line, price box and stake) and Stonks donkey (the full app).
+
 Tried and dropped: a running three-dart-average term. It helped on legs-format matches but made both Worlds worse.
 
 Sense-check against the DartsRec power rankings (top 40): rank correlation 0.83. The big gaps are players with few matches in our data (Joe Hunt, Alexander Merkx, Tom Bissell).

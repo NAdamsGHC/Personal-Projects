@@ -66,6 +66,22 @@ def parse_draw(text):
             finals = b
         elif "first round" in rd_names:
             sections.append(b)
+    # 18 Dec 2026: an edit pasted sections 2-8 in twice. Group copies by their
+    # first-round pairings and keep the copy with the most scores filled in.
+    def r1key(b):
+        return tuple(sorted(f'{(x.get("a") or {}).get("name")}|{(x.get("b") or {}).get("name")}'
+                            for x in b["matches"] if x["rd"] == 1))
+
+    def filled(b):
+        return sum((x.get(s) or {}).get("score") is not None for x in b["matches"] for s in ("a", "b"))
+    best, order = {}, []
+    for b in sections:
+        k = r1key(b)
+        if k not in best:
+            order.append(k); best[k] = b
+        elif filled(b) > filled(best[k]):
+            best[k] = b
+    sections = [best[k] for k in order]
     if len(sections) != 8:
         raise SystemExit(f"expected 8 section brackets, found {len(sections)}")
 
@@ -191,10 +207,18 @@ def _set(cell):
     return t if re.fullmatch(r"\d+\s*[–\-]\s*\d+", t) else ""
 
 
+FLAG_NAME_RE = re.compile(r"\{\{\s*[A-Za-z ]*flag[A-Za-z ]*\|\s*([^|}=]+?)\s*[|}]", re.I)
+
+
 def _name(cell):
     cell = _cell(cell)
     t = strip_markup(re.sub(r"\{\{.*?\}\}", "", cell))
     t = re.sub(r"\s*\d{2,3}\.\d{1,2}\s*$", "", t)  # trailing average
+    if not t.strip():
+        # Since 15 Dec 2026 the schedule writes players as
+        # {{PDCFlag|Joe Cullen|avg=96.96|b=1}}: the name is the template's first value.
+        m = FLAG_NAME_RE.search(cell)
+        t = strip_markup(m.group(1)) if m else ""
     return t.strip() or None
 
 
