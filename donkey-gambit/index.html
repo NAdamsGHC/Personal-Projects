@@ -471,7 +471,7 @@
         <div class="seg" id="edge"><button data-v="0.03">3%</button><button data-v="0.05">5%</button><button data-v="0.1">10%</button></div>
         <div class="risk rev" id="edgerisk"><div class="bar"><i></i></div><div class="ends"><span class="r">Riskier</span><span class="s">Safer</span></div></div></div>
       <div class="fld"><label>Trust the bookie</label>
-        <div class="seg" id="trust"><button data-v="0">Off</button><button data-v="0.33">⅓</button><button data-v="0.5">½</button></div>
+        <div class="seg" id="trust"><button data-v="0">Off</button><button data-v="0.5">½</button><button data-v="0.67">⅔</button></div>
         <div class="risk rev" id="trustrisk"><div class="bar"><i></i></div><div class="ends"><span class="r">Riskier</span><span class="s">Safer</span></div></div></div>
       <div class="fld"><label>Show prices as</label>
         <div class="seg" id="fmt"><button data-v="frac">5/2</button><button data-v="dec">3.50</button></div></div>
@@ -517,7 +517,9 @@ const LS = {
   get(k, d) { try { const v = localStorage.getItem("dg." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem("dg." + k, JSON.stringify(v)); } catch (e) {} },
 };
-const SET = Object.assign({ bank: 100, kelly: 0.25, edge: 0.05, fmt: "frac", tab: "matches", open: window.innerWidth > 560, trust: 0.5, mode: "stonks" }, LS.get("settings", {}));
+const SET = Object.assign({ bank: 100, kelly: 0.25, edge: 0.05, fmt: "frac", tab: "matches", open: window.innerWidth > 560, trust: 0.67, mode: "stonks" }, LS.get("settings", {}));
+// 18 Dec 2026: default bookie share raised to ⅔. Move anyone on the old default (or the dropped ⅓).
+if (SET.trustV !== 2) { if (SET.trust === 0.5 || SET.trust === 0.33) SET.trust = 0.67; SET.trustV = 2; }
 const ODDS = LS.get("odds", {});
 const saveSet = () => LS.set("settings", SET);
 const saveOdds = () => LS.set("odds", ODDS);
@@ -782,7 +784,7 @@ function oddsFor(m) {
    the model alone ran too hot, e.g. +77% "edges" on players it barely knows.
    Bookie's chance = both prices with the margin stripped out; with only one
    price typed, that price less an assumed 5% margin. "Trust the bookie" sets
-   the bookie's share (default ½; Off = model only). */
+   the bookie's share (default ⅔ since 18 Dec; Off = model only). */
 const MARGIN0 = 0.05;
 function analyse(m) {
   const o = STATE.info[m.id];
@@ -1503,12 +1505,12 @@ function paintChrome() {
     (LAST_WIKI ? `<span class="pill" title="Scores read straight from Wikipedia">Results checked ${LAST_WIKI.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</span>`
       : WIKI_OK === false ? `<span class="pill">Live results unavailable, showing last snapshot</span>` : "") +
     (RAT ? `<span class="pill">Elo from ${RAT.historyMatches.toLocaleString()} matches</span>` : "");
-  document.getElementById("setsum").textContent = `· ${money(SET.bank)} · ${kellyName()} · golden at ${pct(SET.edge)} · bookie ${({ 0: "off", 0.33: "⅓", 0.5: "½" })[SET.trust] || pct(SET.trust)}`;
+  document.getElementById("setsum").textContent = `· ${money(SET.bank)} · ${kellyName()} · golden at ${pct(SET.edge)} · bookie ${({ 0: "off", 0.5: "½", 0.67: "⅔" })[SET.trust] || pct(SET.trust)}`;
   document.getElementById("bank").value = SET.bank;
   for (const id of ["kelly", "edge", "fmt", "trust"]) for (const b of document.querySelectorAll(`#${id} button`)) b.classList.toggle("on", String(SET[id]) === b.dataset.v);
   // Marker sits under the selected button: 1/6, 3/6, 5/6 of the way along.
   const at = (id, opts) => { const i = opts.indexOf(SET[id]); document.querySelector(`#${id}risk .bar i`).style.left = (i < 0 ? 50 : (2 * i + 1) / (2 * opts.length) * 100) + "%"; };
-  at("kelly", [0.25, 0.5, 1]); at("edge", [0.03, 0.05, 0.1]); at("trust", [0, 0.33, 0.5]);
+  at("kelly", [0.25, 0.5, 1]); at("edge", [0.03, 0.05, 0.1]); at("trust", [0, 0.5, 0.67]);
   document.getElementById("settings").classList.toggle("collapsed", !SET.open);
   document.body.className = "mode-" + SET.mode;
   for (const b of document.querySelectorAll("#modes button")) { b.classList.toggle("on", b.dataset.mode === SET.mode); b.setAttribute("aria-selected", b.dataset.mode === SET.mode); }
