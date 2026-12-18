@@ -1689,6 +1689,10 @@
     3,
     0
    ],
+   "avg": [
+    96.19,
+    93.96
+   ],
    "date": "2026-12-18",
    "time": "19:00",
    "session": "Evening",
@@ -2275,6 +2279,10 @@
   {
    "round": 2,
    "slot": 29,
+   "a": {
+    "name": "Michael van Gerwen",
+    "seed": "6"
+   },
    "b": {
     "name": "Keane Barry"
    },
