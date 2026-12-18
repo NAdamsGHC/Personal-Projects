@@ -1685,11 +1685,20 @@
     "name": "Jose Marques",
     "seed": "Q"
    },
+   "score": [
+    3,
+    0
+   ],
    "date": "2026-12-18",
    "time": "19:00",
    "session": "Evening",
    "no": 55,
-   "status": "upcoming",
+   "sets": [
+    "3-2",
+    "3-2",
+    "3-0"
+   ],
+   "status": "done",
    "id": "R1-57"
   },
   {
