@@ -653,10 +653,11 @@ function computeState() {
   const players = RAT ? RAT.players : {};
   // As elo.py get(): thin ratings lean toward a cautious prior until a player
   // has a run of matches. Hand-set ratings (the women) are used as set.
-  const FIXED = {};
+  const FIXED = {}, PRIOR = {};
   const eff = k => {
     if (!P.n0 || FIXED[k]) return RAW[k];
-    const pr = P.prior != null ? P.prior : B0[k];
+    // Little-data players lean toward their DartsOrakel FDI (on our scale), others toward 1200.
+    const pr = PRIOR[k] != null ? PRIOR[k] : P.prior != null ? P.prior : B0[k];
     return pr + (RAW[k] - pr) * N[k] / (N[k] + P.n0);
   };
   const rating = p => {
@@ -666,6 +667,7 @@ function computeState() {
       B0[k] = baseRating(p);
       RAW[k] = pl ? (pl.raw != null ? pl.raw : pl.r) : B0[k];
       FIXED[k] = !!(pl && pl.manual);
+      if (pl && pl.prior != null) PRIOR[k] = pl.prior;
       N[k] = pl ? pl.n : 0;
       AV[k] = AV0[k] = pl && pl.avgEw != null ? pl.avgEw : P.avgPrior;
       R[k] = START[k] = eff(k);
@@ -827,7 +829,7 @@ function thinInfo(p) {
   const rp = RAT.players[norm(p.name)], n = rp ? rp.n : 0;
   if (n >= THIN_N) return null;
   return { n, manual: rp && rp.manual,
-    text: (n ? `Only ${n} match${n === 1 ? "" : "es"} in our data` : "No matches in our data") + (rp && rp.manual ? `; rating set by hand (${rp.manual})` : "; rating is mostly a starting guess") };
+    text: (n ? `Only ${n} match${n === 1 ? "" : "es"} in our data` : "No matches in our data") + (rp && rp.manual ? `; rating set by hand (${rp.manual})` : rp && rp.fdi ? `; rating leans on their DartsOrakel FDI (${rp.fdi}) until our own results take over` : "; rating is mostly a starting guess") };
 }
 const thinChip = p => { const t = thinInfo(p); return t ? `<span class="thin" title="${esc(t.text)}">?</span>` : ""; };
 const THIN_KEY = `<div class="thinkey"><span class="thin">?</span> Little data: under ${THIN_N} matches in our history, so treat their % (and any golden donkey or goat on them) with caution.</div>`;
@@ -1432,6 +1434,7 @@ function openPlayer(name) {
     </div>
     ${!(rp && rp.manual) && thinInfo(al) ? `<div class="empty" style="margin-bottom:8px"><span class="thin">?</span> Little data: ${esc(thinInfo(al).text)}.</div>` : ""}
     ${rp && rp.manual ? `<div class="empty" style="margin-bottom:8px">Rating set by hand: ${esc(rp.manual)}. Our data has too few of her matches to rate her fairly.</div>` : ""}
+    ${rp && rp.fdi ? `<div class="empty" style="margin-bottom:8px">Only ${rp.n} match${rp.n === 1 ? "" : "es"} in our data, so this rating starts from their DartsOrakel FDI of ${rp.fdi} (${Math.round(rp.prior)} on our scale) and moves to our own results as they come in.</div>` : ""}
     ${rp && rp.trend && rp.trend.length > 1 ? `<div class="spark">${spark(rp.trend.concat(Math.abs(STATE.R[k] - STATE.START[k]) > .5 ? [Math.round(STATE.R[k])] : []))}</div>` : ""}
     ${rows || `<div class="empty">No results on record for this player in the 2023–26 history. The model starts them at ${Math.round(rp ? (rp.raw != null ? rp.raw : rp.r) : baseRating(al))}.</div>`}`;
   document.getElementById("sheet").classList.add("open");

@@ -82,6 +82,33 @@ WS_KEYS = {y: {norm_name(n) for n in v} for y, v in WOMENS_SERIES.items()}
 #   ours = 797.1 + 0.2780 x DartsRec
 # Anyone DartsRec doesn't list goes level with the bottom of the field.
 DARTSREC_SCALE = (797.1, 0.2780)
+
+# Starting point for players with under 10 matches in our history (Nathaniel's
+# call, 18 Dec 2026). Our history is TV knockout events only, so a Pro Tour or
+# Challenge Tour regular we've barely seen started at a cautious 1200 and came
+# out near the bottom: Archie Self was our #119 and DartsOrakel's #18. Their
+# prior is now their DartsOrakel FDI (read 18 Dec 2026), converted to our scale
+# by matching mean and spread over the 122 2027 players in both lists:
+#   ours = 473.2 + 0.4574 x FDI
+# The usual shrink still applies, so our own results take over as they come in:
+#   rating used = prior + (r - prior) * n / (n + 4).
+# On this year's first 52 matches: log-loss 0.588 -> 0.553. FDI that day already
+# included those results, so that flatters it; the pattern held either way.
+# Only used in build(), never in back-tests (it would leak).
+FDI_SCALE = (473.2, 0.4574)
+FDI_SEED_MAX_N = 10
+FDI_SEED = {
+    "Anton Ostlund": 1643, "Lok Yin Lee": 1578, "Rudie van Staden": 1550, "Christian Perez": 1630,
+    "Daniel Larsson": 1682, "Andras Borbely": 1557, "Brody Klinge": 1724, "Rusty-Jake Rodriguez": 1526,
+    "Stef Kosters": 1622, "Joe Hunt": 1704, "Jamai van den Herik": 1652, "Jesus Salate": 1581,
+    "Alexander Merkx": 1656, "Raymond Smith": 1739, "Man Lok Leung": 1631, "Motomu Sakai": 1640,
+    "Ryuta Arihara": 1615, "Ben Robb": 1607, "Greg Ritchie": 1588, "Jurjen van der Velde": 1610,
+    "David Fidler": 1560, "Derek Coulson": 1708, "Jimmy van Schie": 1663, "Leon Weber": 1519,
+    "Kam Weng Cheng": 1536, "Carl Wilson": 1638, "Mal Cuming": 1686, "Fred Krueger": 1616,
+    "Nitin Kumar": 1552, "Adam Sevada": 1677, "Gary Mawson": 1519, "Haruki Muramatsu": 1619,
+    "Paul Krohne": 1705, "Archie Self": 1782, "Paolo Nebrida": 1666, "Kaya Baysal": 1617,
+    "Jack Drayton": 1646, "Henry Coates": 1679,
+}
 MANUAL = {
     "Beau Greaves": 1759,
     "Fallon Sherrock": 1503,
@@ -108,6 +135,7 @@ class Ratings:
         self.last = {}
         self.name = {}
         self.av = {}
+        self.prior_k = {}   # per-player prior (FDI seed); build() only
 
     def avg(self, k):
         return self.av.get(k, self.P.get("avgPrior", 88.0))
@@ -123,7 +151,7 @@ class Ratings:
             # rating used to predict toward a cautious prior (below the start),
             # so two lucky wins don't make a qualifier a favourite over an
             # established pro. Results still move the stored rating in full.
-            b0 = P.get("prior", P["base"])
+            b0 = self.prior_k.get(k, P.get("prior", P["base"]))
             r = b0 + (r - b0) * self.n[k] / (self.n[k] + n0)
         if when and k in self.last:
             yrs = max(0.0, (when - self.last[k]).days / 365.25)
@@ -363,6 +391,12 @@ def build(P, rows, wc_path, backtest=None):
             if p:
                 wc_players[norm_name(p["name"])] = p
     today = max(dkey(m["date"]) for m in rows)
+    fa, fb = FDI_SCALE
+    fdi = {}
+    for nm, f in FDI_SEED.items():
+        k = norm_name(nm)
+        if k in wc_players and R.n.get(k, 0) < FDI_SEED_MAX_N:
+            R.prior_k[k] = round(fa + fb * f, 1); fdi[k] = f
 
     form = defaultdict(list)
     trend = defaultdict(list)
@@ -401,6 +435,11 @@ def build(P, rows, wc_path, backtest=None):
             "avg": round(sum(avgs) / len(avgs), 2) if avgs else None,
             "avgEw": round(R.av[k], 2) if k in R.av else None,
         }
+        if k in R.prior_k:
+            # Fold the history into the start: the page carries on from r, shrinking
+            # toward r, so a win can only push them up (a stored rating below the
+            # FDI prior would otherwise drag a winner down as our weight grows).
+            players[k].update(raw=round(r, 1), prior=round(r, 1), fdi=fdi[k])
     a0, b0 = DARTSREC_SCALE
     for nm, dr in MANUAL.items():
         k = norm_name(nm)
