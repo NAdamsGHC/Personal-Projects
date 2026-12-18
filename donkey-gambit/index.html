@@ -1046,13 +1046,23 @@ function caption(kind, m, s, p) {
 /* Donkey of the Day: the day's biggest underdog. */
 function dotdCard(day) {
   if (!day) return "";
-  let best = null;
+  // Pick: the longest-odds donkey who's won today; failing that, the biggest
+  // underdog still to play; and if the day's done with no donkey winners, glue.
+  const all = [];
   for (const m of WC.matches) {
     if (m.date !== day || !m.a || !m.b) continue;
     const a = analyse(m); if (!a) continue;
-    const s = a.modelDonkey, p = s === "a" ? a.o.pa : 1 - a.o.pa;
-    if (!best || p < best.p) best = { m, a, s, p };
+    const s = a.modelDonkey;
+    all.push({ m, a, s, p: s === "a" ? a.o.pa : 1 - a.o.pa });
   }
+  if (!all.length) return "";
+  const low = xs => xs.reduce((b, x) => !b || x.p < b.p ? x : b, null);
+  const best = low(all.filter(x => x.m.status === "done" && x.a.o.winner === x.s)) || low(all.filter(x => x.m.status !== "done"));
+  const pending = (WC.tbdSessions || []).some(t => t.date === day);
+  if (!best && !pending) return `<section class="card"><div class="dotd lost">${donkeySVG("plain")}
+    <div><div class="k">Donkey of the Day · ${fmtDate(day, true)}</div>
+      <div class="nm">Good day to own a glue factory</div>
+      <div class="mt">${all.length} match${all.length > 1 ? "es" : ""}, not one donkey winner.</div></div></div></section>`;
   if (!best) return "";
   const { m, a, s, p } = best, o = s === "a" ? "b" : "a";
   const done = m.status === "done", won = done && a.o.winner === s;
@@ -1581,6 +1591,20 @@ function wikiName(c) {
   if (!t) { const f = c.match(/\{\{\s*[A-Za-z ]*flag[A-Za-z ]*\|\s*([^|}=]+?)\s*[|}]/i); t = f ? wikiStrip(f[1]) : ""; }
   return t || null;
 }
+// Split a table row on "||", but not inside {{...}}: editors slip, e.g.
+// {{PDCFlag|Kim Huybrechts||avg=86.93}} (18 Dec 2026).
+function splitCells(line) {
+  const out = []; let depth = 0, cur = "";
+  for (let i = 0; i < line.length; i++) {
+    const two = line.substr(i, 2);
+    if (two === "{{") { depth++; cur += two; i++; continue; }
+    if (two === "}}") { depth = Math.max(0, depth - 1); cur += two; i++; continue; }
+    if (two === "||" && !depth) { out.push(cur); cur = ""; i++; continue; }
+    cur += line[i];
+  }
+  out.push(cur);
+  return out;
+}
 function parseSchedule(text) {
   const rows = []; let day = null, sess = null, tm = null, rnd = null;
   for (const line of text.split("\n")) {
@@ -1589,7 +1613,7 @@ function parseSchedule(text) {
     const sm = line.match(/(Afternoon|Evening|Morning)\s+session\s*\((\d{1,2}:\d{2})/);
     if (sm) { sess = sm[1]; tm = sm[2]; continue; }
     if (!line.startsWith("|") || !line.includes("||")) continue;
-    const cells = line.slice(1).split("||").map(c => c.trim());
+    const cells = splitCells(line.slice(1)).map(c => c.trim());
     const no = wikiStrip(cells[0]);
     if (!/^\d{1,3}$/.test(no)) continue;
     let rest = cells.slice(1);

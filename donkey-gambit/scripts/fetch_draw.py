@@ -143,6 +143,23 @@ DAY_RE = re.compile(r"\{\{hidden begin\|[^}]*?title=\s*([A-Za-z]+,\s*\d{1,2}\s+[
 SESSION_RE = re.compile(r"(Afternoon|Evening|Morning)\s+session\s*\((\d{1,2}:\d{2})")
 
 
+def split_cells(line):
+    """Split a row on '||', but not inside {{...}}: editors slip, e.g.
+    {{PDCFlag|Kim Huybrechts||avg=86.93}} (18 Dec 2026)."""
+    out, depth, cur, i = [], 0, "", 0
+    while i < len(line):
+        two = line[i:i + 2]
+        if two == "{{":
+            depth += 1; cur += two; i += 2; continue
+        if two == "}}":
+            depth = max(0, depth - 1); cur += two; i += 2; continue
+        if two == "||" and not depth:
+            out.append(cur); cur = ""; i += 2; continue
+        cur += line[i]; i += 1
+    out.append(cur)
+    return out
+
+
 def parse_schedule(text):
     s = text.find("==Schedule==")
     e = text.find("==Draw==")
@@ -161,7 +178,7 @@ def parse_schedule(text):
             continue
         if not line.startswith("|") or "||" not in line:
             continue
-        cells = [c.strip() for c in line[1:].split("||")]
+        cells = [c.strip() for c in split_cells(line[1:])]
         no = strip_markup(cells[0])
         if not re.fullmatch(r"\d{1,3}", no):
             continue
