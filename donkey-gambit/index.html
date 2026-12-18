@@ -362,7 +362,13 @@
   .sg .it { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); cursor: default; }
   .sg .stable .it { background: #fff3c8; border-color: #f2d77a; }
   .sg .stable .it b { color: var(--gold2); }
-  .sg .glue .it { color: #6d7a73; text-decoration: line-through; text-decoration-color: rgba(229,72,77,.6); }
+  .sg .glue .it { color: #6d7a73; }
+  .sg .glue .it s { text-decoration-color: rgba(229,72,77,.6); }
+  .sg .it { display: inline-flex; align-items: center; gap: 5px; }
+  .gen { font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 6px; color: #fff; letter-spacing: .2px; }
+  .gen.g1 { background: #8f877c; } .gen.g2 { background: #00824a; } .gen.g3 { background: #c98d00; } .gen.g4 { background: #a3161c; }
+  .sg .glue .gen { opacity: .7; }
+  .genkey { font-size: 11px; color: var(--muted); padding: 0 18px 12px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .sg .none { font-size: 12.5px; color: var(--muted); font-style: italic; }
   @media (max-width: 520px) {
     .sg { grid-template-columns: 1fr; }
@@ -1120,24 +1126,37 @@ function dotdCard(day) {
 
 /* The Stable (donkeys who've won and are still in) and the Glue Factory
    (players knocked out while the donkey). */
+/* Donkey generation: the round a player was first the donkey (Gen 1 = first
+   round, Gen 2 = a first-round favourite who became the underdog in round 2...). */
+function donkeyGens() {
+  const gen = {};
+  for (const m of WC.matches) {
+    if (m.status !== "done") continue;
+    const a = analyse(m); if (!a) continue;
+    const k = norm(m[a.modelDonkey].name);
+    if (!gen[k] || m.round < gen[k]) gen[k] = m.round;
+  }
+  return gen;
+}
+const genChip = g => g ? `<span class="gen g${Math.min(g, 4)}" title="Generation ${g}: first the donkey in the ${esc(STATE.rounds[g].name.toLowerCase())}">G${g}</span>` : "";
 function stableCard() {
-  const wins = {}, glue = [];
+  const wins = {}, glue = [], GEN = donkeyGens();
   const ms = WC.matches.filter(m => m.status === "done").sort((x, y) => y.round - x.round || (y.no || 0) - (x.no || 0));
   for (const m of ms) {
     const a = analyse(m); if (!a || !a.o.winner) continue;
     const s = a.modelDonkey, o = s === "a" ? "b" : "a", p = s === "a" ? a.o.pa : 1 - a.o.pa;
-    if (a.o.winner === s) { const k = norm(m[s].name); (wins[k] = wins[k] || { name: m[s].name, n: 0, low: 1 }).n++; wins[k].low = Math.min(wins[k].low, p); }
-    else glue.push({ name: m[s].name, by: m[o].name, sc: `${m.score[s === "a" ? 0 : 1]}–${m.score[o === "a" ? 0 : 1]}`, p });
+    if (a.o.winner === s) { const k = norm(m[s].name); (wins[k] = wins[k] || { name: m[s].name, n: 0, low: 1, g: GEN[k] }).n++; wins[k].low = Math.min(wins[k].low, p); }
+    else glue.push({ name: m[s].name, by: m[o].name, sc: `${m.score[s === "a" ? 0 : 1]}–${m.score[o === "a" ? 0 : 1]}`, p, g: GEN[norm(m[s].name)] });
   }
   const stable = Object.entries(wins).filter(([k]) => STATE.alive[k] && !STATE.alive[k].out).map(([, v]) => v).sort((x, y) => y.n - x.n || x.low - y.low);
-  const st = stable.length ? stable.map(v => `<span class="it" title="Won as the donkey ${v.n} time${v.n > 1 ? "s" : ""}; longest odds ${pct(v.low)}">${esc(v.name)}${v.n > 1 ? ` <b>×${v.n}</b>` : ""}</span>`).join("")
+  const st = stable.length ? stable.map(v => `<span class="it" title="Won as the donkey ${v.n} time${v.n > 1 ? "s" : ""}; longest odds ${pct(v.low)}">${genChip(v.g)}${esc(v.name)}${v.n > 1 ? ` <b>×${v.n}</b>` : ""}</span>`).join("")
     : `<span class="none">Empty. Not one donkey standing.</span>`;
-  const gl = glue.length ? glue.map(g => `<span class="it" title="Lost ${g.sc} to ${esc(g.by)} at ${pct(g.p)}">${esc(g.name)}</span>`).join("")
+  const gl = glue.length ? glue.map(g => `<span class="it" title="Lost ${g.sc} to ${esc(g.by)} at ${pct(g.p)}">${genChip(g.g)}<s>${esc(g.name)}</s></span>`).join("")
     : `<span class="none">No glue yet.</span>`;
   return `<section class="card"><h2>The Stable &amp; the Glue Factory</h2><div class="cardbody"><div class="sg">
     <div class="stable"><h3>${donkeySVG("gold")} The Stable · ${stable.length}</h3><div class="sub">Donkeys who've won and are still in</div><div class="lst">${st}</div></div>
     <div class="glue"><h3>${donkeySVG("plain")} The Glue Factory · ${glue.length}</h3><div class="sub">Donkeys sent packing, latest first</div><div class="lst">${gl}</div></div>
-  </div></div></section>`;
+  </div><div class="genkey">${genChip(1)} first the donkey in round 1 · ${genChip(2)} a favourite in round 1 who became the donkey in round 2 · and so on</div></div></section>`;
 }
 
 /* Shared day picker for the simpler views: same DAY as the value finder. */
