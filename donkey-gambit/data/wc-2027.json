@@ -590,6 +590,10 @@
     3,
     0
    ],
+   "avg": [
+    95.53,
+    85.17
+   ],
    "date": "2026-12-18",
    "time": "19:00",
    "session": "Evening",
@@ -2047,6 +2051,10 @@
   {
    "round": 2,
    "slot": 10,
+   "a": {
+    "name": "William O’Connor",
+    "seed": "29"
+   },
    "b": {
     "name": "Ritchie Edhouse"
    },
