@@ -330,6 +330,43 @@
   footer a:hover { text-decoration: underline; }
   footer .small { font-size: 11px; color: rgba(255,255,255,.62); max-width: 640px; margin: 8px auto 0; }
 
+  /* banter */
+  .rk { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase;
+    padding: 2px 6px; border-radius: 999px; white-space: nowrap; flex: 0 0 auto; }
+  .rk.pony { background: #e1f5ea; color: #00663a; }
+  .rk.proper { background: #fff1c2; color: #7a5600; }
+  .rk.absolute { background: #ffe0c7; color: #9a4300; }
+  .rk.glue { background: #fde3e5; color: #a3161c; }
+  .dotd { display: grid; grid-template-columns: 74px 1fr; gap: 14px; align-items: center; padding: 16px 18px;
+    background: linear-gradient(115deg, #fff8dc, #fff); }
+  .dotd .donk { width: 74px; height: 74px; }
+  .dotd .k { font-size: 11px; font-weight: 700; letter-spacing: .6px; color: var(--gold2); text-transform: uppercase; }
+  .dotd .nm { font-size: 21px; font-weight: 800; color: var(--deep); line-height: 1.15; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .dotd .mt { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .dotd .cap { font-size: 14px; margin-top: 8px; font-style: italic; color: var(--ink); }
+  .dotd.won { background: linear-gradient(115deg, #ffe680, #fff8dc); }
+  .dotd.lost { background: linear-gradient(115deg, #f1f1f1, #fff); }
+  .dotd.lost .donk { filter: grayscale(1); opacity: .6; }
+  .sg { display: grid; grid-template-columns: 1fr 1fr; }
+  .sg > div { padding: 14px 18px; }
+  .sg > div + div { border-left: 1px solid var(--line); }
+  .sg h3 { margin: 0; font-size: 15px; color: var(--deep); display: flex; align-items: center; gap: 6px; }
+  .sg h3 .donk { width: 24px; height: 24px; }
+  .sg .glue h3 .donk { filter: grayscale(1); opacity: .6; }
+  .sg .sub { font-size: 11.5px; color: var(--muted); margin: 2px 0 10px; }
+  .sg .lst { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sg .it { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); cursor: default; }
+  .sg .stable .it { background: #fff3c8; border-color: #f2d77a; }
+  .sg .stable .it b { color: var(--gold2); }
+  .sg .glue .it { color: #6d7a73; text-decoration: line-through; text-decoration-color: rgba(229,72,77,.6); }
+  .sg .none { font-size: 12.5px; color: var(--muted); font-style: italic; }
+  @media (max-width: 520px) {
+    .sg { grid-template-columns: 1fr; }
+    .sg > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    .dotd { grid-template-columns: 56px 1fr; }
+    .dotd .donk { width: 56px; height: 56px; }
+    .dotd .nm { font-size: 18px; }
+  }
   /* detail toggle */
   .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; padding: 5px;
     background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; }
@@ -889,7 +926,7 @@ function matchCard(m, fold) {
   } else if (D.dec) {
     v = `<div class="verdict meh">${donkeySVG("plain")}<span>${esc(dn)} at ${showPrice(D.dec)} is ${D.edge >= 0 ? pct(D.edge, 1) + " over fair, under your " + pct(SET.edge) + " bar" : pct(-D.edge, 1) + " short of fair"}. Golden at ${showLine(D.line)}.${D.kelly > 0 ? ` If you went anyway, ${kellyName()} is ${pct(SET.kelly * D.kelly, 1)} of bank (${money(D.stake)}).` : " <b>No bet.</b>"}</span></div>`;
   } else {
-    v = `<div class="verdict meh">${donkeySVG("plain")}<span>${esc(dn)} is the donkey at ${pct(D.prob)}. Type the price you see: golden at <b>${showLine(D.line)}</b>.</span></div>`;
+    v = `<div class="verdict meh">${donkeySVG("plain")}<span>${esc(dn)} is the donkey at ${pct(D.prob)} ${rankChip(D.prob)}. Type the price you see: golden at <b>${showLine(D.line)}</b>.</span></div>`;
   }
   if (a.any && m.status !== "done") {
     const who = a.golden ? a.donkey : a.fav, opp = who === "a" ? "b" : "a";
@@ -966,6 +1003,90 @@ function viewToday() {
   return h + `</section>`;
 }
 
+/* ---------------------------------------------------------------- banter */
+/* Donkey ranks, by the donkey's chance. */
+function donkeyRank(p) {
+  if (p >= 0.40) return { c: "pony", t: "Pit pony", d: "40%+: barely a donkey" };
+  if (p >= 0.25) return { c: "proper", t: "Proper donkey", d: "25–40%" };
+  if (p >= 0.10) return { c: "absolute", t: "Absolute donkey", d: "10–25%" };
+  return { c: "glue", t: "Glue-bound", d: "Under 10%: start warming the glue" };
+}
+const rankChip = p => { const r = donkeyRank(p); return `<span class="rk ${r.c}" title="${esc(r.d)}">${r.t}</span>`; };
+const hashStr = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const CAP = {
+  pre: [
+    "{n}: {p} chance, 100% heart.",
+    "The bookies have already measured {n} for the glue pot. We're not so sure.",
+    "{o} only has to turn up. {n} has to do something daft. We're backing daft.",
+    "Nobody fancies {n}. That's exactly why we do.",
+    "{n} walks on at {p}. Hee-haw.",
+    "If {n} wins this, the pub goes up.",
+    "{o} has the darts. {n} has the dream.",
+    "Rated {p} by the model and 0% by their own mum. Come on {n}.",
+  ],
+  live: ["{n} is out there right now. Don't look. Actually, look.", "Hold your nerve. {n} is in the arena."],
+  won: [
+    "HEE-HAW! {n} only went and did it at {p}.",
+    "{o} has been well and truly donkeyed.",
+    "{p}? Didn't matter. {n} into the stable.",
+    "Somebody check on {o}. {n} has done them.",
+  ],
+  lost: [
+    "{n} is off to the glue factory. Gave it a go.",
+    "Lost to {o}. The glue factory sends its regards.",
+    "{n} came, {n} saw, {n} got glued.",
+    "Not today, {n}. Not today.",
+  ],
+};
+function caption(kind, m, s, p) {
+  const list = CAP[kind], o = s === "a" ? "b" : "a";
+  return list[hashStr(m.id + kind) % list.length].replaceAll("{n}", m[s].name).replaceAll("{o}", m[o].name).replaceAll("{p}", pct(p));
+}
+
+/* Donkey of the Day: the day's biggest underdog. */
+function dotdCard(day) {
+  if (!day) return "";
+  let best = null;
+  for (const m of WC.matches) {
+    if (m.date !== day || !m.a || !m.b) continue;
+    const a = analyse(m); if (!a) continue;
+    const s = a.modelDonkey, p = s === "a" ? a.o.pa : 1 - a.o.pa;
+    if (!best || p < best.p) best = { m, a, s, p };
+  }
+  if (!best) return "";
+  const { m, a, s, p } = best, o = s === "a" ? "b" : "a";
+  const done = m.status === "done", won = done && a.o.winner === s;
+  const kind = done ? (won ? "won" : "lost") : m.status === "live" ? "live" : "pre";
+  const sc = (done || m.status === "live") && m.score ? ` · ${m.score[s === "a" ? 0 : 1]}–${m.score[o === "a" ? 0 : 1]}` : "";
+  return `<section class="card"><div class="dotd ${done ? (won ? "won" : "lost") : ""}">${donkeySVG(done && !won ? "plain" : "gold")}
+    <div><div class="k">Donkey of the Day · ${fmtDate(day, true)}</div>
+      <div class="nm">${esc(m[s].name)} ${rankChip(p)}</div>
+      <div class="mt">v ${esc(m[o].name)} · ${pct(p)} chance${m.time ? " · " + m.time : ""}${sc}</div>
+      <div class="cap">“${esc(caption(kind, m, s, p))}”</div></div></div></section>`;
+}
+
+/* The Stable (donkeys who've won and are still in) and the Glue Factory
+   (players knocked out while the donkey). */
+function stableCard() {
+  const wins = {}, glue = [];
+  const ms = WC.matches.filter(m => m.status === "done").sort((x, y) => y.round - x.round || (y.no || 0) - (x.no || 0));
+  for (const m of ms) {
+    const a = analyse(m); if (!a || !a.o.winner) continue;
+    const s = a.modelDonkey, o = s === "a" ? "b" : "a", p = s === "a" ? a.o.pa : 1 - a.o.pa;
+    if (a.o.winner === s) { const k = norm(m[s].name); (wins[k] = wins[k] || { name: m[s].name, n: 0, low: 1 }).n++; wins[k].low = Math.min(wins[k].low, p); }
+    else glue.push({ name: m[s].name, by: m[o].name, sc: `${m.score[s === "a" ? 0 : 1]}–${m.score[o === "a" ? 0 : 1]}`, p });
+  }
+  const stable = Object.entries(wins).filter(([k]) => STATE.alive[k] && !STATE.alive[k].out).map(([, v]) => v).sort((x, y) => y.n - x.n || x.low - y.low);
+  const st = stable.length ? stable.map(v => `<span class="it" title="Won as the donkey ${v.n} time${v.n > 1 ? "s" : ""}; longest odds ${pct(v.low)}">${esc(v.name)}${v.n > 1 ? ` <b>×${v.n}</b>` : ""}</span>`).join("")
+    : `<span class="none">Empty. Not one donkey standing.</span>`;
+  const gl = glue.length ? glue.map(g => `<span class="it" title="Lost ${g.sc} to ${esc(g.by)} at ${pct(g.p)}">${esc(g.name)}</span>`).join("")
+    : `<span class="none">No glue yet.</span>`;
+  return `<section class="card"><h2>The Stable &amp; the Glue Factory</h2><div class="cardbody"><div class="sg">
+    <div class="stable"><h3>${donkeySVG("gold")} The Stable · ${stable.length}</h3><div class="sub">Donkeys who've won and are still in</div><div class="lst">${st}</div></div>
+    <div class="glue"><h3>${donkeySVG("plain")} The Glue Factory · ${glue.length}</h3><div class="sub">Donkeys sent packing, latest first</div><div class="lst">${gl}</div></div>
+  </div></div></section>`;
+}
+
 /* Shared day picker for the simpler views: same DAY as the value finder. */
 function dayPick() {
   const dated = WC.matches.filter(m => m.date);
@@ -992,17 +1113,18 @@ function viewBareback() {
   const row = m => {
     const a = analyse(m), done = m.status === "done", live = m.status === "live";
     const dk = a ? (done ? a.modelDonkey : a.donkey) : null, w = a && a.o.winner;
-    const side = s => `<span class="p ${s} ${dk === s ? "d" : ""} ${w ? (w === s ? "w" : "l") : ""}">${s === "b" && dk === s ? donkeySVG(w === s ? "gold" : "plain") : ""}<span class="nm">${esc(m[s].name)}</span>${s === "a" && dk === s ? donkeySVG(w === s ? "gold" : "plain") : ""}</span>`;
+    const dp = a ? (dk === "a" ? a.o.pa : 1 - a.o.pa) : null;
+    const side = s => `<span class="p ${s} ${dk === s ? "d" : ""} ${w ? (w === s ? "w" : "l") : ""}">${s === "b" && dk === s ? rankChip(dp) + donkeySVG(w === s ? "gold" : "plain") : ""}<span class="nm">${esc(m[s].name)}</span>${s === "a" && dk === s ? donkeySVG(w === s ? "gold" : "plain") + rankChip(dp) : ""}</span>`;
     const mid = (done || live) && m.score ? `<span class="v sc">${m.score[0]}–${m.score[1]}</span>` : `<span class="v">v</span>`;
     const r = done && w ? (w === dk ? `<span class="r dw">DONKEY WON</span>` : `<span class="r">fav won</span>`) : live ? `<span class="r"><span class="lvdot"></span> live</span>` : `<span class="r"></span>`;
     return `<div class="bb ${done && w === dk ? "dwin" : ""}"><span class="t">${m.time || ""}</span>${side("a")}${mid}${side("b")}${r}</div>`;
   };
-  let h = `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches`)}`;
+  let h = dotdCard(DAY) + `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches`)}`;
   for (const t of d.sessions) {
     const sm = d.ms.filter(m => m.time === t), st = d.tbd.filter(x => x.time === t);
     h += `<div class="sesshead">${esc((sm[0] || st[0]).session || "")} session · ${t}</div>` + sm.map(row).join("") + st.map(tbdRow).join("");
   }
-  return h + `</section>`;
+  return h + `</section>` + stableCard();
 }
 
 /* Half-donkey: one row per match, about the donkey only, with its value line,
@@ -1013,7 +1135,7 @@ function halfRow(m) {
   const done = m.status === "done", live = m.status === "live";
   const s = done ? a.modelDonkey : a.donkey, o = s === "a" ? "b" : "a", D = s === "a" ? a.A : a.B;
   const gold = !done && a.golden;
-  const who = `<div class="who">${donkeySVG(gold || (done && a.o.winner === s) ? "gold" : "plain")}<div><span class="nm">${esc(m[s].name)}</span>${thinChip(m[s])}<small>v ${esc(m[o].name)}${m.time ? " · " + m.time : ""}</small></div></div>`;
+  const who = `<div class="who">${donkeySVG(gold || (done && a.o.winner === s) ? "gold" : "plain")}<div><span class="nm">${esc(m[s].name)}</span>${thinChip(m[s])} ${rankChip(D.prob)}<small>v ${esc(m[o].name)}${m.time ? " · " + m.time : ""}</small></div></div>`;
   const ch = `<div class="ch">${pct(D.prob)}<small>DONKEY CHANCE</small></div>`;
   if (done || live) {
     const sc = m.score ? `${m.score[s === "a" ? 0 : 1]}–${m.score[o === "a" ? 0 : 1]}` : "";
@@ -1029,12 +1151,12 @@ function viewHalf() {
   const d = dayPick();
   if (!d) return `<section class="card"><div class="empty">No schedule yet.</div></section>`;
   const gold = d.ms.filter(m => { const a = analyse(m); return a && a.golden && m.status !== "done"; }).length;
-  let h = `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches${gold ? ` · ${gold} golden donkey${gold > 1 ? "s" : ""}` : ""}`)}${THIN_KEY}`;
+  let h = dotdCard(DAY) + `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches${gold ? ` · ${gold} golden donkey${gold > 1 ? "s" : ""}` : ""}`)}${THIN_KEY}`;
   for (const t of d.sessions) {
     const sm = d.ms.filter(m => m.time === t), st = d.tbd.filter(x => x.time === t);
     h += `<div class="sesshead">${esc((sm[0] || st[0]).session || "")} session · ${t}</div>` + sm.map(halfRow).join("") + st.map(tbdRow).join("");
   }
-  return h + `</section>`;
+  return h + `</section>` + stableCard();
 }
 
 /* Matches tab: the day's fixtures at a glance, then the full previous match day. */
@@ -1051,7 +1173,7 @@ function fixRow(m) {
     const right = started ? `<span class="sc">${m.score[s === "a" ? 0 : 1]}</span>`
       : a ? `<span class="p">${pct(s === "a" ? a.o.pa : 1 - a.o.pa)}</span>` : "";
     const goat = a && a.goat && !w && m.status === "upcoming" && a.fav === s;
-    return `<div class="tl ${cls}">${seedChip(p)}<span class="nm">${esc(p.name)}</span>${isD ? donkeySVG(a.golden && !w ? "gold" : "plain") : goat ? goatSVG() : ""}${right}</div>`;
+    return `<div class="tl ${cls}">${seedChip(p)}<span class="nm">${esc(p.name)}</span>${isD ? donkeySVG(a.golden && !w ? "gold" : "plain") + rankChip(s === "a" ? a.o.pa : 1 - a.o.pa) : goat ? goatSVG() : ""}${right}</div>`;
   };
   let right = "";
   if (m.status === "live") right = `<span class="live"><span class="lvdot"></span> live</span>`;
@@ -1097,7 +1219,7 @@ function viewMatches() {
   const byTime = (x, y) => (x.time || "").localeCompare(y.time || "") || (x.no || 0) - (y.no || 0);
   const list = day ? dated.filter(m => m.date === day).sort(byTime) : [];
   const title = !day ? "Tournament complete" : day === today ? "Today · " + fmtDate(day, true) : "Next up · " + fmtDate(day, true);
-  let h = tallyCard() + `<section class="card"><h2>${title}</h2><div class="cardbody">${THIN_KEY}` +
+  let h = tallyCard() + dotdCard(day) + `<section class="card"><h2>${title}</h2><div class="cardbody">${THIN_KEY}` +
     (list.length ? list.map(fixRow).join("") : `<div class="empty">No more matches.</div>`) + `</div></section>`;
 
   // The most recent match day before today, in full.
@@ -1111,7 +1233,7 @@ function viewMatches() {
   }
   h += `<section class="card"><h2>${prevDay ? (prevDay === new Date(Date.parse(today + "T12:00:00Z") - 864e5).toISOString().slice(0, 10) ? "Yesterday's results" : "Last results") + " · " + fmtDate(prevDay, true) : "Yesterday's results"}</h2><div class="cardbody">` +
     (prev.length ? sum + prev.map(fixRow).join("") : `<div class="empty">No results in yet.</div>`) + `</div></section>`;
-  return h;
+  return h + stableCard();
 }
 
 const SEC_ROUNDS = [1, 2, 3, 4], PER = { 1: 8, 2: 4, 3: 2, 4: 1 };
