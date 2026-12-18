@@ -340,7 +340,8 @@
   .modes button.on { background: var(--gold); color: #3a2a00; }
   .modes button.on small { color: #6b5200; }
   .modes button:not(.on):hover { background: rgba(255,255,255,.08); }
-  .mode-bareback #settings, .mode-bareback #tabs, .mode-half #tabs { display: none; }
+  /* Staking settings and tabs belong to the full analysis only; the other views use the saved settings. */
+  .mode-bareback #settings, .mode-bareback #tabs, .mode-half #settings, .mode-half #tabs { display: none; }
   .mode-bareback #view, .mode-half #view { margin-top: 14px; }
   /* Bareback rows */
   .bb { display: grid; grid-template-columns: 44px 1fr auto 1fr 64px; gap: 8px; align-items: center;
