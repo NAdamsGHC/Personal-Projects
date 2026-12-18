@@ -1698,11 +1698,19 @@
     "name": "Fallon Sherrock",
     "seed": "Q"
    },
+   "score": [
+    3,
+    1
+   ],
+   "avg": [
+    94.46,
+    85.28
+   ],
    "date": "2026-12-18",
    "time": "19:00",
    "session": "Evening",
    "no": 54,
-   "status": "upcoming",
+   "status": "done",
    "id": "R1-58"
   },
   {
@@ -2248,6 +2256,9 @@
   {
    "round": 2,
    "slot": 29,
+   "b": {
+    "name": "Keane Barry"
+   },
    "status": "upcoming",
    "id": "R2-29"
   },
