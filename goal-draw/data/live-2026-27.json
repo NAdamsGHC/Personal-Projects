@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-19T16:50:41Z",
+ "fetched": "2026-12-19T16:55:46Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -1985,10 +1985,12 @@
    "time": "15:00",
    "team1": "Leeds United",
    "team2": "Fulham",
-   "live": [
-    1,
-    0
-   ]
+   "score": {
+    "ft": [
+     2,
+     0
+    ]
+   }
   },
   {
    "round": "Matchday 16",
@@ -1996,10 +1998,12 @@
    "time": "15:00",
    "team1": "Manchester City",
    "team2": "Hull City",
-   "live": [
-    2,
-    0
-   ]
+   "score": {
+    "ft": [
+     2,
+     1
+    ]
+   }
   },
   {
    "round": "Matchday 16",
