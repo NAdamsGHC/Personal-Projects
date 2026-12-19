@@ -2136,6 +2136,10 @@
    "b": {
     "name": "Callan Rydz"
    },
+   "date": "2026-12-21",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 73,
    "status": "upcoming",
    "id": "R2-7"
   },
@@ -2149,6 +2153,10 @@
    "b": {
     "name": "Ricardo Pietreczko"
    },
+   "date": "2026-12-21",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 74,
    "status": "upcoming",
    "id": "R2-8"
   },
@@ -2162,6 +2170,10 @@
    "b": {
     "name": "Bradley Brooks"
    },
+   "date": "2026-12-21",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 75,
    "status": "upcoming",
    "id": "R2-9"
   },
@@ -2175,6 +2187,10 @@
    "b": {
     "name": "Ritchie Edhouse"
    },
+   "date": "2026-12-21",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 76,
    "status": "upcoming",
    "id": "R2-10"
   },
@@ -2187,6 +2203,10 @@
    "b": {
     "name": "Charlie Manby"
    },
+   "date": "2026-12-21",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 77,
    "status": "upcoming",
    "id": "R2-11"
   },
@@ -2218,6 +2238,10 @@
     "name": "Archie Self",
     "seed": "Q"
    },
+   "date": "2026-12-21",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 78,
    "status": "upcoming",
    "id": "R2-13"
   },
@@ -2249,6 +2273,10 @@
    "b": {
     "name": "Karel Sedláček"
    },
+   "date": "2026-12-21",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 79,
    "status": "upcoming",
    "id": "R2-15"
   },
@@ -2263,6 +2291,10 @@
     "name": "Christian Perez",
     "seed": "Q"
    },
+   "date": "2026-12-21",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 80,
    "status": "upcoming",
    "id": "R2-16"
   },
@@ -2667,118 +2699,6 @@
   }
  ],
  "tbdSessions": [
-  {
-   "date": "2026-12-21",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 73,
-   "round": 2
-  },
-  {
-   "date": "2026-12-21",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 74,
-   "round": 2
-  },
-  {
-   "date": "2026-12-21",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 75,
-   "round": 2
-  },
-  {
-   "date": "2026-12-21",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 76,
-   "round": 2
-  },
-  {
-   "date": "2026-12-21",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 77,
-   "round": 2
-  },
-  {
-   "date": "2026-12-21",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 78,
-   "round": 2
-  },
-  {
-   "date": "2026-12-21",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 79,
-   "round": 2
-  },
-  {
-   "date": "2026-12-21",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 80,
-   "round": 2
-  },
-  {
-   "date": "2026-12-22",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 81,
-   "round": 2
-  },
-  {
-   "date": "2026-12-22",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 82,
-   "round": 2
-  },
-  {
-   "date": "2026-12-22",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 83,
-   "round": 2
-  },
-  {
-   "date": "2026-12-22",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 84,
-   "round": 2
-  },
-  {
-   "date": "2026-12-22",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 85,
-   "round": 2
-  },
-  {
-   "date": "2026-12-22",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 86,
-   "round": 2
-  },
-  {
-   "date": "2026-12-22",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 87,
-   "round": 2
-  },
-  {
-   "date": "2026-12-22",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 88,
-   "round": 2
-  },
   {
    "date": "2026-12-23",
    "time": "12:30",
