@@ -510,6 +510,10 @@
     3,
     0
    ],
+   "avg": [
+    92.34,
+    89.43
+   ],
    "date": "2026-12-19",
    "time": "19:00",
    "session": "Evening",
@@ -2109,6 +2113,9 @@
    "a": {
     "name": "Rob Cross",
     "seed": "24"
+   },
+   "b": {
+    "name": "Ricardo Pietreczko"
    },
    "status": "upcoming",
    "id": "R2-8"
