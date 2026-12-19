@@ -1837,6 +1837,10 @@
     2,
     3
    ],
+   "avg": [
+    84.54,
+    85.88
+   ],
    "date": "2026-12-19",
    "time": "19:00",
    "session": "Evening",
@@ -2389,6 +2393,10 @@
    "a": {
     "name": "Ryan Joyce",
     "seed": "27"
+   },
+   "b": {
+    "name": "Nitin Kumar",
+    "seed": "Q"
    },
    "status": "upcoming",
    "id": "R2-30"
