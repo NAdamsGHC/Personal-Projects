@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-19T16:45:36Z",
+ "fetched": "2026-12-19T16:50:41Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -1972,10 +1972,12 @@
    "time": "15:00",
    "team1": "AFC Bournemouth",
    "team2": "Coventry City",
-   "live": [
-    1,
-    0
-   ]
+   "score": {
+    "ft": [
+     1,
+     1
+    ]
+   }
   },
   {
    "round": "Matchday 16",
