@@ -2147,6 +2147,9 @@
    "time": "19:00",
    "session": "Evening",
    "no": 70,
+   "sets": [
+    "2-3"
+   ],
    "status": "upcoming",
    "id": "R2-5"
   },
