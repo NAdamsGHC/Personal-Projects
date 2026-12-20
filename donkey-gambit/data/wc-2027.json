@@ -2305,11 +2305,19 @@
     "name": "Ricky Evans",
     "seed": "Q"
    },
+   "score": [
+    3,
+    0
+   ],
+   "avg": [
+    89.56,
+    88.19
+   ],
    "date": "2026-12-20",
    "time": "19:00",
    "session": "Evening",
    "no": 72,
-   "status": "upcoming",
+   "status": "done",
    "id": "R2-12"
   },
   {
@@ -2724,6 +2732,10 @@
   {
    "round": 3,
    "slot": 6,
+   "b": {
+    "name": "Jermaine Wattimena",
+    "seed": "20"
+   },
    "status": "upcoming",
    "id": "R3-6"
   },
