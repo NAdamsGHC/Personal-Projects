@@ -2035,15 +2035,20 @@
     "name": "Adam Sevada",
     "seed": "Q"
    },
+   "score": [
+    3,
+    0
+   ],
    "date": "2026-12-20",
    "time": "19:00",
    "session": "Evening",
    "no": 71,
    "sets": [
     "3-0",
-    "3-0"
+    "3-0",
+    "3-2"
    ],
-   "status": "upcoming",
+   "status": "done",
    "id": "R2-1"
   },
   {
