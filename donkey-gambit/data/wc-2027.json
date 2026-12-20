@@ -2052,11 +2052,24 @@
    "b": {
     "name": "Scott Williams"
    },
+   "score": [
+    0,
+    3
+   ],
+   "avg": [
+    96.34,
+    93.85
+   ],
    "date": "2026-12-20",
    "time": "12:30",
    "session": "Afternoon",
    "no": 68,
-   "status": "upcoming",
+   "sets": [
+    "1-3",
+    "1-3",
+    "2-3"
+   ],
+   "status": "done",
    "id": "R2-2"
   },
   {
@@ -2069,14 +2082,25 @@
    "b": {
     "name": "Ian White"
    },
+   "score": [
+    3,
+    1
+   ],
+   "avg": [
+    88.08,
+    88.76
+   ],
    "date": "2026-12-20",
    "time": "12:30",
    "session": "Afternoon",
    "no": 65,
    "sets": [
-    "3-0"
+    "3-0",
+    "1-3",
+    "3-2",
+    "3-2"
    ],
-   "status": "upcoming",
+   "status": "done",
    "id": "R2-3"
   },
   {
@@ -2122,11 +2146,26 @@
    "b": {
     "name": "Jeffrey de Graaf"
    },
+   "score": [
+    3,
+    2
+   ],
+   "avg": [
+    99.12,
+    91.79
+   ],
    "date": "2026-12-20",
    "time": "12:30",
    "session": "Afternoon",
    "no": 67,
-   "status": "upcoming",
+   "sets": [
+    "2-3",
+    "3-0",
+    "2-3",
+    "3-0",
+    "3-0"
+   ],
+   "status": "done",
    "id": "R2-6"
   },
   {
@@ -2259,11 +2298,25 @@
     "name": "Haruki Muramatsu",
     "seed": "Q"
    },
+   "score": [
+    3,
+    1
+   ],
+   "avg": [
+    92.6,
+    90.11
+   ],
    "date": "2026-12-20",
    "time": "12:30",
    "session": "Afternoon",
    "no": 66,
-   "status": "upcoming",
+   "sets": [
+    "3-0",
+    "1-3",
+    "3-1",
+    "3-2"
+   ],
+   "status": "done",
    "id": "R2-14"
   },
   {
@@ -2577,18 +2630,29 @@
   {
    "round": 3,
    "slot": 1,
+   "b": {
+    "name": "Scott Williams"
+   },
    "status": "upcoming",
    "id": "R3-1"
   },
   {
    "round": 3,
    "slot": 2,
+   "a": {
+    "name": "Cor Dekker",
+    "seed": "Q"
+   },
    "status": "upcoming",
    "id": "R3-2"
   },
   {
    "round": 3,
    "slot": 3,
+   "b": {
+    "name": "Jack Drayton",
+    "seed": "Q"
+   },
    "status": "upcoming",
    "id": "R3-3"
   },
@@ -2613,6 +2677,10 @@
   {
    "round": 3,
    "slot": 7,
+   "b": {
+    "name": "Andrew Gilding",
+    "seed": "28"
+   },
    "status": "upcoming",
    "id": "R3-7"
   },
