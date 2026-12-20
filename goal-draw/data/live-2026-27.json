@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-19T19:21:09Z",
+ "fetched": "2026-12-20T16:15:48Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2023,21 +2023,39 @@
    "date": "2026-12-20",
    "time": "14:00",
    "team1": "Brighton & Hove Albion",
-   "team2": "Ipswich Town"
+   "team2": "Ipswich Town",
+   "score": {
+    "ft": [
+     4,
+     0
+    ]
+   }
   },
   {
    "round": "Matchday 16",
    "date": "2026-12-20",
    "time": "14:00",
    "team1": "Nottingham Forest",
-   "team2": "Everton"
+   "team2": "Everton",
+   "score": {
+    "ft": [
+     2,
+     1
+    ]
+   }
   },
   {
    "round": "Matchday 16",
    "date": "2026-12-20",
    "time": "14:00",
    "team1": "Sunderland",
-   "team2": "Crystal Palace"
+   "team2": "Crystal Palace",
+   "score": {
+    "ft": [
+     2,
+     2
+    ]
+   }
   },
   {
    "round": "Matchday 16",
