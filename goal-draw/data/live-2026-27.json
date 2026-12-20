@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-20T17:45:26Z",
+ "fetched": "2026-12-20T18:25:41Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2063,10 +2063,12 @@
    "time": "16:30",
    "team1": "Arsenal",
    "team2": "Manchester United",
-   "live": [
-    3,
-    2
-   ]
+   "score": {
+    "ft": [
+     3,
+     2
+    ]
+   }
   },
   {
    "round": "Matchday 16",
