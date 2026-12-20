@@ -2137,9 +2137,9 @@
     "name": "Callan Rydz"
    },
    "date": "2026-12-21",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 73,
+   "time": "19:00",
+   "session": "Evening",
+   "no": 80,
    "status": "upcoming",
    "id": "R2-7"
   },
@@ -2156,7 +2156,7 @@
    "date": "2026-12-21",
    "time": "12:30",
    "session": "Afternoon",
-   "no": 74,
+   "no": 76,
    "status": "upcoming",
    "id": "R2-8"
   },
@@ -2171,9 +2171,9 @@
     "name": "Bradley Brooks"
    },
    "date": "2026-12-21",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 75,
+   "time": "19:00",
+   "session": "Evening",
+   "no": 79,
    "status": "upcoming",
    "id": "R2-9"
   },
@@ -2190,7 +2190,7 @@
    "date": "2026-12-21",
    "time": "12:30",
    "session": "Afternoon",
-   "no": 76,
+   "no": 73,
    "status": "upcoming",
    "id": "R2-10"
   },
@@ -2204,9 +2204,9 @@
     "name": "Charlie Manby"
    },
    "date": "2026-12-21",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 77,
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 75,
    "status": "upcoming",
    "id": "R2-11"
   },
@@ -2276,7 +2276,7 @@
    "date": "2026-12-21",
    "time": "19:00",
    "session": "Evening",
-   "no": 79,
+   "no": 77,
    "status": "upcoming",
    "id": "R2-15"
   },
@@ -2292,9 +2292,9 @@
     "seed": "Q"
    },
    "date": "2026-12-21",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 80,
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 74,
    "status": "upcoming",
    "id": "R2-16"
   },
