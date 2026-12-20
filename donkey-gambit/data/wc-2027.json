@@ -2117,6 +2117,10 @@
     3,
     1
    ],
+   "avg": [
+    100.3,
+    94.03
+   ],
    "date": "2026-12-20",
    "time": "19:00",
    "session": "Evening",
@@ -2652,6 +2656,10 @@
    "a": {
     "name": "Cor Dekker",
     "seed": "Q"
+   },
+   "b": {
+    "name": "Kevin Doets",
+    "seed": "17"
    },
    "status": "upcoming",
    "id": "R3-2"
