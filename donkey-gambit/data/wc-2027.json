@@ -2039,6 +2039,10 @@
     3,
     0
    ],
+   "avg": [
+    96.09,
+    87.84
+   ],
    "date": "2026-12-20",
    "time": "19:00",
    "session": "Evening",
@@ -2668,6 +2672,10 @@
   {
    "round": 3,
    "slot": 1,
+   "a": {
+    "name": "Luke Littler",
+    "seed": "1"
+   },
    "b": {
     "name": "Scott Williams"
    },
