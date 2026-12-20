@@ -2073,6 +2073,9 @@
    "time": "12:30",
    "session": "Afternoon",
    "no": 65,
+   "sets": [
+    "3-0"
+   ],
    "status": "upcoming",
    "id": "R2-3"
   },
