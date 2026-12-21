@@ -2377,11 +2377,19 @@
     "name": "Archie Self",
     "seed": "Q"
    },
+   "score": [
+    2,
+    3
+   ],
+   "avg": [
+    96.13,
+    96.0
+   ],
    "date": "2026-12-21",
    "time": "19:00",
    "session": "Evening",
    "no": 78,
-   "status": "upcoming",
+   "status": "done",
    "id": "R2-13"
   },
   {
@@ -2826,6 +2834,10 @@
   {
    "round": 3,
    "slot": 7,
+   "a": {
+    "name": "Archie Self",
+    "seed": "Q"
+   },
    "b": {
     "name": "Andrew Gilding",
     "seed": "28"
