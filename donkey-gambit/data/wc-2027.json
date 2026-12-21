@@ -2271,6 +2271,10 @@
     3,
     0
    ],
+   "avg": [
+    98.58,
+    90.79
+   ],
    "date": "2026-12-21",
    "time": "19:00",
    "session": "Evening",
@@ -2828,6 +2832,10 @@
   {
    "round": 3,
    "slot": 5,
+   "a": {
+    "name": "Luke Humphries",
+    "seed": "4"
+   },
    "b": {
     "name": "Ritchie Edhouse"
    },
