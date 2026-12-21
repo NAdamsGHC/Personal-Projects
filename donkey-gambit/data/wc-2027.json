@@ -2267,11 +2267,20 @@
    "b": {
     "name": "Bradley Brooks"
    },
+   "score": [
+    3,
+    0
+   ],
    "date": "2026-12-21",
    "time": "19:00",
    "session": "Evening",
    "no": 79,
-   "status": "upcoming",
+   "sets": [
+    "3-0",
+    "3-2",
+    "3-0"
+   ],
+   "status": "done",
    "id": "R2-9"
   },
   {
@@ -2389,6 +2398,13 @@
    "time": "19:00",
    "session": "Evening",
    "no": 78,
+   "sets": [
+    "3-2",
+    "1-3",
+    "3-1",
+    "0-3",
+    "2-4"
+   ],
    "status": "done",
    "id": "R2-13"
   },
