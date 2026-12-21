@@ -2241,6 +2241,10 @@
    "time": "12:30",
    "session": "Afternoon",
    "no": 76,
+   "sets": [
+    "3-2",
+    "3-2"
+   ],
    "status": "upcoming",
    "id": "R2-8"
   },
@@ -2271,11 +2275,26 @@
    "b": {
     "name": "Ritchie Edhouse"
    },
+   "score": [
+    2,
+    3
+   ],
+   "avg": [
+    95.21,
+    95.48
+   ],
    "date": "2026-12-21",
    "time": "12:30",
    "session": "Afternoon",
    "no": 73,
-   "status": "upcoming",
+   "sets": [
+    "3-2",
+    "1-3",
+    "1-3",
+    "3-1",
+    "1-3"
+   ],
+   "status": "done",
    "id": "R2-10"
   },
   {
@@ -2287,11 +2306,25 @@
    "b": {
     "name": "Charlie Manby"
    },
+   "score": [
+    3,
+    1
+   ],
+   "avg": [
+    94.95,
+    94.38
+   ],
    "date": "2026-12-21",
    "time": "12:30",
    "session": "Afternoon",
    "no": 75,
-   "status": "upcoming",
+   "sets": [
+    "3-2",
+    "1-3",
+    "3-1",
+    "3-0"
+   ],
+   "status": "done",
    "id": "R2-11"
   },
   {
@@ -2402,11 +2435,25 @@
     "name": "Christian Perez",
     "seed": "Q"
    },
+   "score": [
+    3,
+    1
+   ],
+   "avg": [
+    93.76,
+    84.28
+   ],
    "date": "2026-12-21",
    "time": "12:30",
    "session": "Afternoon",
    "no": 74,
-   "status": "upcoming",
+   "sets": [
+    "3-0",
+    "1-3",
+    "3-2",
+    "3-2"
+   ],
+   "status": "done",
    "id": "R2-16"
   },
   {
@@ -2731,12 +2778,18 @@
   {
    "round": 3,
    "slot": 5,
+   "b": {
+    "name": "Ritchie Edhouse"
+   },
    "status": "upcoming",
    "id": "R3-5"
   },
   {
    "round": 3,
    "slot": 6,
+   "a": {
+    "name": "Adam Gawlas"
+   },
    "b": {
     "name": "Jermaine Wattimena",
     "seed": "20"
@@ -2757,6 +2810,10 @@
   {
    "round": 3,
    "slot": 8,
+   "b": {
+    "name": "Krzysztof Ratajski",
+    "seed": "21"
+   },
    "status": "upcoming",
    "id": "R3-8"
   },
