@@ -1,8 +1,218 @@
 {
  "source": "DartsOrakel Beat the Odds: best bookmaker price per player",
  "url": "https://dartsorakel.com/beat-the-odds",
- "asOf": "2026-12-18T19:30Z",
+ "asOf": "2026-12-21T08:44Z",
  "matches": [
+  {
+   "a": "Wessel Nijman",
+   "b": "Max Hopp",
+   "pa": "1/7",
+   "pb": "4/1"
+  },
+  {
+   "a": "Niels Zonneveld",
+   "b": "Paolo Nebrida",
+   "pa": "1/8",
+   "pb": "9/2"
+  },
+  {
+   "a": "Gary Anderson",
+   "b": "Michael Smith",
+   "pa": "8/15",
+   "pb": "11/8"
+  },
+  {
+   "a": "Joe Hunt",
+   "b": "Archie Self",
+   "pa": "5/4",
+   "pb": "4/7"
+  },
+  {
+   "a": "Ross Smith",
+   "b": "Rob Owen",
+   "pa": "1/6",
+   "pb": "7/2"
+  },
+  {
+   "a": "Adam Gawlas",
+   "b": "Charlie Manby",
+   "pa": "13/8",
+   "pb": "4/9"
+  },
+  {
+   "a": "Daryl Gurney",
+   "b": "Mensur Suljovic",
+   "pa": "1/1",
+   "pb": "8/11"
+  },
+  {
+   "a": "Dirk van Duijvenbode",
+   "b": "Raymond van Barneveld",
+   "pa": "2/7",
+   "pb": "5/2"
+  },
+  {
+   "a": "Stephen Bunting",
+   "b": "Lukas Wenig",
+   "pa": "1/5",
+   "pb": "10/3"
+  },
+  {
+   "a": "Luke Humphries",
+   "b": "Bradley Brooks",
+   "pa": "1/8",
+   "pb": "9/2"
+  },
+  {
+   "a": "Raymond Smith",
+   "b": "Alan Soutar",
+   "pa": "10/11",
+   "pb": "4/5"
+  },
+  {
+   "a": "Niko Springer",
+   "b": "Ryuta Arihara",
+   "pa": "1/4",
+   "pb": "11/4"
+  },
+  {
+   "a": "Gian van Veen",
+   "b": "Henry Coates",
+   "pa": "2/5",
+   "pb": "7/4"
+  },
+  {
+   "a": "Martin Schindler",
+   "b": "Karel Sedlacek",
+   "pa": "2/5",
+   "pb": "7/4"
+  },
+  {
+   "a": "Ryan Searle",
+   "b": "Cameron Crabtree",
+   "pa": "2/7",
+   "pb": "5/2"
+  },
+  {
+   "a": "William O’Connor",
+   "b": "Ritchie Edhouse",
+   "pa": "4/11",
+   "pb": "2/1"
+  },
+  {
+   "a": "Michael van Gerwen",
+   "b": "Keane Barry",
+   "pa": "2/9",
+   "pb": "3/1"
+  },
+  {
+   "a": "Damon Heta",
+   "b": "Dave Chisnall",
+   "pa": "2/5",
+   "pb": "7/4"
+  },
+  {
+   "a": "Krzysztof Ratajski",
+   "b": "Christian Perez",
+   "pa": "1/6",
+   "pb": "7/2"
+  },
+  {
+   "a": "Danny Noppert",
+   "b": "Justin Hood",
+   "pa": "4/6",
+   "pb": "11/10"
+  },
+  {
+   "a": "Ryan Joyce",
+   "b": "Nitin Kumar",
+   "pa": "1/7",
+   "pb": "4/1"
+  },
+  {
+   "a": "Rob Cross",
+   "b": "Ricardo Pietreczko",
+   "pa": "2/7",
+   "pb": "5/2"
+  },
+  {
+   "a": "Nathan Aspinall",
+   "b": "Callan Rydz",
+   "pa": "2/7",
+   "pb": "5/2"
+  },
+  {
+   "a": "Luke Woodhouse",
+   "b": "Man Lok Leung",
+   "pa": "1/6",
+   "pb": "7/2"
+  },
+  {
+   "a": "Beau Greaves",
+   "b": "Jack Drayton",
+   "pa": "2/5",
+   "pb": "7/4"
+  },
+  {
+   "a": "Cor Dekker",
+   "b": "Kevin Doets",
+   "pa": "5/1",
+   "pb": "1/9"
+  },
+  {
+   "a": "Luke Littler",
+   "b": "Scott Williams",
+   "pa": "1/20",
+   "pb": "8/1"
+  },
+  {
+   "a": "Joe Cullen",
+   "b": "Scott Williams",
+   "pa": "1/1",
+   "pb": "8/11"
+  },
+  {
+   "a": "Jack Drayton",
+   "b": "Jeffrey de Graaf",
+   "pa": "6/4",
+   "pb": "1/2"
+  },
+  {
+   "a": "Luke Littler",
+   "b": "Adam Sevada",
+   "pa": "1/25",
+   "pb": "9/1"
+  },
+  {
+   "a": "Beau Greaves",
+   "b": "Gabriel Clemens",
+   "pa": "1/2",
+   "pb": "6/4"
+  },
+  {
+   "a": "Cor Dekker",
+   "b": "Ian White",
+   "pa": "10/11",
+   "pb": "4/5"
+  },
+  {
+   "a": "Andrew Gilding",
+   "b": "Haruki Muramatsu",
+   "pa": "4/11",
+   "pb": "2/1"
+  },
+  {
+   "a": "Kevin Doets",
+   "b": "Connor Scutt",
+   "pa": "1/3",
+   "pb": "9/4"
+  },
+  {
+   "a": "Jermaine Wattimena",
+   "b": "Ricky Evans",
+   "pa": "2/5",
+   "pb": "7/4"
+  },
   {
    "a": "Mickey Mansell",
    "b": "Cameron Crabtree",
@@ -74,138 +284,6 @@
    "b": "Ben Robb",
    "pa": "1/7",
    "pb": "4/1"
-  },
-  {
-   "a": "Joe Cullen",
-   "b": "Scott Williams",
-   "pa": "1/1",
-   "pb": "8/11"
-  },
-  {
-   "a": "Jack Drayton",
-   "b": "Jeffrey de Graaf",
-   "pa": "6/4",
-   "pb": "1/2"
-  },
-  {
-   "a": "Wessel Nijman",
-   "b": "Max Hopp",
-   "pa": "1/6",
-   "pb": "7/2"
-  },
-  {
-   "a": "Luke Littler",
-   "b": "Adam Sevada",
-   "pa": "1/25",
-   "pb": "9/1"
-  },
-  {
-   "a": "Beau Greaves",
-   "b": "Gabriel Clemens",
-   "pa": "1/2",
-   "pb": "6/4"
-  },
-  {
-   "a": "Cor Dekker",
-   "b": "Ian White",
-   "pa": "5/6",
-   "pb": "5/6"
-  },
-  {
-   "a": "Niels Zonneveld",
-   "b": "Paolo Nebrida",
-   "pa": "1/8",
-   "pb": "9/2"
-  },
-  {
-   "a": "Andrew Gilding",
-   "b": "Haruki Muramatsu",
-   "pa": "1/3",
-   "pb": "9/4"
-  },
-  {
-   "a": "Gary Anderson",
-   "b": "Michael Smith",
-   "pa": "8/15",
-   "pb": "11/8"
-  },
-  {
-   "a": "Joe Hunt",
-   "b": "Archie Self",
-   "pa": "5/4",
-   "pb": "4/7"
-  },
-  {
-   "a": "Ross Smith",
-   "b": "Rob Owen",
-   "pa": "1/7",
-   "pb": "4/1"
-  },
-  {
-   "a": "Kevin Doets",
-   "b": "Connor Scutt",
-   "pa": "1/4",
-   "pb": "11/4"
-  },
-  {
-   "a": "Adam Gawlas",
-   "b": "Charlie Manby",
-   "pa": "13/8",
-   "pb": "4/9"
-  },
-  {
-   "a": "Daryl Gurney",
-   "b": "Mensur Suljovic",
-   "pa": "1/1",
-   "pb": "8/11"
-  },
-  {
-   "a": "Dirk van Duijvenbode",
-   "b": "Raymond van Barneveld",
-   "pa": "2/7",
-   "pb": "5/2"
-  },
-  {
-   "a": "Stephen Bunting",
-   "b": "Lukas Wenig",
-   "pa": "1/5",
-   "pb": "10/3"
-  },
-  {
-   "a": "Luke Humphries",
-   "b": "Bradley Brooks",
-   "pa": "1/8",
-   "pb": "9/2"
-  },
-  {
-   "a": "Raymond Smith",
-   "b": "Alan Soutar",
-   "pa": "4/5",
-   "pb": "10/11"
-  },
-  {
-   "a": "Jermaine Wattimena",
-   "b": "Ricky Evans",
-   "pa": "2/5",
-   "pb": "7/4"
-  },
-  {
-   "a": "Niko Springer",
-   "b": "Ryuta Arihara",
-   "pa": "2/7",
-   "pb": "5/2"
-  },
-  {
-   "a": "Gian van Veen",
-   "b": "Henry Coates",
-   "pa": "1/2",
-   "pb": "6/4"
-  },
-  {
-   "a": "Martin Schindler",
-   "b": "Karel Sedlacek",
-   "pa": "1/2",
-   "pb": "6/4"
   }
  ]
 }
