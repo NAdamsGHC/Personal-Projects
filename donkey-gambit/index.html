@@ -253,6 +253,8 @@
   .tl.l .sc { color: var(--muted); }
   .fxright { text-align: right; min-width: 64px; font-size: 11px; color: var(--muted); }
   .fxright .vs { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .fxsets { font-size: 10.5px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+  .estnote { padding: 10px 16px 12px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); }
   .fxright .dc { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .4px; color: #3a2a00;
     background: var(--gold); border-radius: 5px; padding: 2px 6px; }
   .fxright .live { color: var(--red); font-weight: 700; }
@@ -963,7 +965,7 @@ function matchCard(m, fold) {
   };
   const mid = done && m.score
     ? `<div class="mid"><div class="sc">${m.score[0]}–${m.score[1]}</div><div class="bo">${m.status === "live" ? '<span class="lvdot"></span> in play' : "sets"}</div></div>`
-    : `<div class="mid"><div class="pc">${m.time ? m.time : "v"}</div><div class="bo">${m.date ? fmtDate(m.date) : ""}</div></div>`;
+    : `<div class="mid"><div class="pc">${m.time ? whenLabel(m) : "v"}</div><div class="bo">${m.date ? fmtDate(m.date) : ""}</div></div>`;
   const flip = a.o.pa < 0.5;
   const bar = `<div class="pbar ${flip ? "flip" : ""}"><i class="a" style="width:${(100 * a.o.pa).toFixed(1)}%"></i><i class="b" style="width:${(100 - 100 * a.o.pa).toFixed(1)}%"></i></div>`;
   const pbox = (s) => {
@@ -1174,7 +1176,7 @@ function dotdCard(day) {
   return `<section class="card"><div class="dotd ${done ? (won ? "won" : "lost") : ""}">${donkeySVG(done && !won ? "plain" : "gold")}
     <div><div class="k">Donkey of the Day · ${fmtDate(day, true)}</div>
       <div class="nm">${esc(m[s].name)} ${rankChip(p)}</div>
-      <div class="mt">v ${esc(m[o].name)} · ${pct(p)} chance${m.time ? " · " + m.time : ""}${sc}</div>
+      <div class="mt">v ${esc(m[o].name)} · ${pct(p)} chance${m.time ? " · " + whenLabel(m) : ""}${sc}</div>
       <div class="cap">“${esc(caption(kind, m, s, p))}”</div></div></div></section>`;
 }
 
@@ -1243,7 +1245,7 @@ function viewBareback() {
     const side = s => `<span class="p ${s} ${dk === s ? "d" : ""} ${w ? (w === s ? "w" : "l") : ""}">${s === "b" && dk === s ? rankChip(dp) + donkeySVG(w === s ? "gold" : "plain") : ""}<span class="nm">${esc(m[s].name)}</span>${s === "a" && dk === s ? donkeySVG(w === s ? "gold" : "plain") + rankChip(dp) : ""}</span>`;
     const mid = (done || live) && m.score ? `<span class="v sc">${m.score[0]}–${m.score[1]}</span>` : `<span class="v">v</span>`;
     const r = done && w ? (w === dk ? `<span class="r dw">DONKEY WON</span>` : `<span class="r">fav won</span>`) : live ? `<span class="r"><span class="lvdot"></span> live</span>` : `<span class="r"></span>`;
-    return `<div class="bb ${done && w === dk ? "dwin" : ""}"><span class="t">${m.time || ""}</span>${side("a")}${mid}${side("b")}${r}</div>`;
+    return `<div class="bb ${done && w === dk ? "dwin" : ""}"><span class="t">${whenLabel(m)}</span>${side("a")}${mid}${side("b")}${r}</div>`;
   };
   let h = dotdCard(DAY) + `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches`)}`;
   for (const t of d.sessions) {
@@ -1261,7 +1263,7 @@ function halfRow(m) {
   const done = m.status === "done", live = m.status === "live";
   const s = done ? a.modelDonkey : a.donkey, o = s === "a" ? "b" : "a", D = s === "a" ? a.A : a.B;
   const gold = !done && a.golden;
-  const who = `<div class="who">${donkeySVG(gold || (done && a.o.winner === s) ? "gold" : "plain")}<div><span class="nm">${esc(m[s].name)}</span>${thinChip(m[s])} ${rankChip(D.prob)}<small>v ${esc(m[o].name)}${m.time ? " · " + m.time : ""}</small></div></div>`;
+  const who = `<div class="who">${donkeySVG(gold || (done && a.o.winner === s) ? "gold" : "plain")}<div><span class="nm">${esc(m[s].name)}</span>${thinChip(m[s])} ${rankChip(D.prob)}<small>v ${esc(m[o].name)}${m.time ? " · " + whenLabel(m) : ""}</small></div></div>`;
   const ch = `<div class="ch">${pct(D.prob)}<small>DONKEY CHANCE</small></div>`;
   if (done || live) {
     const sc = m.score ? `${m.score[s === "a" ? 0 : 1]}–${m.score[o === "a" ? 0 : 1]}` : "";
@@ -1307,8 +1309,8 @@ function fixRow(m) {
   else if (a && a.any) { const X = a.golden ? (a.donkey === "a" ? a.A : a.B) : (a.fav === "a" ? a.A : a.B); right = `<span class="dc">${a.golden ? "" : "GOAT "}BET ${pct(SET.kelly * X.kelly, 1)}</span>${SET.bank > 0 ? `<br><span>${money(X.stake)}</span>` : ""}`; }
   else right = `<span class="vs">v</span>`;
   return `<div class="fixrow ${a && a.any && m.status === "upcoming" ? "golden" : ""}" data-match="${m.id}">
-    <div class="fxtime">${m.time || ""}<br><span class="stage">${rd.key}</span></div>
-    <div class="teams2">${line("a")}${line("b")}</div>
+    <div class="fxtime">${whenLabel(m)}<br><span class="stage">${rd.key}</span></div>
+    <div class="teams2">${line("a")}${line("b")}${started && (m.sets || m.avg) ? `<div class="fxsets">${m.sets ? "Sets " + m.sets.join(" · ") : ""}${m.sets && m.avg ? " · " : ""}${m.avg && m.avg[0] ? `avg ${m.avg[0]} v ${m.avg[1]}` : ""}</div>` : ""}</div>
     <div class="fxright">${right}</div></div>`;
 }
 /* Every finished match, scored against who the model had as the donkey going in. */
@@ -1337,28 +1339,85 @@ function tallyCard() {
       <div class="stat"><div class="n">${t.played ? t.exp.toFixed(1) : "–"}</div><div class="l">MODEL EXPECTED</div></div>
     </div>${up}</div></section>`;
 }
+/* Estimated start times (22 Dec 2026: Nathaniel wants it as a "who's on when"
+   companion too). Wikipedia gives only each session's start (12:30 / 19:00)
+   and the order of play; each match starts when the one before finishes, so
+   nobody publishes exact times. Estimate: the session start, then each earlier
+   match takes SET_MIN a set plus WALKON_MIN for the walk-ons: the sets actually
+   played once finished, the sets still expected while live (timed from now),
+   the expected sets before it starts. A match whose estimate has passed but
+   hasn't started is shown as "next". */
+const SET_MIN = 12.5, WALKON_MIN = 10;
+let EST = {};
+const hm = t => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
+const clock = mins => { mins = Math.round(mins / 5) * 5; return String(Math.floor(mins / 60) % 24).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0"); };
+function expSets(m, round) {
+  const bo = STATE.rounds[round].bestOf;
+  let pa = 0.6;
+  if (m && m.a && m.b) { const a = analyse(m); if (a) pa = a.A.pv; }
+  return scoresFor(pa, bo).reduce((t, x) => t + x.pr * (x.a + x.b), 0);
+}
+function buildEst() {
+  EST = {};
+  if (!WC || !STATE) return;
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+  const now = hm(new Date().toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hour12: false }));
+  const items = WC.matches.filter(m => m.date && m.time).map(m => ({ id: m.id, m, date: m.date, time: m.time, no: m.no || 0, round: m.round }))
+    .concat((WC.tbdSessions || []).map(x => ({ id: "T" + x.no, m: null, date: x.date, time: x.time, no: x.no, round: x.round })));
+  const groups = {};
+  for (const x of items) (groups[x.date + " " + x.time] = groups[x.date + " " + x.time] || []).push(x);
+  for (const g of Object.values(groups)) {
+    g.sort((x, y) => x.no - y.no);
+    let t = hm(g[0].time), prevStarted = true;
+    g.forEach((x, i) => {
+      const m = x.m, st = m ? m.status : "upcoming", isToday = x.date === today;
+      let next = false;
+      if (st === "upcoming" && isToday && i > 0 && prevStarted && t < now) { t = now; next = true; }
+      EST[x.id] = { min: t, first: i === 0, next };
+      const played = m && m.score ? m.score[0] + m.score[1] : 0;
+      if (st === "done") t += played * SET_MIN + WALKON_MIN;
+      else if (st === "live") t = Math.max(t, isToday ? now : t) + Math.max(0.5, expSets(m, x.round) - played - 0.5) * SET_MIN + WALKON_MIN;
+      else t += expSets(m, x.round) * SET_MIN + WALKON_MIN;
+      prevStarted = st !== "upcoming";
+    });
+  }
+}
+// The time to show for a match: session start for the opener, "~13:25" after.
+function whenLabel(m) {
+  if (!m || !m.time) return "";
+  const e = EST[m.id];
+  if (!e || e.first) return m.time;
+  if (e.next) return "Next";
+  return "~" + clock(e.min);
+}
+const tbdFix = x => `<div class="fixrow"><div class="fxtime">${whenLabel({ id: "T" + x.no, time: x.time })}<br><span class="stage">${STATE.rounds[x.round] ? STATE.rounds[x.round].key : ""}</span></div>
+  <div class="teams2"><div class="tl"><span class="nm" style="color:#9aa9a1;font-style:italic;font-weight:500">Players to be decided</span></div></div><div class="fxright"></div></div>`;
+
 function viewMatches() {
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
-  const dated = WC.matches.filter(m => m.date);
-  const days = [...new Set(dated.map(m => m.date))].sort();
-  let day = days.includes(today) ? today : days.find(d => d > today);
-  const byTime = (x, y) => (x.time || "").localeCompare(y.time || "") || (x.no || 0) - (y.no || 0);
-  const list = day ? dated.filter(m => m.date === day).sort(byTime) : [];
-  const title = !day ? "Tournament complete" : day === today ? "Today · " + fmtDate(day, true) : "Next up · " + fmtDate(day, true);
-  let h = tallyCard() + dotdCard(day) + `<section class="card"><h2>${title}</h2><div class="cardbody">${FEED_NOTE(list)}${THIN_KEY}` +
-    (list.length ? list.map(fixRow).join("") : `<div class="empty">No more matches.</div>`) + `</div></section>`;
-
-  // The most recent match day before today, in full.
-  const prevDay = days.filter(d => d < today && dated.some(m => m.date === d && m.status === "done")).pop();
-  const prev = prevDay ? dated.filter(m => m.date === prevDay).sort(byTime) : [];
-  let sum = "";
-  if (prev.length) {
-    const done = prev.filter(m => m.status === "done"), an = done.map(analyse).filter(Boolean);
-    const dw = an.filter(x => x.o.winner === x.modelDonkey).length;
-    sum = `<div class="ydsum">${done.length} played · <b>${dw}</b> won by the donkey${done.length ? " (" + pct(dw / done.length) + ")" : ""}</div>`;
+  const d = dayPick();
+  if (!d) return tallyCard() + `<section class="card"><div class="empty">No schedule yet.</div></section>`;
+  const done = d.ms.filter(m => m.status === "done"), an = done.map(m => analyse(m)).filter(Boolean);
+  const dw = an.filter(x => x.o.winner === x.modelDonkey).length, live = d.ms.filter(m => m.status === "live").length;
+  const sub = `${d.ms.length + d.tbd.length} matches` + (live ? ` · ${live} live` : "") + (done.length ? ` · ${done.length} played, ${dw} to the donkey` : "");
+  let h = tallyCard() + dotdCard(DAY) + `<section class="card" id="fixtures">${d.bar(sub)}${FEED_NOTE(d.ms)}${THIN_KEY}`;
+  for (const t of d.sessions) {
+    const sm = d.ms.filter(m => m.time === t), st = d.tbd.filter(x => x.time === t);
+    const rows = sm.map(m => ({ no: m.no || 0, html: fixRow(m) })).concat(st.map(x => ({ no: x.no, html: tbdFix(x) }))).sort((x, y) => x.no - y.no);
+    h += `<div class="sesshead">${esc((sm[0] || st[0]).session || "")} session · starts ${t}</div>` + rows.map(x => x.html).join("");
   }
-  h += `<section class="card"><h2>${prevDay ? (prevDay === new Date(Date.parse(today + "T12:00:00Z") - 864e5).toISOString().slice(0, 10) ? "Yesterday's results" : "Last results") + " · " + fmtDate(prevDay, true) : "Yesterday's results"}</h2><div class="cardbody">` +
-    (prev.length ? sum + prev.map(fixRow).join("") : `<div class="empty">No results in yet.</div>`) + `</div></section>`;
+  h += `<div class="estnote">Only the first match of each session has a fixed time. The rest (~) are estimates: each match starts when the one before finishes, so they firm up as results come in.</div></section>`;
+  // On today, the last full match day too.
+  if (DAY === today) {
+    const prevDay = [...new Set(WC.matches.filter(m => m.date && m.date < today && m.status === "done").map(m => m.date))].sort().pop();
+    if (prevDay) {
+      const prev = WC.matches.filter(m => m.date === prevDay).sort((x, y) => (x.time || "").localeCompare(y.time || "") || (x.no || 0) - (y.no || 0));
+      const pd = prev.filter(m => m.status === "done"), pdw = pd.map(m => analyse(m)).filter(Boolean).filter(x => x.o.winner === x.modelDonkey).length;
+      const yest = prevDay === new Date(Date.parse(today + "T12:00:00Z") - 864e5).toISOString().slice(0, 10);
+      h += `<section class="card"><h2>${yest ? "Yesterday's results" : "Last results"} · ${fmtDate(prevDay, true)}</h2><div class="cardbody">
+        <div class="ydsum">${pd.length} played · <b>${pdw}</b> won by the donkey${pd.length ? " (" + pct(pdw / pd.length) + ")" : ""}</div>${prev.map(fixRow).join("")}</div></section>`;
+    }
+  }
   return h + stableCard();
 }
 
@@ -1401,7 +1460,7 @@ function accaCard(name, sub, ms, tbd) {
     const mark = l.res === "won" ? "✓" : l.res === "lost" ? "✗" : l.res === "live" ? `<span class="lvdot"></span>` : l.red ? `<span class="skip">SKIP</span>` : "";
     const why = l.red ? `<em>Coin flip: could go either way</em>` : l.value ? `<em class="v">Value at this price</em>` : "";
     return `<div class="aleg ${l.res} ${l.red ? "red" : ""}" data-match="${m.id}"><span class="ic">${ic}</span>
-      <span class="who"><b>${esc(m[l.s].name)}</b>${thinChip(m[l.s])}<small>v ${esc(m[o].name)} · ${m.time || ""}${sc}</small>${why}</span>
+      <span class="who"><b>${esc(m[l.s].name)}</b>${thinChip(m[l.s])}<small>v ${esc(m[o].name)} · ${whenLabel(m)}${sc}</small>${why}</span>
       <span class="lp">${l.S.dec ? showPrice(l.S.dec) : "no price"}<small>${pct(l.S.pv)} chance</small></span><span class="lr">${mark}</span></div>`;
   }).join("");
   let st;
@@ -1520,7 +1579,7 @@ const TIP_LO = 0.6, TIP_HI = 0.86;
 function tipRow(t, m) {
   const mark = t.res === "won" ? "✓" : t.res === "lost" ? "✗" : t.res === "live" ? `<span class="lvdot"></span>` : "";
   return `<div class="tiprow ${t.res || ""}" ${m ? `data-match="${m.id}"` : ""}>
-    <span class="tw"><small>${t.mk}${m ? ` · ${esc(surname(m.a.name))} v ${esc(surname(m.b.name))} · ${m.time || ""}` : ""}</small><b>${esc(t.pick)}</b>${t.note ? `<small>${esc(t.note)}</small>` : ""}</span>
+    <span class="tw"><small>${t.mk}${m ? ` · ${esc(surname(m.a.name))} v ${esc(surname(m.b.name))} · ${whenLabel(m)}` : ""}</small><b>${esc(t.pick)}</b>${t.note ? `<small>${esc(t.note)}</small>` : ""}</span>
     <span class="tc">${pct(t.pr)}<small>chance</small></span>
     <span class="tf">${showPrice(1 / t.pr)}<small>value at ${showLine((1 + SET.edge) / t.pr)}</small></span>
     <span class="lr">${mark}</span></div>`;
@@ -1538,7 +1597,7 @@ function viewTips() {
     (best.length ? best.map(x => tipRow(x.t, x.m)).join("") : `<div class="empty">Nothing in that range today.</div>`) + `</div></section>`;
   for (const x of all) {
     const m = x.m, sc = m.score && m.status !== "upcoming" ? ` · ${m.score[0]}–${m.score[1]}` : "";
-    h += `<section class="card"><h2>${esc(m.a.name)} v ${esc(m.b.name)}<span class="asub">${m.time || ""}${sc}</span></h2><div class="cardbody">${x.T.map(t => tipRow(t)).join("")}</div></section>`;
+    h += `<section class="card"><h2>${esc(m.a.name)} v ${esc(m.b.name)}<span class="asub">${whenLabel(m)}${sc}</span></h2><div class="cardbody">${x.T.map(t => tipRow(t)).join("")}</div></section>`;
   }
   if (d.tbd.length) h += `<section class="card"><div class="empty">${d.tbd.length} match${d.tbd.length > 1 ? "es" : ""} still waiting on the draw.</div></section>`;
   return h;
@@ -1563,7 +1622,7 @@ function bracketMatch(m) {
     return `<div class="bp ${cls}">${seedChip(p)}<span class="nm" title="${esc(p.name)}">${esc(p.name)}</span>${isD ? donkeySVG(a.golden ? "gold" : "plain") : a && a.goat && !w && a.fav === s ? goatSVG() : ""}
       ${m.score && w ? `<span class="s">${m.score[s === "a" ? 0 : 1]}</span>` : m.score ? `<span class="s" style="color:var(--red)">${m.score[s === "a" ? 0 : 1]}</span>` : prob != null ? `<span class="pr">${pct(prob)}</span>` : ""}</div>`;
   };
-  return `<div class="bm ${a && a.any && m.status !== "done" ? "golden" : ""}" data-match="${m.id}">${row("a")}${row("b")}${m.date && m.status === "upcoming" ? `<div class="when">${fmtDate(m.date, true)} · ${m.time}</div>` : ""}</div>`;
+  return `<div class="bm ${a && a.any && m.status !== "done" ? "golden" : ""}" data-match="${m.id}">${row("a")}${row("b")}${m.date && m.status === "upcoming" ? `<div class="when">${fmtDate(m.date, true)} · ${whenLabel(m)}</div>` : ""}</div>`;
 }
 function viewBracket() {
   const byId = Object.fromEntries(WC.matches.map(m => [m.id, m]));
@@ -1738,7 +1797,7 @@ function openPlayer(name) {
 function openMatch(id) {
   const m = WC.matches.find(x => x.id === id);
   if (!m) return;
-  document.getElementById("sheetin").innerHTML = `<div class="shhead"><div><h3>${m.a && m.b ? esc(m.a.name) + " v " + esc(m.b.name) : STATE.rounds[m.round].name}</h3><div class="sub">${STATE.rounds[m.round].name}${m.date ? " · " + fmtDate(m.date, true) + " " + m.time : ""}</div></div><button class="shx" data-close aria-label="Close">×</button></div>${matchCard(m)}`;
+  document.getElementById("sheetin").innerHTML = `<div class="shhead"><div><h3>${m.a && m.b ? esc(m.a.name) + " v " + esc(m.b.name) : STATE.rounds[m.round].name}</h3><div class="sub">${STATE.rounds[m.round].name}${m.date ? " · " + fmtDate(m.date, true) + " " + whenLabel(m) : ""}</div></div><button class="shx" data-close aria-label="Close">×</button></div>${matchCard(m)}`;
   document.getElementById("sheet").classList.add("open");
 }
 
@@ -1780,6 +1839,7 @@ function paintView() {
 }
 function paint() {
   STATE = computeState();
+  buildEst();
   paintChrome();
   paintView();
 }

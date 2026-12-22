@@ -267,7 +267,8 @@ def main():
         if r["score"] and not m["score"]:
             m["score"] = r["score"][::-1] if flip else r["score"]
         if r["sets"]:
-            m["sets"] = r["sets"]
+            # Same way round as the bracket (22 Dec 2026: score was flipped, sets weren't).
+            m["sets"] = ["-".join(re.split(r"\s*[–\-]\s*", x)[::-1]) for x in r["sets"]] if flip else r["sets"]
 
     # Sessions with players still TBD: keep the slot so the Today view can
     # show "Winner of ..." against the right session.
