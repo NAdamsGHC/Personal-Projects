@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-21T21:50:53Z",
+ "fetched": "2026-12-22T18:05:13Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2575,10 +2575,17 @@
   },
   {
    "round": "Matchday 24",
+   "date": "2027-02-05",
+   "time": "20:00",
+   "team1": "Leeds United",
+   "team2": "AFC Bournemouth"
+  },
+  {
+   "round": "Matchday 24",
    "date": "2027-02-06",
-   "time": "15:00",
-   "team1": "Arsenal",
-   "team2": "Liverpool"
+   "time": "12:30",
+   "team1": "Ipswich Town",
+   "team2": "Tottenham Hotspur"
   },
   {
    "round": "Matchday 24",
@@ -2598,41 +2605,6 @@
    "round": "Matchday 24",
    "date": "2027-02-06",
    "time": "15:00",
-   "team1": "Everton",
-   "team2": "Newcastle United"
-  },
-  {
-   "round": "Matchday 24",
-   "date": "2027-02-06",
-   "time": "15:00",
-   "team1": "Fulham",
-   "team2": "Manchester City"
-  },
-  {
-   "round": "Matchday 24",
-   "date": "2027-02-06",
-   "time": "15:00",
-   "team1": "Ipswich Town",
-   "team2": "Tottenham Hotspur"
-  },
-  {
-   "round": "Matchday 24",
-   "date": "2027-02-06",
-   "time": "15:00",
-   "team1": "Leeds United",
-   "team2": "AFC Bournemouth"
-  },
-  {
-   "round": "Matchday 24",
-   "date": "2027-02-06",
-   "time": "15:00",
-   "team1": "Manchester United",
-   "team2": "Chelsea"
-  },
-  {
-   "round": "Matchday 24",
-   "date": "2027-02-06",
-   "time": "15:00",
    "team1": "Nottingham Forest",
    "team2": "Brentford"
   },
@@ -2644,74 +2616,109 @@
    "team2": "Aston Villa"
   },
   {
+   "round": "Matchday 24",
+   "date": "2027-02-06",
+   "time": "17:30",
+   "team1": "Manchester United",
+   "team2": "Chelsea"
+  },
+  {
+   "round": "Matchday 24",
+   "date": "2027-02-07",
+   "time": "14:00",
+   "team1": "Everton",
+   "team2": "Newcastle United"
+  },
+  {
+   "round": "Matchday 24",
+   "date": "2027-02-07",
+   "time": "14:00",
+   "team1": "Fulham",
+   "team2": "Manchester City"
+  },
+  {
+   "round": "Matchday 24",
+   "date": "2027-02-07",
+   "time": "16:30",
+   "team1": "Arsenal",
+   "team2": "Liverpool"
+  },
+  {
    "round": "Matchday 25",
-   "date": "2027-02-10",
-   "time": "20:00",
+   "date": "2027-02-09",
+   "time": "19:30",
    "team1": "Aston Villa",
    "team2": "AFC Bournemouth"
   },
   {
    "round": "Matchday 25",
-   "date": "2027-02-10",
-   "time": "20:00",
-   "team1": "Coventry City",
-   "team2": "Liverpool"
-  },
-  {
-   "round": "Matchday 25",
-   "date": "2027-02-10",
-   "time": "20:00",
+   "date": "2027-02-09",
+   "time": "19:30",
    "team1": "Crystal Palace",
    "team2": "Brentford"
   },
   {
    "round": "Matchday 25",
-   "date": "2027-02-10",
-   "time": "20:00",
-   "team1": "Everton",
-   "team2": "Leeds United"
-  },
-  {
-   "round": "Matchday 25",
-   "date": "2027-02-10",
-   "time": "20:00",
-   "team1": "Fulham",
-   "team2": "Nottingham Forest"
-  },
-  {
-   "round": "Matchday 25",
-   "date": "2027-02-10",
-   "time": "20:00",
+   "date": "2027-02-09",
+   "time": "19:30",
    "team1": "Hull City",
    "team2": "Sunderland"
   },
   {
    "round": "Matchday 25",
-   "date": "2027-02-10",
-   "time": "20:00",
-   "team1": "Ipswich Town",
-   "team2": "Arsenal"
-  },
-  {
-   "round": "Matchday 25",
-   "date": "2027-02-10",
-   "time": "20:00",
+   "date": "2027-02-09",
+   "time": "20:15",
    "team1": "Manchester United",
    "team2": "Brighton & Hove Albion"
   },
   {
    "round": "Matchday 25",
    "date": "2027-02-10",
-   "time": "20:00",
+   "time": "19:30",
+   "team1": "Coventry City",
+   "team2": "Liverpool"
+  },
+  {
+   "round": "Matchday 25",
+   "date": "2027-02-10",
+   "time": "19:30",
+   "team1": "Everton",
+   "team2": "Leeds United"
+  },
+  {
+   "round": "Matchday 25",
+   "date": "2027-02-10",
+   "time": "19:30",
+   "team1": "Fulham",
+   "team2": "Nottingham Forest"
+  },
+  {
+   "round": "Matchday 25",
+   "date": "2027-02-10",
+   "time": "19:30",
    "team1": "Newcastle United",
    "team2": "Chelsea"
   },
   {
    "round": "Matchday 25",
    "date": "2027-02-10",
-   "time": "20:00",
+   "time": "20:15",
    "team1": "Tottenham Hotspur",
    "team2": "Manchester City"
+  },
+  {
+   "round": "Matchday 25",
+   "date": "2027-02-11",
+   "time": "20:00",
+   "team1": "Ipswich Town",
+   "team2": "Arsenal"
+  },
+  {
+   "round": "Matchday 26",
+   "date": "2027-02-20",
+   "time": "12:30",
+   "team1": "Arsenal",
+   "team2": "Fulham"
   },
   {
    "round": "Matchday 26",
@@ -2724,22 +2731,8 @@
    "round": "Matchday 26",
    "date": "2027-02-20",
    "time": "15:00",
-   "team1": "Arsenal",
-   "team2": "Fulham"
-  },
-  {
-   "round": "Matchday 26",
-   "date": "2027-02-20",
-   "time": "15:00",
    "team1": "Brentford",
    "team2": "Coventry City"
-  },
-  {
-   "round": "Matchday 26",
-   "date": "2027-02-20",
-   "time": "15:00",
-   "team1": "Brighton & Hove Albion",
-   "team2": "Tottenham Hotspur"
   },
   {
    "round": "Matchday 26",
@@ -2759,36 +2752,50 @@
    "round": "Matchday 26",
    "date": "2027-02-20",
    "time": "15:00",
-   "team1": "Liverpool",
-   "team2": "Hull City"
+   "team1": "Sunderland",
+   "team2": "Everton"
   },
   {
    "round": "Matchday 26",
    "date": "2027-02-20",
-   "time": "15:00",
+   "time": "17:30",
    "team1": "Manchester City",
    "team2": "Newcastle United"
   },
   {
    "round": "Matchday 26",
-   "date": "2027-02-20",
-   "time": "15:00",
+   "date": "2027-02-21",
+   "time": "14:00",
+   "team1": "Liverpool",
+   "team2": "Hull City"
+  },
+  {
+   "round": "Matchday 26",
+   "date": "2027-02-21",
+   "time": "16:30",
    "team1": "Nottingham Forest",
    "team2": "Manchester United"
   },
   {
    "round": "Matchday 26",
-   "date": "2027-02-20",
-   "time": "15:00",
-   "team1": "Sunderland",
-   "team2": "Everton"
+   "date": "2027-02-22",
+   "time": "20:00",
+   "team1": "Brighton & Hove Albion",
+   "team2": "Tottenham Hotspur"
+  },
+  {
+   "round": "Matchday 27",
+   "date": "2027-02-26",
+   "time": "20:00",
+   "team1": "Fulham",
+   "team2": "Leeds United"
   },
   {
    "round": "Matchday 27",
    "date": "2027-02-27",
-   "time": "15:00",
-   "team1": "Aston Villa",
-   "team2": "Chelsea"
+   "time": "12:30",
+   "team1": "Hull City",
+   "team2": "Manchester City"
   },
   {
    "round": "Matchday 27",
@@ -2815,29 +2822,8 @@
    "round": "Matchday 27",
    "date": "2027-02-27",
    "time": "15:00",
-   "team1": "Fulham",
-   "team2": "Leeds United"
-  },
-  {
-   "round": "Matchday 27",
-   "date": "2027-02-27",
-   "time": "15:00",
-   "team1": "Hull City",
-   "team2": "Manchester City"
-  },
-  {
-   "round": "Matchday 27",
-   "date": "2027-02-27",
-   "time": "15:00",
    "team1": "Ipswich Town",
    "team2": "Brighton & Hove Albion"
-  },
-  {
-   "round": "Matchday 27",
-   "date": "2027-02-27",
-   "time": "15:00",
-   "team1": "Manchester United",
-   "team2": "Arsenal"
   },
   {
    "round": "Matchday 27",
@@ -2849,9 +2835,23 @@
   {
    "round": "Matchday 27",
    "date": "2027-02-27",
-   "time": "15:00",
+   "time": "17:30",
    "team1": "Tottenham Hotspur",
    "team2": "Liverpool"
+  },
+  {
+   "round": "Matchday 27",
+   "date": "2027-02-28",
+   "time": "14:00",
+   "team1": "Aston Villa",
+   "team2": "Chelsea"
+  },
+  {
+   "round": "Matchday 27",
+   "date": "2027-02-28",
+   "time": "16:30",
+   "team1": "Manchester United",
+   "team2": "Arsenal"
   },
   {
    "round": "Matchday 28",
