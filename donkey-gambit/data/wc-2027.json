@@ -2623,6 +2623,9 @@
    "time": "19:00",
    "session": "Evening",
    "no": 86,
+   "sets": [
+    "3-0"
+   ],
    "status": "upcoming",
    "id": "R2-20"
   },
