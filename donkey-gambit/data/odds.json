@@ -1,7 +1,7 @@
 {
  "source": "DartsOrakel Beat the Odds: best bookmaker price per player",
  "url": "https://dartsorakel.com/beat-the-odds",
- "asOf": "2026-12-21T08:44Z",
+ "asOf": "2026-12-22T09:51Z",
  "matches": [
   {
    "a": "Wessel Nijman",
@@ -18,8 +18,8 @@
   {
    "a": "Gary Anderson",
    "b": "Michael Smith",
-   "pa": "8/15",
-   "pb": "11/8"
+   "pa": "1/2",
+   "pb": "6/4"
   },
   {
    "a": "Joe Hunt",
@@ -30,8 +30,8 @@
   {
    "a": "Ross Smith",
    "b": "Rob Owen",
-   "pa": "1/6",
-   "pb": "7/2"
+   "pa": "1/5",
+   "pb": "10/3"
   },
   {
    "a": "Adam Gawlas",
@@ -90,8 +90,8 @@
   {
    "a": "Ryan Searle",
    "b": "Cameron Crabtree",
-   "pa": "2/7",
-   "pb": "5/2"
+   "pa": "1/4",
+   "pb": "11/4"
   },
   {
    "a": "William O’Connor",
@@ -108,8 +108,8 @@
   {
    "a": "Damon Heta",
    "b": "Dave Chisnall",
-   "pa": "2/5",
-   "pb": "7/4"
+   "pa": "4/11",
+   "pb": "2/1"
   },
   {
    "a": "Krzysztof Ratajski",
@@ -126,8 +126,8 @@
   {
    "a": "Ryan Joyce",
    "b": "Nitin Kumar",
-   "pa": "1/7",
-   "pb": "4/1"
+   "pa": "1/8",
+   "pb": "9/2"
   },
   {
    "a": "Rob Cross",
@@ -144,14 +144,14 @@
   {
    "a": "Luke Woodhouse",
    "b": "Man Lok Leung",
-   "pa": "1/6",
-   "pb": "7/2"
+   "pa": "1/7",
+   "pb": "4/1"
   },
   {
    "a": "Beau Greaves",
    "b": "Jack Drayton",
-   "pa": "2/5",
-   "pb": "7/4"
+   "pa": "4/11",
+   "pb": "2/1"
   },
   {
    "a": "Cor Dekker",
@@ -162,8 +162,8 @@
   {
    "a": "Luke Littler",
    "b": "Scott Williams",
-   "pa": "1/20",
-   "pb": "8/1"
+   "pa": "1/25",
+   "pb": "9/1"
   },
   {
    "a": "Joe Cullen",
@@ -284,6 +284,36 @@
    "b": "Ben Robb",
    "pa": "1/7",
    "pb": "4/1"
+  },
+  {
+   "a": "Adam Gawlas",
+   "b": "Jermaine Wattimena",
+   "pa": "5/2",
+   "pb": "2/7"
+  },
+  {
+   "a": "Martin Schindler",
+   "b": "Krzysztof Ratajski",
+   "pa": "4/7",
+   "pb": "5/4"
+  },
+  {
+   "a": "Archie Self",
+   "b": "Andrew Gilding",
+   "pa": "8/15",
+   "pb": "11/8"
+  },
+  {
+   "a": "Luke Humphries",
+   "b": "Ritchie Edhouse",
+   "pa": "1/20",
+   "pb": "8/1"
+  },
+  {
+   "a": "Callan Rydz",
+   "b": "Rob Cross",
+   "pa": "6/4",
+   "pb": "1/2"
   }
  ]
 }
