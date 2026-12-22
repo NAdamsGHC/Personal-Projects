@@ -1444,10 +1444,30 @@ function Phi(x) {
   const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x / 2);
   return 0.5 * (1 + Math.sign(x) * y);
 }
-function legFor(target, bestOf) {
-  let lo = 0.001, hi = 0.999;
-  for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; matchWin(mid, bestOf, "sets") < target ? lo = mid : hi = mid; }
-  return (lo + hi) / 2;
+/* Form on the day: a player's leg chance wobbles from match to match, so real
+   set scores are more lopsided than a fixed leg chance gives (more whitewashes,
+   fewer deciders). The leg-chance logit gets normal noise with spread FORM_SD,
+   fitted on 294 past Worlds matches (22 Dec 2026): whitewashes 118 v 91
+   expected with no noise and 121 with it; deciding sets 79 v 108, now 84.
+   Averaged over 9 Gauss–Hermite points. */
+const FORM_SD = 0.45;
+const GH_Z = [-4.512746, -3.205429, -2.076848, -1.023256, 0, 1.023256, 2.076848, 3.205429, 4.512746];
+const GH_W = [0.00002235, 0.00278914, 0.04991641, 0.24409750, 0.40634921, 0.24409750, 0.04991641, 0.00278914, 0.00002235];
+const lgt = x => 1 / (1 + Math.exp(-x));
+function scoresMix(L0, bestOf) {
+  const acc = {};
+  GH_Z.forEach((z, i) => { for (const x of setScores(lgt(L0 + FORM_SD * z), bestOf)) { const k = x.a + "-" + x.b; acc[k] = (acc[k] || { a: x.a, b: x.b, pr: 0 }); acc[k].pr += GH_W[i] * x.pr; } });
+  return Object.values(acc);
+}
+// Set-score distribution whose match-winner chance for A equals target.
+function scoresFor(target, bestOf) {
+  const k = Math.floor(bestOf / 2) + 1;
+  let lo = -8, hi = 8, out;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2; out = scoresMix(mid, bestOf);
+    out.reduce((t, x) => t + (x.a === k ? x.pr : 0), 0) < target ? lo = mid : hi = mid;
+  }
+  return out;
 }
 function setScores(p, bestOf) {
   const k = Math.floor(bestOf / 2) + 1, s = setWin(p), t = 1 - s, sd = setWin(p, true), out = [];
@@ -1465,7 +1485,7 @@ function tipsFor(m) {
   const a = analyse(m, true);
   if (!a) return null;
   const bo = a.o.bestOf, k = Math.floor(bo / 2) + 1, pA = a.A.pv;
-  const sc = setScores(legFor(pA, bo), bo);
+  const sc = scoresFor(pA, bo);
   const P = f => sc.filter(f).reduce((t, x) => t + x.pr, 0);
   const fav = pA >= 0.5 ? "a" : "b", dog = fav === "a" ? "b" : "a";
   const margin = (x, s) => s === "a" ? x.a - x.b : x.b - x.a;
