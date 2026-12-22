@@ -2556,11 +2556,26 @@
    "b": {
     "name": "Mensur Suljović"
    },
+   "score": [
+    3,
+    2
+   ],
+   "avg": [
+    96.4,
+    96.33
+   ],
    "date": "2026-12-22",
    "time": "12:30",
    "session": "Afternoon",
    "no": 81,
-   "status": "upcoming",
+   "sets": [
+    "0-3",
+    "2-3",
+    "3-2",
+    "3-0",
+    "3-1"
+   ],
+   "status": "done",
    "id": "R2-18"
   },
   {
@@ -2916,6 +2931,10 @@
   {
    "round": 3,
    "slot": 9,
+   "b": {
+    "name": "Daryl Gurney",
+    "seed": "31"
+   },
    "status": "upcoming",
    "id": "R3-9"
   },
