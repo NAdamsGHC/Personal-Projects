@@ -594,11 +594,14 @@ function matchWin(p, bestOf, unit = "sets") {
 }
 const legProb = (ra, rb, scale) => 1 / (1 + 10 ** (-(ra - rb) / scale));
 
+// One player, two spellings on Wikipedia (as scripts/wiki.py ALIASES).
+const ALIAS = { "robert owen": "rob owen" };
 function norm(s) {
-  return String(s || "").replace(/\(.*?\)/g, " ").toLowerCase()
+  const k = String(s || "").replace(/\(.*?\)/g, " ").toLowerCase()
     .replace(/ł/g, "l").replace(/ø/g, "o").replace(/ß/g, "ss").replace(/đ/g, "d")
     .normalize("NFKD").replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+  return ALIAS[k] || k;
 }
 
 /* ---------------------------------------------------------------- prices */

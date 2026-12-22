@@ -2596,8 +2596,12 @@
     "seed": "7"
    },
    "b": {
-    "name": "Robert Owen"
+    "name": "Rob Owen"
    },
+   "date": "2026-12-22",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 88,
    "status": "upcoming",
    "id": "R2-21"
   },

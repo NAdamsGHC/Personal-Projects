@@ -42,10 +42,14 @@ PER_ROUND = {1: 64, 2: 32, 3: 16, 4: 8, 5: 4, 6: 2, 7: 1}
 ROUND_TOKENS = {"1": 1, "2": 2, "3": 3, "4": 4, "qf": 5, "sf": 6, "f": 7}
 
 
+# Show one spelling for a player Wikipedia names two ways (see wiki.ALIASES).
+DISPLAY = {"Robert Owen": "Rob Owen"}
+
+
 def player(slot):
     if not slot or not slot.get("name"):
         return None
-    p = {"name": slot["name"]}
+    p = {"name": DISPLAY.get(slot["name"], slot["name"])}
     seed = (slot.get("seed") or "").strip()
     if seed and seed not in ("&nbsp;",):
         p["seed"] = seed

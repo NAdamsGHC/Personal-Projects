@@ -74,8 +74,19 @@ def strip_markup(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+# One player, two spellings across Wikipedia pages. Keep index.html's ALIAS in step.
+# 22 Dec 2026: the R2 bracket wrote "Robert Owen", the schedule "Rob Owen", so the
+# match got no date, and his history was split in two (2024 v 2025).
+ALIASES = {"robert owen": "rob owen"}
+
+
 def norm_name(s):
     """Key used to match the same player across pages."""
+    k = _norm_name(s)
+    return ALIASES.get(k, k)
+
+
+def _norm_name(s):
     s = strip_markup(s)
     s = re.sub(r"\s*\(.*?\)\s*", " ", s)  # "Joe Cullen (darts player)"
     s = s.lower()
