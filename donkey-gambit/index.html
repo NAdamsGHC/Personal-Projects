@@ -1382,6 +1382,7 @@ function accaCard(name, sub, ms, tbd) {
   if (lost.length) st = `<div class="accast bust"><b>Glue factory.</b> ${lost.map(l => esc(l.m[l.s].name)).join(" and ")} let it down. ${won} of ${n} came in.</div>`;
   else if (won === n) st = `<div class="accast land">${donkeySVG("gold")} <b>Landed!</b> ${priced ? `£1 returned £${dec.toFixed(2)}.` : ""}</div>`;
   else if (!priced) st = `<div class="accast">Waiting on prices for ${legs.filter(l => !l.S.dec).length} leg${legs.filter(l => !l.S.dec).length > 1 ? "s" : ""}.</div>`;
+  else if (edge >= SET.edge && SET.kelly * kelly < 0.005) st = `<div class="accast value"><b>Value on paper</b> (+${pct(edge, 1)}), but at these odds ${kellyName()} stakes pennies${SET.bank > 0 ? ` (${money(SET.bank * SET.kelly * kelly)})` : ""}. Fun money: £1 returns £${dec.toFixed(2)} if it lands.${won ? ` ${won} of ${n} in so far.` : ""}</div>`;
   else if (edge >= SET.edge) st = `<div class="accast value"><b>Value acca.</b> ${kellyName()} says <b>${pct(SET.kelly * kelly, 1)}</b> of bank${SET.bank > 0 ? ` (${money(SET.bank * SET.kelly * kelly)})` : ""}.${won ? ` ${won} of ${n} in so far.` : ""}</div>`;
   else st = `<div class="accast">${won ? `<b>${won} of ${n} in</b>, ${n - won} to go. ` : ""}No edge (${pct(edge, 1)}), as with most accas: the margins multiply. Fun money only: £1 returns £${dec.toFixed(2)} if it lands.</div>`;
   const stats = `<div class="ahead">
