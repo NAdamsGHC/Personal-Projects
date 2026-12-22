@@ -2662,11 +2662,19 @@
    "b": {
     "name": "Rob Owen"
    },
+   "score": [
+    3,
+    1
+   ],
+   "avg": [
+    102.0,
+    92.35
+   ],
    "date": "2026-12-22",
    "time": "19:00",
    "session": "Evening",
    "no": 88,
-   "status": "upcoming",
+   "status": "done",
    "id": "R2-21"
   },
   {
@@ -3040,6 +3048,10 @@
   {
    "round": 3,
    "slot": 11,
+   "a": {
+    "name": "Ross Smith",
+    "seed": "7"
+   },
    "b": {
     "name": "Niels Zonneveld",
     "seed": "26"
