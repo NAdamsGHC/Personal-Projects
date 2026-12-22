@@ -77,7 +77,8 @@ def strip_markup(s):
 # One player, two spellings across Wikipedia pages. Keep index.html's ALIAS in step.
 # 22 Dec 2026: the R2 bracket wrote "Robert Owen", the schedule "Rob Owen", so the
 # match got no date, and his history was split in two (2024 v 2025).
-ALIASES = {"robert owen": "rob owen"}
+ALIASES = {"robert owen": "rob owen", "cameron crabtree": "cam crabtree",
+           "benjamin drue reus": "benjamin reus", "patrick klingelhoefer": "patrick klingelhofer"}
 
 
 def norm_name(s):

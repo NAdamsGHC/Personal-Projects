@@ -595,7 +595,8 @@ function matchWin(p, bestOf, unit = "sets") {
 const legProb = (ra, rb, scale) => 1 / (1 + 10 ** (-(ra - rb) / scale));
 
 // One player, two spellings on Wikipedia (as scripts/wiki.py ALIASES).
-const ALIAS = { "robert owen": "rob owen" };
+const ALIAS = { "robert owen": "rob owen", "cameron crabtree": "cam crabtree",
+  "benjamin drue reus": "benjamin reus", "patrick klingelhoefer": "patrick klingelhofer" };
 function norm(s) {
   const k = String(s || "").replace(/\(.*?\)/g, " ").toLowerCase()
     .replace(/ł/g, "l").replace(/ø/g, "o").replace(/ß/g, "ss").replace(/đ/g, "d")
@@ -1886,7 +1887,8 @@ function wikiName(c) {
   let t = wikiStrip(dropAttr(c).replace(/\{\{[^}]*\}\}/g, "")).replace(/\s*\d{2,3}\.\d{1,2}\s*$/, "").trim();
   // Since 15 Dec 2026 players are written {{PDCFlag|Joe Cullen|avg=96.96|b=1}}:
   // the name is the template's first value.
-  if (!t) { const f = c.match(/\{\{\s*[A-Za-z ]*flag[A-Za-z ]*\|\s*([^|}=]+?)\s*[|}]/i); t = f ? wikiStrip(f[1]) : ""; }
+  // No letters left (e.g. a stray ' before the template, 22 Dec 2026): use the template.
+  if (!/\p{L}/u.test(t)) { const f = c.match(/\{\{\s*[A-Za-z ]*flag[A-Za-z ]*\|\s*([^|}=]+?)\s*[|}]/i); t = f ? wikiStrip(f[1]) : ""; }
   return t || null;
 }
 // Split a table row on "||", but not inside {{...}}: editors slip, e.g.

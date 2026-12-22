@@ -235,7 +235,7 @@ def _name(cell):
     cell = _cell(cell)
     t = strip_markup(re.sub(r"\{\{.*?\}\}", "", cell))
     t = re.sub(r"\s*\d{2,3}\.\d{1,2}\s*$", "", t)  # trailing average
-    if not t.strip():
+    if not re.search(r"[^\W\d_]", t):  # no letters left, e.g. a stray ' before the template (22 Dec 2026)
         # Since 15 Dec 2026 the schedule writes players as
         # {{PDCFlag|Joe Cullen|avg=96.96|b=1}}: the name is the template's first value.
         m = FLAG_NAME_RE.search(cell)
