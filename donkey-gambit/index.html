@@ -154,6 +154,20 @@
   .accast.bust { background: var(--redrow); color: #8a1c20; }
   .accast.land { background: var(--goldrow); color: #6b5200; }
   .accast.value { background: var(--goldrow); }
+  .aleg.red { background: #fde3e5; box-shadow: inset 4px 0 0 var(--red); }
+  .aleg.red .who b { color: #8a1c20; }
+  .aleg em { display: block; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--red); }
+  .aleg em.v { color: var(--gold2); }
+  .aleg .skip { font-size: 9px; font-weight: 800; color: var(--red); letter-spacing: .3px; }
+  .accaall { padding: 8px 16px 12px; font-size: 12px; color: var(--muted); }
+  .tiprow { display: grid; grid-template-columns: 1fr auto 92px 18px; gap: 10px; align-items: center; padding: 9px 16px; border-top: 1px solid var(--line); font-size: 13px; }
+  .tiprow[data-match] { cursor: pointer; }
+  .tiprow b { display: block; font-size: 14px; }
+  .tiprow small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; }
+  .tiprow .tc, .tiprow .tf { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tiprow .lr { font-weight: 800; text-align: center; }
+  .tiprow.won { background: #eafaf1; } .tiprow.won .lr { color: var(--emerald); }
+  .tiprow.lost { background: var(--redrow); } .tiprow.lost .lr { color: var(--red); }
   .thinkey { font-size: 11.5px; color: var(--muted); padding: 8px 16px; display: flex; align-items: center; gap: 6px; }
   .thinkey .thin { margin-left: 0; }
   .verdict.thinwarn { margin-top: 6px; background: #fff4dc; color: #5a4300; display: flex; gap: 8px; align-items: flex-start; }
@@ -514,6 +528,7 @@
     <button class="tab" data-tab="matches">Matches</button>
     <button class="tab" data-tab="today">Value finder</button>
     <button class="tab" data-tab="acca">Accas</button>
+    <button class="tab" data-tab="tips">Tips</button>
     <button class="tab" data-tab="bracket">Bracket</button>
     <button class="tab" data-tab="prediction">Prediction</button>
     <button class="tab" data-tab="rankings">Donkey Elo rankings</button>
@@ -724,7 +739,7 @@ function computeState() {
       const ka0 = norm(m.a.name), kb0 = norm(m.b.name);
       // as elo.py predict(): calibrated rating gap plus the running-average gap
       const p = legProb(P.cal * (ra - rb) + P.gamma * (AV[ka0] - AV[kb0]), 0, P.scale);
-      o.ra = ra; o.rb = rb; o.p = p;
+      o.ra = ra; o.rb = rb; o.p = p; o.avA = AV[ka0]; o.avB = AV[kb0];
       o.pa = matchWin(p, rd.bestOf, "sets");
       if (m.status === "done" && m.score) {
         const [sa, sb] = m.score, n = sa + sb;
@@ -1343,53 +1358,62 @@ function viewMatches() {
   return h + stableCard();
 }
 
-/* Accas tab (21 Dec 2026): Claude's three accas for the day, one leg per match.
-   Each leg backs whichever side is better value at the best price (the same
-   blended chance the Value finder uses); with no prices, the model favourite.
-   Finished legs keep their pre-match chance and price, so the accas settle
-   as results land. */
+/* Accas tab: Claude's three accas for the day, picked to win
+   (22 Dec 2026, Nathaniel: "imagine you were trying to win the bet yourself").
+   Each match backs the side more likely to win on the blended chance, unless
+   the other side is golden value with a real shot (ACCA_DOG or better).
+   A pick under ACCA_SAFE that isn't value is a coin flip: shown in red and
+   left out of the acca, with the all-in price underneath. Finished legs keep
+   their pre-match chance and price, so the accas settle as results land. */
+const ACCA_SAFE = 0.6, ACCA_DOG = 0.42;
 function accaLeg(m) {
   if (!m.a || !m.b) return null;
   const a = analyse(m, true);
   if (!a) return null;
-  const val = S => S.dec ? S.pv * S.dec : -1;
-  const s = a.A.dec || a.B.dec ? (val(a.A) >= val(a.B) ? "a" : "b") : (a.o.pa >= 0.5 ? "a" : "b");
+  const fav = a.A.pv >= a.B.pv ? "a" : "b", dog = fav === "a" ? "b" : "a";
+  const Dg = dog === "a" ? a.A : a.B;
+  const s = Dg.dec && Dg.value && Dg.pv >= ACCA_DOG ? dog : fav;
   const S = s === "a" ? a.A : a.B;
+  const value = !!(S.dec && S.value);
+  const red = S.pv < ACCA_SAFE && !value;
   const res = a.o.winner ? (a.o.winner === s ? "won" : "lost") : m.status === "live" ? "live" : "open";
-  return { m, a, s, S, res, donkey: s === a.donkey };
+  return { m, a, s, S, res, value, red, dog: s === dog };
 }
 const accaOdds = dec => SET.fmt === "dec" ? dec.toFixed(2)
   : (dec > 12 ? Math.round(dec - 1).toLocaleString("en-GB") + "/1" : fracNear(dec)) + ` <small>(${dec.toFixed(2)})</small>`;
+const accaSum = ls => ({ dec: ls.reduce((t, l) => t * (l.S.dec || 1), 1), p: ls.reduce((t, l) => t * l.S.pv, 1), priced: ls.every(l => l.S.dec) });
 function accaCard(name, sub, ms, tbd) {
   const head = `<section class="card acca"><h2>${name}<span class="asub">${sub}</span></h2><div class="cardbody">`;
-  const legs = ms.map(accaLeg);
-  if (!ms.length || tbd || legs.some(l => !l)) return head + `<div class="empty">Waiting on the draw: not all the players are known yet.</div></div></section>`;
-  const n = legs.length, priced = legs.every(l => l.S.dec);
-  const dec = legs.reduce((t, l) => t * (l.S.dec || 1), 1);
-  const p = legs.reduce((t, l) => t * l.S.pv, 1);
+  const all = ms.map(accaLeg);
+  if (!ms.length || tbd || all.some(l => !l)) return head + `<div class="empty">Waiting on the draw: not all the players are known yet.</div></div></section>`;
+  const legs = all.filter(l => !l.red), reds = all.filter(l => l.red);
+  const n = legs.length, { dec, p, priced } = accaSum(legs);
   const edge = p * dec - 1, kelly = (p * dec - 1) / (dec - 1);
   const won = legs.filter(l => l.res === "won").length, lost = legs.filter(l => l.res === "lost");
-  const rows = legs.map(l => {
+  const rows = all.map(l => {
     const m = l.m, o = l.s === "a" ? "b" : "a";
-    const ic = l.donkey ? donkeySVG(l.S.value ? "gold" : "plain") : l.S.value ? goatSVG() : `<span class="fav">FAV</span>`;
+    const ic = l.value ? (l.dog ? donkeySVG("gold") : goatSVG()) : l.dog ? donkeySVG("plain") : `<span class="fav">FAV</span>`;
     const sc = m.score && m.status !== "upcoming" ? ` · ${m.score[l.s === "a" ? 0 : 1]}–${m.score[o === "a" ? 0 : 1]}` : "";
-    const mark = l.res === "won" ? "✓" : l.res === "lost" ? "✗" : l.res === "live" ? `<span class="lvdot"></span>` : "";
-    return `<div class="aleg ${l.res}" data-match="${m.id}"><span class="ic">${ic}</span>
-      <span class="who"><b>${esc(m[l.s].name)}</b>${thinChip(m[l.s])}<small>v ${esc(m[o].name)} · ${m.time || ""}${sc}</small></span>
+    const mark = l.res === "won" ? "✓" : l.res === "lost" ? "✗" : l.res === "live" ? `<span class="lvdot"></span>` : l.red ? `<span class="skip">SKIP</span>` : "";
+    const why = l.red ? `<em>Coin flip: could go either way</em>` : l.value ? `<em class="v">Value at this price</em>` : "";
+    return `<div class="aleg ${l.res} ${l.red ? "red" : ""}" data-match="${m.id}"><span class="ic">${ic}</span>
+      <span class="who"><b>${esc(m[l.s].name)}</b>${thinChip(m[l.s])}<small>v ${esc(m[o].name)} · ${m.time || ""}${sc}</small>${why}</span>
       <span class="lp">${l.S.dec ? showPrice(l.S.dec) : "no price"}<small>${pct(l.S.pv)} chance</small></span><span class="lr">${mark}</span></div>`;
   }).join("");
   let st;
-  if (lost.length) st = `<div class="accast bust"><b>Glue factory.</b> ${lost.map(l => esc(l.m[l.s].name)).join(" and ")} let it down. ${won} of ${n} came in.</div>`;
+  if (n < 2) st = `<div class="accast bust"><b>Not one I'd back.</b> ${n ? "Only one solid leg" : "No solid legs"}; ${reds.length} ${reds.length === 1 ? "is a coin flip" : "are coin flips"}. Single${n ? "" : "s"} or nothing.</div>`;
+  else if (lost.length) st = `<div class="accast bust"><b>Glue factory.</b> ${lost.map(l => esc(l.m[l.s].name)).join(" and ")} let it down. ${won} of ${n} came in.</div>`;
   else if (won === n) st = `<div class="accast land">${donkeySVG("gold")} <b>Landed!</b> ${priced ? `£1 returned £${dec.toFixed(2)}.` : ""}</div>`;
   else if (!priced) st = `<div class="accast">Waiting on prices for ${legs.filter(l => !l.S.dec).length} leg${legs.filter(l => !l.S.dec).length > 1 ? "s" : ""}.</div>`;
-  else if (edge >= SET.edge && SET.kelly * kelly < 0.005) st = `<div class="accast value"><b>Value on paper</b> (+${pct(edge, 1)}), but at these odds ${kellyName()} stakes pennies${SET.bank > 0 ? ` (${money(SET.bank * SET.kelly * kelly)})` : ""}. Fun money: £1 returns £${dec.toFixed(2)} if it lands.${won ? ` ${won} of ${n} in so far.` : ""}</div>`;
-  else if (edge >= SET.edge) st = `<div class="accast value"><b>Value acca.</b> ${kellyName()} says <b>${pct(SET.kelly * kelly, 1)}</b> of bank${SET.bank > 0 ? ` (${money(SET.bank * SET.kelly * kelly)})` : ""}.${won ? ` ${won} of ${n} in so far.` : ""}</div>`;
-  else st = `<div class="accast">${won ? `<b>${won} of ${n} in</b>, ${n - won} to go. ` : ""}No edge (${pct(edge, 1)}), as with most accas: the margins multiply. Fun money only: £1 returns £${dec.toFixed(2)} if it lands.</div>`;
-  const stats = `<div class="ahead">
-    <div class="st"><div class="n">${priced ? accaOdds(dec) : "–"}</div><div class="l">PRICE</div></div>
+  else if (edge >= SET.edge && SET.kelly * kelly >= 0.005) st = `<div class="accast value"><b>Value acca.</b> ${kellyName()} says <b>${pct(SET.kelly * kelly, 1)}</b> of bank${SET.bank > 0 ? ` (${money(SET.bank * SET.kelly * kelly)})` : ""}.${won ? ` ${won} of ${n} in so far.` : ""}</div>`;
+  else st = `<div class="accast">${won ? `<b>${won} of ${n} in</b>, ${n - won} to go. ` : ""}${edge >= 0 ? `Edge ${pct(edge, 1)} on paper.` : `No edge (${pct(edge, 1)}): the margins multiply in an acca.`} £1 returns £${dec.toFixed(2)} if it lands.</div>`;
+  const F = accaSum(all);
+  const allIn = reds.length && F.priced ? `<div class="accaall">All in, red legs too: <b>${accaOdds(F.dec)}</b> at ${pct(F.p, 1)} to land.</div>` : "";
+  const stats = n < 2 ? "" : `<div class="ahead">
+    <div class="st"><div class="n">${priced ? accaOdds(dec) : "–"}</div><div class="l">PRICE · ${n} LEGS</div></div>
     <div class="st"><div class="n">${pct(p, 1)}</div><div class="l">CHANCE IT LANDS</div></div>
     <div class="st ${priced ? (edge >= 0 ? "pos" : "neg") : ""}"><div class="n">${priced ? (edge >= 0 ? "+" : "") + pct(edge, 1) : "–"}</div><div class="l">EDGE</div></div></div>`;
-  return head + stats + rows + st + `</div></section>`;
+  return head + stats + rows + st + allIn + `</div></section>`;
 }
 function viewAcca() {
   const d = dayPick();
@@ -1397,10 +1421,102 @@ function viewAcca() {
   const aft = d.ms.filter(m => m.session === "Afternoon"), eve = d.ms.filter(m => m.session === "Evening");
   const tA = d.tbd.filter(t => t.session === "Afternoon").length, tE = d.tbd.filter(t => t.session === "Evening").length;
   let h = `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches`)}
-    <div class="accaintro">Claude's picks: one leg per match, backing whichever side is the better value at the best price, on the same blended chance the Value finder uses. ${donkeySVG("plain")} marks a donkey pick, FAV a favourite. Tap a leg for the match.</div></section>`;
+    <div class="accaintro">Claude's picks, made to win. Each leg backs the likelier winner, or the underdog when its price is golden value and it has a real shot (${pct(ACCA_DOG)} or better).
+    Legs in <b style="color:var(--red)">red</b> are coin flips (under ${pct(ACCA_SAFE)}) that I'd skip: they're left out of the acca, with the all-in price underneath.
+    FAV is a favourite, ${donkeySVG("gold")} a value underdog, ${goatSVG()} a value favourite. Chances blend the model with the bookie, as in the Value finder. Tap a leg for the match.</div></section>`;
   if ((aft.length || tA) && (eve.length || tE)) h += accaCard("The All Dayer", "Every match", d.ms, tA + tE);
   if (aft.length || tA) h += accaCard("The Early Bird Special", "Afternoon session", aft, tA);
   if (eve.length || tE) h += accaCard("The Overnight Donkey", "Evening session", eve, tE);
+  return h;
+}
+
+/* Tips tab (22 Dec 2026): the standard side markets, from the data we hold.
+   Set markets: the leg chance is nudged until the match-winner chance equals
+   the blended chance (model + bookie), then worked exactly through the sets
+   format (correct score, totals, handicap, both win a set, the distance).
+   Higher match average: each player's running three-dart average going in;
+   the difference between two players' match averages has a spread of 7.1
+   (4,727 past matches, and the higher running average won that market 64.5%
+   of the time). Our feeds have no 180s or checkout data, so no tips on those. */
+const AVG_SD = 7.1;
+function Phi(x) {
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x / 2);
+  return 0.5 * (1 + Math.sign(x) * y);
+}
+function legFor(target, bestOf) {
+  let lo = 0.001, hi = 0.999;
+  for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; matchWin(mid, bestOf, "sets") < target ? lo = mid : hi = mid; }
+  return (lo + hi) / 2;
+}
+function setScores(p, bestOf) {
+  const k = Math.floor(bestOf / 2) + 1, s = setWin(p), t = 1 - s, sd = setWin(p, true), out = [];
+  for (let j = 0; j < k - 1; j++) {
+    const c = comb(k - 1 + j, j);
+    out.push({ a: k, b: j, pr: c * s ** k * t ** j }, { a: j, b: k, pr: c * t ** k * s ** j });
+  }
+  const lvl = comb(2 * k - 2, k - 1) * s ** (k - 1) * t ** (k - 1);
+  out.push({ a: k, b: k - 1, pr: lvl * sd }, { a: k - 1, b: k, pr: lvl * (1 - sd) });
+  return out;
+}
+const surname = n => String(n).split(" ").slice(-1)[0];
+function tipsFor(m) {
+  if (!m.a || !m.b) return null;
+  const a = analyse(m, true);
+  if (!a) return null;
+  const bo = a.o.bestOf, k = Math.floor(bo / 2) + 1, pA = a.A.pv;
+  const sc = setScores(legFor(pA, bo), bo);
+  const P = f => sc.filter(f).reduce((t, x) => t + x.pr, 0);
+  const fav = pA >= 0.5 ? "a" : "b", dog = fav === "a" ? "b" : "a";
+  const margin = (x, s) => s === "a" ? x.a - x.b : x.b - x.a;
+  const T = [];
+  const add = (mk, yes, pr, pickYes, pickNo, chk, note) => T.push(pr >= 0.5 ? { mk, pick: pickYes, pr, chk: x => chk(x) === yes, note } : { mk, pick: pickNo, pr: 1 - pr, chk: x => chk(x) !== yes, note });
+  add("Match winner", true, Math.max(pA, 1 - pA), m[fav].name, m[dog].name, x => margin(x, fav) > 0);
+  const top = sc.slice().sort((x, y) => y.pr - x.pr)[0], ts = top.a > top.b ? "a" : "b";
+  T.push({ mk: "Correct score", pick: `${surname(m[ts].name)} ${Math.max(top.a, top.b)}–${Math.min(top.a, top.b)}`, pr: top.pr, chk: x => x.a === top.a && x.b === top.b });
+  let L = k - 0.5, best = 2;
+  for (let l = k - 0.5; l < 2 * k - 1; l++) { const o = P(x => x.a + x.b > l); if (Math.abs(o - 0.5) < best) { best = Math.abs(o - 0.5); L = l; } }
+  add("Total sets", true, P(x => x.a + x.b > L), `Over ${L} sets`, `Under ${L} sets`, x => x.a + x.b > L);
+  add("Set handicap", true, P(x => margin(x, fav) >= 2), `${surname(m[fav].name)} −1.5 sets`, `${surname(m[dog].name)} +1.5 sets`, x => margin(x, fav) >= 2);
+  add("Both win a set", true, 1 - P(x => x.a === 0 || x.b === 0), "Yes", "No", x => x.a > 0 && x.b > 0);
+  add("Goes the distance", true, P(x => x.a + x.b === 2 * k - 1), `Yes, ${k}–${k - 1}`, "No", x => x.a + x.b === 2 * k - 1);
+  if (a.o.avA != null && a.o.avB != null) {
+    const pa = Phi((a.o.avA - a.o.avB) / AVG_SD);
+    T.push(pa >= 0.5 ? { mk: "Higher match average", pick: m.a.name, pr: pa, avg: "a" } : { mk: "Higher match average", pick: m.b.name, pr: 1 - pa, avg: "b" });
+    T[T.length - 1].note = `Averaging ${a.o.avA.toFixed(1)} v ${a.o.avB.toFixed(1)} going in`;
+  }
+  // Settle what's finished.
+  if (m.status === "done" && m.score) {
+    const x = { a: m.score[0], b: m.score[1] };
+    for (const t of T) t.res = t.avg ? (m.avg && m.avg[0] && m.avg[1] ? ((m.avg[0] > m.avg[1]) === (t.avg === "a") ? "won" : "lost") : null) : t.chk(x) ? "won" : "lost";
+  } else if (m.status === "live") for (const t of T) t.res = "live";
+  return { m, a, T };
+}
+const TIP_LO = 0.6, TIP_HI = 0.86;
+function tipRow(t, m) {
+  const mark = t.res === "won" ? "✓" : t.res === "lost" ? "✗" : t.res === "live" ? `<span class="lvdot"></span>` : "";
+  return `<div class="tiprow ${t.res || ""}" ${m ? `data-match="${m.id}"` : ""}>
+    <span class="tw"><small>${t.mk}${m ? ` · ${esc(surname(m.a.name))} v ${esc(surname(m.b.name))} · ${m.time || ""}` : ""}</small><b>${esc(t.pick)}</b>${t.note ? `<small>${esc(t.note)}</small>` : ""}</span>
+    <span class="tc">${pct(t.pr)}<small>chance</small></span>
+    <span class="tf">${showPrice(1 / t.pr)}<small>value at ${showLine((1 + SET.edge) / t.pr)}</small></span>
+    <span class="lr">${mark}</span></div>`;
+}
+function viewTips() {
+  const d = dayPick();
+  if (!d) return `<section class="card"><div class="empty">No schedule yet.</div></section>`;
+  const all = d.ms.map(tipsFor).filter(Boolean);
+  let h = `<section class="card">${d.bar(`${d.ms.length + d.tbd.length} matches`)}
+    <div class="accaintro">The side markets, from what our data covers: sets and three-dart averages. Our feeds have no 180s or checkout stats, so there are no tips on those.
+    Each tip shows our chance, the fair price, and the price you'd want before it's value (your ${pct(SET.edge)} bar). We hold no bookie prices for these markets, so check the price before you bet.</div></section>`;
+  const best = all.flatMap(x => x.T.filter(t => t.mk !== "Match winner" && t.mk !== "Correct score" && t.pr >= TIP_LO && t.pr <= TIP_HI).map(t => ({ t, m: x.m })))
+    .sort((x, y) => y.t.pr - x.t.pr).slice(0, 6);
+  h += `<section class="card"><h2>Best bets of the day<span class="asub">${pct(TIP_LO)}–${pct(TIP_HI)} chance: a real shot at a price worth having</span></h2><div class="cardbody">` +
+    (best.length ? best.map(x => tipRow(x.t, x.m)).join("") : `<div class="empty">Nothing in that range today.</div>`) + `</div></section>`;
+  for (const x of all) {
+    const m = x.m, sc = m.score && m.status !== "upcoming" ? ` · ${m.score[0]}–${m.score[1]}` : "";
+    h += `<section class="card"><h2>${esc(m.a.name)} v ${esc(m.b.name)}<span class="asub">${m.time || ""}${sc}</span></h2><div class="cardbody">${x.T.map(t => tipRow(t)).join("")}</div></section>`;
+  }
+  if (d.tbd.length) h += `<section class="card"><div class="empty">${d.tbd.length} match${d.tbd.length > 1 ? "es" : ""} still waiting on the draw.</div></section>`;
   return h;
 }
 
@@ -1636,7 +1752,7 @@ function paintView() {
   if (SET.mode === "bareback") { v.innerHTML = viewBareback(); return; }
   if (SET.mode === "half") { v.innerHTML = viewHalf(); return; }
   v.innerHTML = SET.tab === "bracket" ? viewBracket() : SET.tab === "rankings" ? viewRankings()
-    : SET.tab === "matches" ? viewMatches() : SET.tab === "acca" ? viewAcca() : SET.tab === "prediction" ? viewPrediction() : viewToday();
+    : SET.tab === "matches" ? viewMatches() : SET.tab === "acca" ? viewAcca() : SET.tab === "tips" ? viewTips() : SET.tab === "prediction" ? viewPrediction() : viewToday();
 }
 function paint() {
   STATE = computeState();
