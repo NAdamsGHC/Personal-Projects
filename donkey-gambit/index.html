@@ -1310,7 +1310,7 @@ function fixRow(m) {
   else right = `<span class="vs">v</span>`;
   return `<div class="fixrow ${a && a.any && m.status === "upcoming" ? "golden" : ""}" data-match="${m.id}">
     <div class="fxtime">${whenLabel(m)}<br><span class="stage">${rd.key}</span></div>
-    <div class="teams2">${line("a")}${line("b")}${started && (m.sets || m.avg) ? `<div class="fxsets">${m.sets ? "Sets " + m.sets.join(" · ") : ""}${m.sets && m.avg ? " · " : ""}${m.avg && m.avg[0] ? `avg ${m.avg[0]} v ${m.avg[1]}` : ""}</div>` : ""}</div>
+    <div class="teams2">${line("a")}${line("b")}${started && (m.sets || m.avg) ? `<div class="fxsets">${m.sets ? "Sets " + m.sets.join(" · ") : ""}${m.sets && m.avg ? " · " : ""}${m.avg && m.avg[0] ? `avg ${(+m.avg[0]).toFixed(2)} v ${(+m.avg[1]).toFixed(2)}` : ""}</div>` : ""}</div>
     <div class="fxright">${right}</div></div>`;
 }
 /* Every finished match, scored against who the model had as the donkey going in. */
