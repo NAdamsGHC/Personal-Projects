@@ -2805,11 +2805,25 @@
     "name": "Ryuta Arihara",
     "seed": "Q"
    },
+   "score": [
+    3,
+    1
+   ],
+   "avg": [
+    92.99,
+    88.75
+   ],
    "date": "2026-12-23",
    "time": "12:30",
    "session": "Afternoon",
    "no": 89,
-   "status": "upcoming",
+   "sets": [
+    "3-0",
+    "1-3",
+    "3-0",
+    "3-2"
+   ],
+   "status": "done",
    "id": "R2-26"
   },
   {
@@ -3081,6 +3095,10 @@
   {
    "round": 3,
    "slot": 13,
+   "b": {
+    "name": "Niko Springer",
+    "seed": "30"
+   },
    "status": "upcoming",
    "id": "R3-13"
   },
