@@ -2954,6 +2954,10 @@
     0,
     3
    ],
+   "avg": [
+    91.32,
+    100.64
+   ],
    "date": "2026-12-23",
    "time": "19:00",
    "session": "Evening",
@@ -3180,6 +3184,9 @@
   {
    "round": 3,
    "slot": 16,
+   "a": {
+    "name": "Max Hopp"
+   },
    "status": "upcoming",
    "id": "R3-16"
   },
