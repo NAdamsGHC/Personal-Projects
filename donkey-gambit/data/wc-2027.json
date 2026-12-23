@@ -2920,6 +2920,10 @@
    "time": "19:00",
    "session": "Evening",
    "no": 95,
+   "sets": [
+    "3-0",
+    "3-1"
+   ],
    "status": "upcoming",
    "id": "R2-29"
   },
