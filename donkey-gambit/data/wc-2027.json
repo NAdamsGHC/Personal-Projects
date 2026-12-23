@@ -2920,6 +2920,10 @@
     3,
     1
    ],
+   "avg": [
+    97.61,
+    99.73
+   ],
    "date": "2026-12-23",
    "time": "19:00",
    "session": "Evening",
@@ -3202,6 +3206,10 @@
   {
    "round": 3,
    "slot": 15,
+   "a": {
+    "name": "Michael van Gerwen",
+    "seed": "6"
+   },
    "b": {
     "name": "Ryan Joyce",
     "seed": "27"
