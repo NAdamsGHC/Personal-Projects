@@ -2787,11 +2787,26 @@
    "b": {
     "name": "Alan Soutar"
    },
+   "score": [
+    2,
+    3
+   ],
+   "avg": [
+    88.7,
+    89.35
+   ],
    "date": "2026-12-23",
    "time": "12:30",
    "session": "Afternoon",
    "no": 91,
-   "status": "upcoming",
+   "sets": [
+    "2-3",
+    "3-2",
+    "2-3",
+    "3-2",
+    "0-3"
+   ],
+   "status": "done",
    "id": "R2-25"
   },
   {
@@ -2855,11 +2870,26 @@
     "name": "Man Lok Leung",
     "seed": "Q"
    },
+   "score": [
+    2,
+    3
+   ],
+   "avg": [
+    93.35,
+    92.84
+   ],
    "date": "2026-12-23",
    "time": "12:30",
    "session": "Afternoon",
    "no": 92,
-   "status": "upcoming",
+   "sets": [
+    "2-3",
+    "3-0",
+    "1-3",
+    "3-0",
+    "2-4"
+   ],
+   "status": "done",
    "id": "R2-28"
   },
   {
@@ -2890,11 +2920,24 @@
     "name": "Nitin Kumar",
     "seed": "Q"
    },
+   "score": [
+    3,
+    0
+   ],
+   "avg": [
+    88.82,
+    78.84
+   ],
    "date": "2026-12-23",
    "time": "12:30",
    "session": "Afternoon",
    "no": 90,
-   "status": "upcoming",
+   "sets": [
+    "3-0",
+    "3-1",
+    "3-2"
+   ],
+   "status": "done",
    "id": "R2-30"
   },
   {
@@ -3095,6 +3138,9 @@
   {
    "round": 3,
    "slot": 13,
+   "a": {
+    "name": "Alan Soutar"
+   },
    "b": {
     "name": "Niko Springer",
     "seed": "30"
@@ -3105,12 +3151,20 @@
   {
    "round": 3,
    "slot": 14,
+   "b": {
+    "name": "Man Lok Leung",
+    "seed": "Q"
+   },
    "status": "upcoming",
    "id": "R3-14"
   },
   {
    "round": 3,
    "slot": 15,
+   "b": {
+    "name": "Ryan Joyce",
+    "seed": "27"
+   },
    "status": "upcoming",
    "id": "R3-15"
   },
