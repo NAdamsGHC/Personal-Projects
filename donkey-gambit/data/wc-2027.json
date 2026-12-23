@@ -3039,6 +3039,10 @@
    "b": {
     "name": "Scott Williams"
    },
+   "date": "2026-12-27",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 102,
    "status": "upcoming",
    "id": "R3-1"
   },
@@ -3053,6 +3057,10 @@
     "name": "Kevin Doets",
     "seed": "17"
    },
+   "date": "2026-12-27",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 98,
    "status": "upcoming",
    "id": "R3-2"
   },
@@ -3066,6 +3074,10 @@
     "name": "Jack Drayton",
     "seed": "Q"
    },
+   "date": "2026-12-27",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 101,
    "status": "upcoming",
    "id": "R3-3"
   },
@@ -3079,6 +3091,10 @@
     "name": "Rob Cross",
     "seed": "24"
    },
+   "date": "2026-12-27",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 99,
    "status": "upcoming",
    "id": "R3-4"
   },
@@ -3105,6 +3121,10 @@
     "name": "Jermaine Wattimena",
     "seed": "20"
    },
+   "date": "2026-12-27",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 97,
    "status": "upcoming",
    "id": "R3-6"
   },
@@ -3133,6 +3153,10 @@
     "name": "Krzysztof Ratajski",
     "seed": "21"
    },
+   "date": "2026-12-27",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 100,
    "status": "upcoming",
    "id": "R3-8"
   },
@@ -3335,48 +3359,6 @@
   }
  ],
  "tbdSessions": [
-  {
-   "date": "2026-12-27",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 97,
-   "round": 3
-  },
-  {
-   "date": "2026-12-27",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 98,
-   "round": 3
-  },
-  {
-   "date": "2026-12-27",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 99,
-   "round": 3
-  },
-  {
-   "date": "2026-12-27",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 100,
-   "round": 3
-  },
-  {
-   "date": "2026-12-27",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 101,
-   "round": 3
-  },
-  {
-   "date": "2026-12-27",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 102,
-   "round": 3
-  },
   {
    "date": "2026-12-28",
    "time": "12:30",
