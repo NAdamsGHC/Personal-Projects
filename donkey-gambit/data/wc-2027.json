@@ -3108,6 +3108,10 @@
    "b": {
     "name": "Ritchie Edhouse"
    },
+   "date": "2026-12-28",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 107,
    "status": "upcoming",
    "id": "R3-5"
   },
@@ -3139,6 +3143,10 @@
     "name": "Andrew Gilding",
     "seed": "28"
    },
+   "date": "2026-12-28",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 104,
    "status": "upcoming",
    "id": "R3-7"
   },
@@ -3171,6 +3179,10 @@
     "name": "Daryl Gurney",
     "seed": "31"
    },
+   "date": "2026-12-28",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 108,
    "status": "upcoming",
    "id": "R3-9"
   },
@@ -3184,6 +3196,10 @@
     "name": "Gary Anderson",
     "seed": "18"
    },
+   "date": "2026-12-28",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 105,
    "status": "upcoming",
    "id": "R3-10"
   },
@@ -3198,6 +3214,10 @@
     "name": "Niels Zonneveld",
     "seed": "26"
    },
+   "date": "2026-12-28",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 106,
    "status": "upcoming",
    "id": "R3-11"
   },
@@ -3211,6 +3231,10 @@
    "b": {
     "name": "Raymond van Barneveld"
    },
+   "date": "2026-12-29",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 111,
    "status": "upcoming",
    "id": "R3-12"
   },
@@ -3224,6 +3248,10 @@
     "name": "Niko Springer",
     "seed": "30"
    },
+   "date": "2026-12-28",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 103,
    "status": "upcoming",
    "id": "R3-13"
   },
@@ -3238,6 +3266,10 @@
     "name": "Man Lok Leung",
     "seed": "Q"
    },
+   "date": "2026-12-29",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 109,
    "status": "upcoming",
    "id": "R3-14"
   },
@@ -3252,6 +3284,10 @@
     "name": "Ryan Joyce",
     "seed": "27"
    },
+   "date": "2026-12-29",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 112,
    "status": "upcoming",
    "id": "R3-15"
   },
@@ -3264,6 +3300,10 @@
    "b": {
     "name": "Dave Chisnall"
    },
+   "date": "2026-12-29",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 110,
    "status": "upcoming",
    "id": "R3-16"
   },
@@ -3359,76 +3399,6 @@
   }
  ],
  "tbdSessions": [
-  {
-   "date": "2026-12-28",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 103,
-   "round": 3
-  },
-  {
-   "date": "2026-12-28",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 104,
-   "round": 3
-  },
-  {
-   "date": "2026-12-28",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 105,
-   "round": 3
-  },
-  {
-   "date": "2026-12-28",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 106,
-   "round": 3
-  },
-  {
-   "date": "2026-12-28",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 107,
-   "round": 3
-  },
-  {
-   "date": "2026-12-28",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 108,
-   "round": 3
-  },
-  {
-   "date": "2026-12-29",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 109,
-   "round": 3
-  },
-  {
-   "date": "2026-12-29",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 110,
-   "round": 3
-  },
-  {
-   "date": "2026-12-29",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 111,
-   "round": 3
-  },
-  {
-   "date": "2026-12-29",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 112,
-   "round": 3
-  },
   {
    "date": "2026-12-29",
    "time": "19:00",
