@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-26T18:52:08Z",
+ "fetched": "2026-12-26T19:22:25Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2154,10 +2154,12 @@
    "time": "17:30",
    "team1": "Hull City",
    "team2": "Liverpool",
-   "live": [
-    1,
-    1
-   ]
+   "score": {
+    "ft": [
+     1,
+     1
+    ]
+   }
   },
   {
    "round": "Matchday 17",
