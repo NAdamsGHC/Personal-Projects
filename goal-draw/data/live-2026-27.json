@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-22T18:05:13Z",
+ "fetched": "2026-12-26T16:55:27Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2088,35 +2088,63 @@
    "date": "2026-12-26",
    "time": "12:30",
    "team1": "Aston Villa",
-   "team2": "Leeds United"
+   "team2": "Leeds United",
+   "score": {
+    "ft": [
+     2,
+     0
+    ]
+   }
   },
   {
    "round": "Matchday 17",
    "date": "2026-12-26",
    "time": "15:00",
    "team1": "Everton",
-   "team2": "Sunderland"
+   "team2": "Sunderland",
+   "live": [
+    0,
+    2
+   ]
   },
   {
    "round": "Matchday 17",
    "date": "2026-12-26",
    "time": "15:00",
    "team1": "Fulham",
-   "team2": "Brighton & Hove Albion"
+   "team2": "Brighton & Hove Albion",
+   "score": {
+    "ft": [
+     0,
+     4
+    ]
+   }
   },
   {
    "round": "Matchday 17",
    "date": "2026-12-26",
    "time": "15:00",
    "team1": "Ipswich Town",
-   "team2": "Brentford"
+   "team2": "Brentford",
+   "score": {
+    "ft": [
+     0,
+     0
+    ]
+   }
   },
   {
    "round": "Matchday 17",
    "date": "2026-12-26",
    "time": "15:00",
    "team1": "Tottenham Hotspur",
-   "team2": "AFC Bournemouth"
+   "team2": "AFC Bournemouth",
+   "score": {
+    "ft": [
+     1,
+     0
+    ]
+   }
   },
   {
    "round": "Matchday 17",
