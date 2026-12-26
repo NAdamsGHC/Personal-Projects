@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-26T20:47:55Z",
+ "fetched": "2026-12-26T20:48:26Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2168,8 +2168,8 @@
    "team1": "Newcastle United",
    "team2": "Manchester City",
    "live": [
-    0,
-    1
+    1,
+    2
    ]
   },
   {
