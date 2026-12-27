@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-27T20:41:14Z",
+ "fetched": "2026-12-27T20:51:43Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2206,10 +2206,12 @@
    "time": "19:00",
    "team1": "Crystal Palace",
    "team2": "Arsenal",
-   "live": [
-    1,
-    1
-   ]
+   "score": {
+    "ft": [
+     1,
+     1
+    ]
+   }
   },
   {
    "round": "Matchday 18",
