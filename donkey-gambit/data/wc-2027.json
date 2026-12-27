@@ -3043,6 +3043,10 @@
     4,
     2
    ],
+   "avg": [
+    102.13,
+    99.2
+   ],
    "date": "2026-12-27",
    "time": "19:00",
    "session": "Evening",
@@ -3399,6 +3403,10 @@
   {
    "round": 4,
    "slot": 1,
+   "a": {
+    "name": "Luke Littler",
+    "seed": "1"
+   },
    "b": {
     "name": "Cor Dekker",
     "seed": "Q"
