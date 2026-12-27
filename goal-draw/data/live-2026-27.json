@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-26T21:53:35Z",
+ "fetched": "2026-12-27T17:27:31Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2179,14 +2179,24 @@
    "date": "2026-12-27",
    "time": "14:00",
    "team1": "Coventry City",
-   "team2": "Chelsea"
+   "team2": "Chelsea",
+   "score": {
+    "ft": [
+     1,
+     3
+    ]
+   }
   },
   {
    "round": "Matchday 17",
    "date": "2026-12-27",
    "time": "16:30",
    "team1": "Manchester United",
-   "team2": "Nottingham Forest"
+   "team2": "Nottingham Forest",
+   "live": [
+    0,
+    0
+   ]
   },
   {
    "round": "Matchday 17",
