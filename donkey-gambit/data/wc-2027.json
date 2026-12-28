@@ -3302,6 +3302,10 @@
     "name": "Daryl Gurney",
     "seed": "31"
    },
+   "score": [
+    3,
+    4
+   ],
    "date": "2026-12-28",
    "time": "19:00",
    "session": "Evening",
@@ -3312,9 +3316,10 @@
     "3-0",
     "3-1",
     "1-3",
+    "0-3",
     "0-3"
    ],
-   "status": "upcoming",
+   "status": "done",
    "id": "R3-9"
   },
   {
