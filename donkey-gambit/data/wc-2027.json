@@ -3306,6 +3306,10 @@
     3,
     4
    ],
+   "avg": [
+    94.83,
+    96.36
+   ],
    "date": "2026-12-28",
    "time": "19:00",
    "session": "Evening",
@@ -3554,6 +3558,10 @@
   {
    "round": 4,
    "slot": 5,
+   "a": {
+    "name": "Daryl Gurney",
+    "seed": "31"
+   },
    "b": {
     "name": "Gary Anderson",
     "seed": "18"
