@@ -1,7 +1,7 @@
 {
- "source": "DartsOrakel Beat the Odds: best bookmaker price per player",
+ "source": "Midnite prices, via DartsOrakel Beat the Odds",
  "url": "https://dartsorakel.com/beat-the-odds",
- "asOf": "2026-12-22T09:51Z",
+ "asOf": "2026-12-28T10:50Z",
  "matches": [
   {
    "a": "Wessel Nijman",
@@ -306,14 +306,74 @@
   {
    "a": "Luke Humphries",
    "b": "Ritchie Edhouse",
-   "pa": "1/20",
-   "pb": "8/1"
+   "pa": "1/25",
+   "pb": "9/1"
   },
   {
    "a": "Callan Rydz",
    "b": "Rob Cross",
    "pa": "6/4",
    "pb": "1/2"
+  },
+  {
+   "a": "Stephen Bunting",
+   "b": "Raymond van Barneveld",
+   "pa": "1/6",
+   "pb": "7/2"
+  },
+  {
+   "a": "Justin Hood",
+   "b": "Gary Anderson",
+   "pa": "2/1",
+   "pb": "4/11"
+  },
+  {
+   "a": "Gian van Veen",
+   "b": "Daryl Gurney",
+   "pa": "1/8",
+   "pb": "9/2"
+  },
+  {
+   "a": "Ross Smith",
+   "b": "Niels Zonneveld",
+   "pa": "4/9",
+   "pb": "13/8"
+  },
+  {
+   "a": "Alan Soutar",
+   "b": "Niko Springer",
+   "pa": "11/10",
+   "pb": "4/6"
+  },
+  {
+   "a": "Cam Crabtree",
+   "b": "Man Lok Leung",
+   "pa": "8/11",
+   "pb": "1/1"
+  },
+  {
+   "a": "Max Hopp",
+   "b": "Dave Chisnall",
+   "pa": "4/5",
+   "pb": "10/11"
+  },
+  {
+   "a": "Michael van Gerwen",
+   "b": "Ryan Joyce",
+   "pa": "2/9",
+   "pb": "3/1"
+  },
+  {
+   "a": "Beau Greaves",
+   "b": "Rob Cross",
+   "pa": "11/8",
+   "pb": "8/15"
+  },
+  {
+   "a": "Luke Littler",
+   "b": "Cor Dekker",
+   "pa": "1/50",
+   "pb": "12/1"
   }
  ]
 }
