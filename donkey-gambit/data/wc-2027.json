@@ -3169,11 +3169,25 @@
    "b": {
     "name": "Ritchie Edhouse"
    },
+   "score": [
+    4,
+    0
+   ],
+   "avg": [
+    102.32,
+    93.72
+   ],
    "date": "2026-12-28",
    "time": "19:00",
    "session": "Evening",
    "no": 107,
-   "status": "upcoming",
+   "sets": [
+    "3-1",
+    "3-1",
+    "3-2",
+    "3-1"
+   ],
+   "status": "done",
    "id": "R3-5"
   },
   {
@@ -3292,6 +3306,12 @@
    "time": "19:00",
    "session": "Evening",
    "no": 108,
+   "sets": [
+    "1-3",
+    "3-1",
+    "3-0",
+    "3-1"
+   ],
    "status": "upcoming",
    "id": "R3-9"
   },
@@ -3338,11 +3358,26 @@
     "name": "Niels Zonneveld",
     "seed": "26"
    },
+   "score": [
+    4,
+    1
+   ],
+   "avg": [
+    102.92,
+    99.94
+   ],
    "date": "2026-12-28",
    "time": "19:00",
    "session": "Evening",
    "no": 106,
-   "status": "upcoming",
+   "sets": [
+    "0-3",
+    "3-2",
+    "3-0",
+    "3-1",
+    "3-2"
+   ],
+   "status": "done",
    "id": "R3-11"
   },
   {
@@ -3484,6 +3519,10 @@
   {
    "round": 4,
    "slot": 3,
+   "a": {
+    "name": "Luke Humphries",
+    "seed": "4"
+   },
    "b": {
     "name": "Jermaine Wattimena",
     "seed": "20"
@@ -3518,6 +3557,10 @@
   {
    "round": 4,
    "slot": 6,
+   "a": {
+    "name": "Ross Smith",
+    "seed": "7"
+   },
    "status": "upcoming",
    "id": "R4-6"
   },
