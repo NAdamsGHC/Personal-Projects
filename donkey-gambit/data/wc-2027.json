@@ -3570,6 +3570,10 @@
     4,
     1
    ],
+   "avg": [
+    103.46,
+    90.79
+   ],
    "date": "2026-12-29",
    "time": "19:00",
    "session": "Evening",
@@ -3714,6 +3718,10 @@
   {
    "round": 5,
    "slot": 1,
+   "a": {
+    "name": "Luke Littler",
+    "seed": "1"
+   },
    "b": {
     "name": "Rob Cross",
     "seed": "24"
