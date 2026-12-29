@@ -3504,6 +3504,10 @@
     2,
     4
    ],
+   "avg": [
+    89.99,
+    92.29
+   ],
    "date": "2026-12-29",
    "time": "19:00",
    "session": "Evening",
@@ -3670,6 +3674,10 @@
   {
    "round": 4,
    "slot": 8,
+   "a": {
+    "name": "Ryan Joyce",
+    "seed": "27"
+   },
    "b": {
     "name": "Dave Chisnall"
    },
