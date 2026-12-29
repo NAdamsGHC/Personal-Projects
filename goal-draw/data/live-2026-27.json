@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2026-12-29T21:11:28Z",
+ "fetched": "2026-12-29T21:21:33Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2219,10 +2219,12 @@
    "time": "19:30",
    "team1": "Hull City",
    "team2": "Leeds United",
-   "live": [
-    0,
-    4
-   ]
+   "score": {
+    "ft": [
+     0,
+     5
+    ]
+   }
   },
   {
    "round": "Matchday 18",
@@ -2230,10 +2232,12 @@
    "time": "19:30",
    "team1": "Tottenham Hotspur",
    "team2": "Brighton & Hove Albion",
-   "live": [
-    1,
-    1
-   ]
+   "score": {
+    "ft": [
+     1,
+     1
+    ]
+   }
   },
   {
    "round": "Matchday 18",
