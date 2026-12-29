@@ -3583,6 +3583,14 @@
     "name": "Rob Cross",
     "seed": "24"
    },
+   "score": [
+    2,
+    4
+   ],
+   "avg": [
+    90.96,
+    103.48
+   ],
    "date": "2026-12-29",
    "time": "19:00",
    "session": "Evening",
@@ -3592,9 +3600,10 @@
     "0-3",
     "0-3",
     "3-2",
-    "3-2"
+    "3-2",
+    "0-3"
    ],
-   "status": "upcoming",
+   "status": "done",
    "id": "R4-2"
   },
   {
@@ -3694,6 +3703,10 @@
   {
    "round": 5,
    "slot": 1,
+   "b": {
+    "name": "Rob Cross",
+    "seed": "24"
+   },
    "status": "upcoming",
    "id": "QF-1"
   },
