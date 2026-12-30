@@ -3632,6 +3632,10 @@
     "name": "Jermaine Wattimena",
     "seed": "20"
    },
+   "date": "2026-12-30",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 119,
    "status": "upcoming",
    "id": "R4-3"
   },
@@ -3682,6 +3686,10 @@
     "name": "Stephen Bunting",
     "seed": "10"
    },
+   "date": "2026-12-30",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 118,
    "status": "upcoming",
    "id": "R4-6"
   },
@@ -3712,6 +3720,10 @@
    "b": {
     "name": "Dave Chisnall"
    },
+   "date": "2026-12-30",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 120,
    "status": "upcoming",
    "id": "R4-8"
   },
@@ -3767,27 +3779,6 @@
   }
  ],
  "tbdSessions": [
-  {
-   "date": "2026-12-30",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 118,
-   "round": 4
-  },
-  {
-   "date": "2026-12-30",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 119,
-   "round": 4
-  },
-  {
-   "date": "2026-12-30",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 120,
-   "round": 4
-  },
   {
    "date": "2027-01-01",
    "time": "12:30",
