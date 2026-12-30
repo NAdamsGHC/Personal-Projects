@@ -3703,11 +3703,28 @@
     "name": "Cam Crabtree",
     "seed": "Q"
    },
+   "score": [
+    4,
+    3
+   ],
+   "avg": [
+    91.04,
+    96.92
+   ],
    "date": "2026-12-30",
    "time": "12:30",
    "session": "Afternoon",
    "no": 115,
-   "status": "upcoming",
+   "sets": [
+    "1-3",
+    "3-2",
+    "0-3",
+    "0-3",
+    "3-1",
+    "3-2",
+    "3-1"
+   ],
+   "status": "done",
    "id": "R4-7"
   },
   {
@@ -3756,6 +3773,9 @@
   {
    "round": 5,
    "slot": 4,
+   "a": {
+    "name": "Alan Soutar"
+   },
    "status": "upcoming",
    "id": "QF-4"
   },
