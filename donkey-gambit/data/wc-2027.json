@@ -3803,6 +3803,10 @@
     4,
     3
    ],
+   "avg": [
+    94.66,
+    92.2
+   ],
    "date": "2026-12-30",
    "time": "19:00",
    "session": "Evening",
@@ -3866,6 +3870,9 @@
    "slot": 4,
    "a": {
     "name": "Alan Soutar"
+   },
+   "b": {
+    "name": "Ryan Joyce"
    },
    "status": "upcoming",
    "id": "QF-4"
