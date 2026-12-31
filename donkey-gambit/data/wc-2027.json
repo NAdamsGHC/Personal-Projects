@@ -3834,6 +3834,10 @@
     "name": "Rob Cross",
     "seed": "24"
    },
+   "date": "2027-01-01",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 124,
    "status": "upcoming",
    "id": "QF-1"
   },
@@ -3848,6 +3852,10 @@
     "name": "Andrew Gilding",
     "seed": "28"
    },
+   "date": "2027-01-01",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 123,
    "status": "upcoming",
    "id": "QF-2"
   },
@@ -3862,6 +3870,10 @@
     "name": "Ross Smith",
     "seed": "7"
    },
+   "date": "2027-01-01",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 122,
    "status": "upcoming",
    "id": "QF-3"
   },
@@ -3875,6 +3887,10 @@
     "name": "Ryan Joyce",
     "seed": "27"
    },
+   "date": "2027-01-01",
+   "time": "12:30",
+   "session": "Afternoon",
+   "no": 121,
    "status": "upcoming",
    "id": "QF-4"
   },
@@ -3898,34 +3914,6 @@
   }
  ],
  "tbdSessions": [
-  {
-   "date": "2027-01-01",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 121,
-   "round": 5
-  },
-  {
-   "date": "2027-01-01",
-   "time": "12:30",
-   "session": "Afternoon",
-   "no": 122,
-   "round": 5
-  },
-  {
-   "date": "2027-01-01",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 123,
-   "round": 5
-  },
-  {
-   "date": "2027-01-01",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 124,
-   "round": 5
-  },
   {
    "date": "2027-01-02",
    "time": "19:00",
