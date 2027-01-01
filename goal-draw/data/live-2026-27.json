@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2027-01-01T20:52:24Z",
+ "fetched": "2027-01-01T21:47:23Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2351,7 +2351,7 @@
    "team2": "Everton",
    "live": [
     3,
-    0
+    1
    ]
   },
   {
