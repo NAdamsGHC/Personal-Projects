@@ -3972,6 +3972,10 @@
     "name": "Luke Humphries",
     "seed": "4"
    },
+   "date": "2027-01-02",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 126,
    "status": "upcoming",
    "id": "SF-1"
   },
@@ -3986,6 +3990,10 @@
     "name": "Ryan Joyce",
     "seed": "27"
    },
+   "date": "2027-01-02",
+   "time": "19:00",
+   "session": "Evening",
+   "no": 125,
    "status": "upcoming",
    "id": "SF-2"
   },
@@ -3997,20 +4005,6 @@
   }
  ],
  "tbdSessions": [
-  {
-   "date": "2027-01-02",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 125,
-   "round": 6
-  },
-  {
-   "date": "2027-01-02",
-   "time": "19:00",
-   "session": "Evening",
-   "no": 126,
-   "round": 6
-  },
   {
    "date": "2027-01-03",
    "time": "19:00",
