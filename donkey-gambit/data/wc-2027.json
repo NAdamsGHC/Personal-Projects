@@ -3838,6 +3838,10 @@
     5,
     3
    ],
+   "avg": [
+    105.97,
+    103.64
+   ],
    "date": "2027-01-01",
    "time": "19:00",
    "session": "Evening",
@@ -3960,6 +3964,10 @@
   {
    "round": 6,
    "slot": 1,
+   "a": {
+    "name": "Luke Littler",
+    "seed": "1"
+   },
    "b": {
     "name": "Luke Humphries",
     "seed": "4"
