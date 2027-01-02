@@ -1,7 +1,7 @@
 {
  "source": "Midnite prices, via DartsOrakel Beat the Odds",
  "url": "https://dartsorakel.com/beat-the-odds",
- "asOf": "2026-12-30T09:12Z",
+ "asOf": "2027-01-02T14:51Z",
  "matches": [
   {
    "a": "Wessel Nijman",
@@ -416,6 +416,18 @@
    "b": "Rob Cross",
    "pa": "1/6",
    "pb": "7/2"
+  },
+  {
+   "a": "Ross Smith",
+   "b": "Ryan Joyce",
+   "pa": "1/5",
+   "pb": "10/3"
+  },
+  {
+   "a": "Luke Littler",
+   "b": "Luke Humphries",
+   "pa": "4/11",
+   "pb": "2/1"
   }
  ]
 }
