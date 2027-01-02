@@ -3973,7 +3973,7 @@
     "seed": "4"
    },
    "date": "2027-01-02",
-   "time": "19:00",
+   "time": "19:30",
    "session": "Evening",
    "no": 126,
    "status": "upcoming",
@@ -3991,7 +3991,7 @@
     "seed": "27"
    },
    "date": "2027-01-02",
-   "time": "19:00",
+   "time": "19:30",
    "session": "Evening",
    "no": 125,
    "status": "upcoming",
@@ -4007,7 +4007,7 @@
  "tbdSessions": [
   {
    "date": "2027-01-03",
-   "time": "19:00",
+   "time": "20:00",
    "session": "Evening",
    "no": 127,
    "round": 7
