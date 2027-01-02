@@ -1,7 +1,7 @@
 {
  "name": "English Premier League 2026-27",
  "source": "Fantasy Premier League API",
- "fetched": "2027-01-01T21:52:28Z",
+ "fetched": "2027-01-02T12:50:10Z",
  "matches": [
   {
    "round": "Matchday 1",
@@ -2361,7 +2361,11 @@
    "date": "2027-01-02",
    "time": "12:30",
    "team1": "Brighton & Hove Albion",
-   "team2": "Manchester United"
+   "team2": "Manchester United",
+   "live": [
+    1,
+    0
+   ]
   },
   {
    "round": "Matchday 19",
